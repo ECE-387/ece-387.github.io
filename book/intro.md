@@ -43,7 +43,7 @@
 
 Unless  specifically directed otherwise, the collaboration policy for this course is:
 
-Authorized resources: Any material from the ECE 382 course site and online sources regarding C programming syntax only. This does not include any solutions or solution stubs for challenges similar to those asked in any assignments. 
+Authorized resources: Any material from the ECE 387 course site and online sources regarding Python programming syntax only. This does not include any solutions or solution stubs for challenges similar to those asked in any assignments. 
 
 - For all assignments in this course, unless otherwise noted on the assignment, you may work with anyone.  We expect all graded work, including code and written reports, to be in your own work. Copying another person’s work, with or without documentation, will result in  **NO** academic credit. Furthermore, copying without attribution is dishonorable and will be dealt with as an honor code violation.
 - All help received on work submitted for grading must be documented in accordance with the course documentation policy.

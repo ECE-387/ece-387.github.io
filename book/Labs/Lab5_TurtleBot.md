@@ -68,19 +68,19 @@ The Raspberry Pi on your robot acts as a Wi-Fi access point (AP), allowing direc
       export ROS_DOMAIN_ID=0  # For master0 and robot0
       export _colcon_cd_root=/opt/ros/humble/
       export TURTLEBOT3_MODEL=burger
-      export LDS_MODEL=LDS-02  # Replace with LDS-02 if using new LIDAR
+      export LDS_MODEL=LDS-02  # Replace with LDS-03 if using new LIDAR
       source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
       ```
 
    - Update `ROS_DOMAIN_ID=X`, where `X` matches the `X` in `Robot X` on your robot. 
 
-   - Our class robots have two different LIDAR variants: LDS-01 and LDS-02 (shown below).
+   - Our class robots have two different LIDAR variants: LDS-02 and the newer LDS-03 (most robots have the LDS-02).
       ```{image} ./figures/Lab5_LDS.png
       :width: 480
       :align: center
       ```
       <br>
-   - If you have the LDS-01, change `export LDS_MODEL=LDS-02` to `export LDS_MODEL=LDS-01` in your `.bashrc` file.
+   - If you have the LDS-03, change `export LDS_MODEL=LDS-02` to `export LDS_MODEL=LDS-03` in your `.bashrc` file.
    - Save your changes and exit the editor.
 
 1. **Close the SSH Connection**  
