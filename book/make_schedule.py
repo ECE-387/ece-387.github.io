@@ -1,6 +1,8 @@
 """Generate schedule.md from schedule.xlsx.
 
-Run this before building the book whenever schedule.xlsx changes:
+Runs automatically as a Sphinx extension at the start of every
+`jupyter-book build` (see _config.yml: sphinx.local_extensions). It can also
+be run by hand:
 
     python make_schedule.py
 
@@ -76,6 +78,12 @@ This schedule is subject to change as appropriate.
 """
     MD_PATH.write_text(content, encoding="utf-8", newline="\n")
     print(f"Wrote {MD_PATH} ({len(rows)} rows, last updated {last_updated})")
+
+
+def setup(app):
+    """Entry point Sphinx calls when loaded as a local extension."""
+    main()
+    return {"parallel_read_safe": True, "parallel_write_safe": True}
 
 
 if __name__ == "__main__":

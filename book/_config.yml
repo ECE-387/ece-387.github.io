@@ -52,6 +52,8 @@ sphinx:
     html_css_files: ['custom.css']
   extra_extensions:   # A list of extra extensions to load by Sphinx.
   - sphinx_inline_tabs
+  local_extensions:   # Regenerates schedule.md from schedule.xlsx before every build.
+    make_schedule: .
 
 parse:
   myst_enable_extensions:

@@ -4,12 +4,10 @@ ECE387 Course Web
 ### How to install required Python packages? 
 - Open a terminal.
 - Navigate to the root folder and find requirements.txt
-- run `pip install -r requirements.txt` for Windows machines
-- run `pip install -r requirements_linux.txt` for Linux machines
+- run `pip install -r requirements.txt`
 - I recommned using a virtual environment.
 
 ### How to build and publish?
-- Run `sudo apt install ghp-import`
 - Run the following under the `book` folder.
 - Build: `jupyter-book build --all .`  
 - Publish: `ghp-import -n -p -f _build/html` 
@@ -19,9 +17,10 @@ ECE387 Course Web
 - The `Schedule` sheet has columns `Lesson`, `Topic`, `Link`, `Due`. `Link` is
   the relative path for a Lab link (e.g. `Labs/Lab1_Linux.md`); leave it blank
   for a plain topic with no link.
-- Regenerate `schedule.md` under the `book` folder: `python make_schedule.py`
-  This also stamps the "Last Updated" line with today's date.
-- Then build/publish as above.
+- `schedule.md` regenerates automatically — every `jupyter-book build` runs
+  `book/make_schedule.py` as a Sphinx extension (see `_config.yml`:
+  `sphinx.local_extensions`) and stamps the "Last Updated" line with today's
+  date. No manual step needed; just edit the Excel file and build.
 
 ### Recommended extensions for vscode
 - Python, Python Extension Pack
