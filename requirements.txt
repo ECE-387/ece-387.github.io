@@ -1,0 +1,30 @@
+# Requirements for building and publishing this Jupyter Book site.
+# Regenerated from a review of every .md file in book/ (and their referenced
+# .py sample files): no notebook or MyST code-cell in this repo is actually
+# executed at build time (_config.yml has no jupytext-paired .md/.ipynb and
+# no {code-cell} directives), so only the documentation toolchain is needed.
+# The robot/master setup guides under book/Appendix reference packages like
+# dlib, opencv-python, scipy, pupil-apriltags, ultralytics and torch, but
+# those are installed on the robot's own Ubuntu/ROS2 machine, not here.
+
+# Core Jupyter Book build toolchain (pulls in Sphinx, myst-parser, myst-nb,
+# pydata-sphinx-theme, sphinx-book-theme, and the other sphinx-* extensions
+# jupyter-book depends on).
+# Pinned to the 1.x (Sphinx-based) line: jupyter-book 2.x is a ground-up
+# rewrite on the new MyST-MD engine, uses myst.yml instead of
+# _config.yml/_toc.yml, and cannot build this repo's existing structure.
+jupyter-book<2
+myst-nb
+
+# Converts between .ipynb and MyST markdown (see README: "Convert jupyter
+# notebook to markdown")
+jupytext
+
+# MyST extension used in book/_config.yml (parse.myst_enable_extensions: linkify)
+linkify-it-py
+
+# Sphinx extension loaded via book/_config.yml (sphinx.extra_extensions)
+sphinx-inline-tabs
+
+# Publishes the built site (see README: "ghp-import -n -p -f _build/html")
+ghp-import
