@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab9: SLAM &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab9_SLAM_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab9_SLAM_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab9: SLAM</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#who-does-what-read-this-first">🧩 Who Does What? (Read This First)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-ros2-client-libraries">🌱 Pre-Lab: ROS2 Client Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedures">🛠️ Lab Procedures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-with-slam-toolbox-in-gazebo"><strong>1. Mapping with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> in Gazebo</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-while-mapping-slam-nav2"><strong>2. Navigating While Mapping (SLAM + Nav2)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autonomous-waypoint-navigation-in-gazebo"><strong>3. Autonomous Waypoint Navigation in Gazebo</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigation-with-a-saved-map-localization-mode"><strong>4. Navigation with a Saved Map (Localization Mode)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-real-robot"><strong>5. (Optional) Real Robot</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-the-robot-won-t-reach-its-goal">🔧 Troubleshooting: The Robot Won’t Reach Its Goal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab9-slam">
+<h1>🔬 Lab9: SLAM<a class="headerlink" href="#lab9-slam" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to explain what SLAM does and how it differs from localization on a known map.</p></li>
+<li><p>Students should be able to build and save a map with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code>, and plot it with Python.</p></li>
+<li><p>Students should be able to launch the Nav2 navigation stack and explain which nodes provide the map, the <code class="docutils literal notranslate"><span class="pre">map</span></code>→<code class="docutils literal notranslate"><span class="pre">odom</span></code> transform and the velocity commands.</p></li>
+<li><p>Students should be able to write a ROS2 action client that sends waypoints to Nav2.</p></li>
+<li><p>Students should be able to diagnose a robot that does not reach its goal by inspecting topics, TF and costmaps.</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>📜 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>In this project, we will enable our robot to autonomously navigate an unknown maze and build a map of the environment. As in the previous lab, we will use LiDAR to detect the walls of the maze (or obstacles) surrounding the robot. We will be utilizing the Simultaneous Localization and Mapping (SLAM) library provided by ROS2 and TurtleBot3.</p>
+<p>SLAM, or Simultaneous Localization and Mapping, is a process used in robotics to enable a robot to build a map of an unknown environment while simultaneously determining its location within that map. It involves combining sensor data, algorithms, and probabilistic methods to perform real-time mapping and localization. SLAM is crucial for autonomous robots to operate effectively in environments where pre-existing maps are not available.</p>
+<p>SLAM is one of the fundamental algorithms in robotics and is widely used in applications such as autonomous vehicles, drone navigation, and robotic vacuum cleaners. It enables robots to navigate dynamic and unfamiliar environments without relying on GPS or pre-defined maps, which is essential for many real-world scenarios.</p>
+<p>SLAM integrates data from sensors like LiDAR and odometry to construct and update a map while estimating the robot’s position. Through statistical methods like Kalman Filters or Particle Filters, SLAM corrects errors in localization and mapping to achieve accurate results. While the underlying mathematics involves advanced topics in statistics and optimization, libraries provided in ROS2 simplify SLAM’s implementation, making it accessible for practical applications.</p>
+<p>We will use <strong><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code></strong> in this lab. It is the SLAM package that Nav2 uses by default, it is actively maintained for ROS 2 Jazzy, and it works with the 2D LiDAR on our robots with very little configuration. (Earlier versions of this course used Cartographer. We switched because Cartographer is no longer actively developed.)</p>
+<section id="who-does-what-read-this-first">
+<h3>🧩 Who Does What? (Read This First)<a class="headerlink" href="#who-does-what-read-this-first" title="Link to this heading">#</a></h3>
+<p>Navigation fails most often because two nodes provide the same thing, or nobody does. Keep this table in mind, because every launch command in this lab turns some of these on and some off:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Job</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> (mapping mode)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">map_server</span></code> + <code class="docutils literal notranslate"><span class="pre">AMCL</span></code> (saved-map mode)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Publishes the <code class="docutils literal notranslate"><span class="pre">/map</span></code> topic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> (it builds the map)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">map_server</span></code> (it loads <code class="docutils literal notranslate"><span class="pre">map.yaml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Publishes the <code class="docutils literal notranslate"><span class="pre">map</span></code> → <code class="docutils literal notranslate"><span class="pre">odom</span></code> transform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AMCL</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Needs an initial pose</p></td>
+<td><p>No. The map origin is where the robot started.</p></td>
+<td><p>Yes. You must tell AMCL where the robot is.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The rest of the Nav2 stack is the same in both modes: planner, controller, costmaps, behavior tree and <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> output.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">turtlebot3_navigation2</span> <span class="pre">navigation2.launch.py</span></code> always starts <code class="docutils literal notranslate"><span class="pre">map_server</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">AMCL</span></code>, because it is the saved-map launch file. If you start it together with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code>, two nodes publish <code class="docutils literal notranslate"><span class="pre">/map</span></code> and two nodes publish <code class="docutils literal notranslate"><span class="pre">map</span></code> → <code class="docutils literal notranslate"><span class="pre">odom</span></code>. The robot will “know” the wrong map and fail to reach its goals. In mapping mode use <code class="docutils literal notranslate"><span class="pre">nav2_bringup</span> <span class="pre">navigation_launch.py</span></code> instead, as shown below.</p>
+</div>
+</section>
+</section>
+<section id="pre-lab-ros2-client-libraries">
+<h2>🌱 Pre-Lab: ROS2 Client Libraries<a class="headerlink" href="#pre-lab-ros2-client-libraries" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate.html">ROS2 Intermediate Tutorials</a> on <code class="docutils literal notranslate"><span class="pre">actions</span></code>  are a great starting point for learning about ROS2 action servers and clients.</p>
+<a class="reference internal image-reference" href="../_images/Lab9_ROS2_ActionTutorials.png"><img alt="../_images/Lab9_ROS2_ActionTutorials.png" class="align-center" src="../_images/Lab9_ROS2_ActionTutorials.png" style="width: 800px;" />
+</a>
+<br>  
+<p>Complete the following three tutorials. <strong>Important:</strong> Skip <strong>C++</strong> tutorials and focus only on the <strong>Python</strong> tutorials.</p>
+<ol class="arabic simple">
+<li><p><strong>Managing Dependencies with rosdep</strong></p>
+<ul class="simple">
+<li><p>No need to install anything - your computer already has all the required packages set up.</p></li>
+</ul>
+</li>
+<li><p><strong>Creating an action</strong></p>
+<ul class="simple">
+<li><p>Make sure you’re working in the <code class="docutils literal notranslate"><span class="pre">ros2_ws</span></code> workspace. Avoid using the <code class="docutils literal notranslate"><span class="pre">master_ws</span></code> workspace for this one.</p></li>
+</ul>
+</li>
+<li><p><strong>Writing an action server and client (Python)</strong></p>
+<ul class="simple">
+<li><p>As instructed at the end of this tutorial, run the action client.  When the feedback appears on the screen, capture a screenshot and upload it to Gradescope.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="lab-procedures">
+<h2>🛠️ Lab Procedures<a class="headerlink" href="#lab-procedures" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Copy <a class="reference download internal" download="" href="../_downloads/5a48aa0ea8b11d244579db676bebcc79/burger_nav2_new.yaml"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">burger_nav2_new.yaml</span></code></span></a> to your home directory. It is the stock TurtleBot3 Nav2 parameter file with a smaller <code class="docutils literal notranslate"><span class="pre">inflation_radius</span></code> (0.3 m instead of 0.5 m) and a tighter <code class="docutils literal notranslate"><span class="pre">xy_goal_tolerance</span></code> (0.10 m instead of 0.25 m), both better suited to our narrow maze. The changed lines are marked <code class="docutils literal notranslate"><span class="pre">ECE387</span></code>. Every Nav2 command below uses <code class="docutils literal notranslate"><span class="pre">params_file:=$HOME/burger_nav2_new.yaml</span></code>.</p>
+</div>
+<section id="mapping-with-slam-toolbox-in-gazebo">
+<h3><strong>1. Mapping with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> in Gazebo</strong><a class="headerlink" href="#mapping-with-slam-toolbox-in-gazebo" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Download the <a class="reference download internal" download="" href="../_downloads/2f4f245279e8412cccea4a01cc4d1d76/maze.tar.xz"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">maze</span> <span class="pre">Gazebo</span> <span class="pre">files</span></code></span></a>. Extract the files and place them in the appropriate directories within <code class="docutils literal notranslate"><span class="pre">~/master_ws/src/turtlebot3_simulations/turtlebot3_gazebo</span></code>. Make sure to merge the new directories with the existing ones, then run <code class="docutils literal notranslate"><span class="pre">ccbuild</span></code>.</p></li>
+<li><p>Start the Gazebo simulation with the maze world:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_gazebo<span class="w"> </span>maze.launch.py
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/Proj1_GazeboInit.png"><img alt="../_images/Proj1_GazeboInit.png" class="align-center" src="../_images/Proj1_GazeboInit.png" style="width: 400px;" />
+</a>
+</li>
+<li><p>In a new terminal, start <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> in <em>online asynchronous</em> mode:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>slam_toolbox<span class="w"> </span>online_async_launch.py<span class="w"> </span>use_sim_time:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">use_sim_time:=true</span></code> makes the node follow the Gazebo clock. Forgetting it is the most common reason for “TF timestamp” errors in simulation.</p></li>
+<li><p>“Online” means it works on live data. “Async” means it processes scans as fast as it can instead of one at a time.</p></li>
+</ul>
+</li>
+<li><p>In a third terminal, open RViz with the Nav2 configuration, which already includes a Map display:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>nav2_bringup<span class="w"> </span>rviz_launch.py
+</pre></div>
+</div>
+<p>If the map does not appear, set the Fixed Frame to <code class="docutils literal notranslate"><span class="pre">map</span></code> and add a <code class="docutils literal notranslate"><span class="pre">Map</span></code> display on the <code class="docutils literal notranslate"><span class="pre">/map</span></code> topic.</p>
+</li>
+<li><p>Use the gamepad to drive the robot through the maze:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>lab4_gamepad<span class="w"> </span>gamepad.launch.py
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Black pixels are obstacles (walls), light gray is free space, and dark gray is unknown.</p></li>
+<li><p>Drive slowly and complete a loop. When the robot returns to a place it has seen before, <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> performs a <em>loop closure</em> and corrects accumulated drift. Watch the map snap into alignment.</p></li>
+</ul>
+</li>
+<li><p>Check the transform tree. In another terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_tools<span class="w"> </span>view_frames
+</pre></div>
+</div>
+<p>Open the generated <code class="docutils literal notranslate"><span class="pre">frames.pdf</span></code>. You should see <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">→</span> <span class="pre">odom</span> <span class="pre">→</span> <span class="pre">base_footprint</span> <span class="pre">→</span> <span class="pre">base_link</span> <span class="pre">→</span> <span class="pre">…</span></code>. Who publishes the <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">→</span> <span class="pre">odom</span></code> link? (Use <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/tf</span> <span class="pre">--once</span></code> and look at the <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>, or consult the table in the overview.)</p>
+</li>
+<li><p>After mapping the maze, save the map:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>nav2_map_server<span class="w"> </span>map_saver_cli<span class="w"> </span>-f<span class="w"> </span>~/map
+</pre></div>
+</div>
+</li>
+<li><p>Confirm that two files, <code class="docutils literal notranslate"><span class="pre">map.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">map.pgm</span></code>, have been created in your home directory. View <code class="docutils literal notranslate"><span class="pre">map.yaml</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>map.yaml
+</pre></div>
+</div>
+<p>Example output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>image:<span class="w"> </span>map.pgm
+mode:<span class="w"> </span>trinary
+resolution:<span class="w"> </span><span class="m">0</span>.05
+origin:<span class="w"> </span><span class="o">[</span>-0.5,<span class="w"> </span>-0.7,<span class="w"> </span><span class="m">0</span><span class="o">]</span>
+negate:<span class="w"> </span><span class="m">0</span>
+occupied_thresh:<span class="w"> </span><span class="m">0</span>.65
+free_thresh:<span class="w"> </span><span class="m">0</span>.25
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">resolution</span></code>: each pixel represents 0.05 m × 0.05 m in the real world.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">origin</span></code>: <code class="docutils literal notranslate"><span class="pre">[-0.5,</span> <span class="pre">-0.7,</span> <span class="pre">0]</span></code> means the lower-left corner of the image is at (-0.5 m, -0.7 m) in the map frame.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">occupied_thresh</span></code>: occupancy values above 0.65 are “occupied”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">free_thresh</span></code>: occupancy values below 0.25 are “free”.</p></li>
+</ul>
+</li>
+<li><p>Download <a class="reference download internal" download="" href="../_downloads/a32d27a1097ea56816ba5a546338e9d9/map_plotter.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">map_plotter.py</span></code></span></a> to your home directory and make it executable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>+x<span class="w"> </span>map_plotter.py
+</pre></div>
+</div>
+</li>
+<li><p>Verify the file permissions using <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>If asked about the command to make a file executable only for the owner, you should know the answer for your GR. 😉</p>
+</div>
+</li>
+<li><p>Complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code> section in <code class="docutils literal notranslate"><span class="pre">map_plotter.py</span></code>, then run it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./map_plotter.py
+</pre></div>
+</div>
+</li>
+<li><p>Verify that the map dimensions match the actual maze. Each wall piece is <strong>0.18 meters</strong> long.</p></li>
+</ol>
+</section>
+<section id="navigating-while-mapping-slam-nav2">
+<h3><strong>2. Navigating While Mapping (SLAM + Nav2)</strong><a class="headerlink" href="#navigating-while-mapping-slam-nav2" title="Link to this heading">#</a></h3>
+<p>Now we add Nav2, so the robot can plan paths on the map that <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> is building.</p>
+<ol class="arabic">
+<li><p><strong>Check the velocity message type first.</strong> Nav2 and the robot must agree on the type of <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>, or the robot silently ignores Nav2. Jazzy’s TurtleBot3 packages default to <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/TwistStamped</span></code> (<code class="docutils literal notranslate"><span class="pre">enable_stamped_cmd_vel:</span> <span class="pre">true</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/cmd_vel<span class="w"> </span>--verbose
+</pre></div>
+</div>
+<p>Every publisher and subscriber listed must show the same type. If your gamepad node publishes <code class="docutils literal notranslate"><span class="pre">Twist</span></code> while Nav2 and the robot use <code class="docutils literal notranslate"><span class="pre">TwistStamped</span></code> (or the reverse), one of them has to change. Ask your instructor which one your class uses.</p>
+</li>
+<li><p>Start the simulation and <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> as in Part 1 (Gazebo world, then <code class="docutils literal notranslate"><span class="pre">online_async_launch.py</span> <span class="pre">use_sim_time:=true</span></code>).</p></li>
+<li><p>Start the Nav2 <strong>navigation</strong> stack. This is the planner, controller and costmaps, <strong>without</strong> <code class="docutils literal notranslate"><span class="pre">map_server</span></code> and <code class="docutils literal notranslate"><span class="pre">AMCL</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>nav2_bringup<span class="w"> </span>navigation_launch.py<span class="w"> </span>use_sim_time:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>params_file:<span class="o">=</span><span class="nv">$HOME</span>/burger_nav2_new.yaml
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Do <strong>not</strong> use <code class="docutils literal notranslate"><span class="pre">turtlebot3_navigation2</span> <span class="pre">navigation2.launch.py</span></code> here. It also starts <code class="docutils literal notranslate"><span class="pre">map_server</span></code> and <code class="docutils literal notranslate"><span class="pre">AMCL</span></code>, which would compete with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> (see the table in the overview).</p>
+</div>
+</li>
+<li><p>Open RViz:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>nav2_bringup<span class="w"> </span>rviz_launch.py
+</pre></div>
+</div>
+<p>Show the <code class="docutils literal notranslate"><span class="pre">Global</span> <span class="pre">Costmap</span></code> and <code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">Costmap</span></code> using the checkboxes in the <code class="docutils literal notranslate"><span class="pre">Displays</span></code> sidebar.</p>
+<a class="reference internal image-reference" href="../_images/Lab9_Nav2CostMap.png"><img alt="../_images/Lab9_Nav2CostMap.png" class="align-center" src="../_images/Lab9_Nav2CostMap.png" style="width: 400px;" />
+</a>
+</li>
+<li><p>There is no need for <strong>2D Pose Estimate</strong> in this mode: the map frame starts where the robot started. Use the <strong>Nav2 Goal</strong> tool in RViz to click a goal on the map. The robot should plan a path (the thin line), drive along it, and keep updating the map.</p></li>
+<li><p>If the robot does not move, work through the troubleshooting list at the end of this lab before asking for help.</p></li>
+<li><p>Explore the entire world and create a map. Ensure you have dark gray obstacles.</p></li>
+<li><p>Take a screenshot of the RViz window by right clicking the title bar. Submit the screenshot on Gradescope.</p></li>
+</ol>
+</section>
+<section id="autonomous-waypoint-navigation-in-gazebo">
+<h3><strong>3. Autonomous Waypoint Navigation in Gazebo</strong><a class="headerlink" href="#autonomous-waypoint-navigation-in-gazebo" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Create a package named <code class="docutils literal notranslate"><span class="pre">lab9_slam</span></code> with the <code class="docutils literal notranslate"><span class="pre">BSD-3-Clause</span></code> license and dependencies <code class="docutils literal notranslate"><span class="pre">rclpy</span></code>, <code class="docutils literal notranslate"><span class="pre">geometry_msgs</span></code>, <code class="docutils literal notranslate"><span class="pre">nav2_msgs</span></code>, <code class="docutils literal notranslate"><span class="pre">action_msgs</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy</span></code>.</p>
+<p><em>Hint: There’s a way to include all dependencies at the time of package creation.</em></p>
+</li>
+<li><p>Download <a class="reference download internal" download="" href="../_downloads/b7049dc6698de7635984662911ac96f7/navigate_maze_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">navigate_maze_new.py</span></code></span></a>, rename it <code class="docutils literal notranslate"><span class="pre">navigate_maze.py</span></code>, and save it in the appropriate folder of your package.</p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> with the entry point <code class="docutils literal notranslate"><span class="pre">navigate</span> <span class="pre">=</span> <span class="pre">lab9_slam.navigate_maze:main</span></code>.</p></li>
+<li><p>Complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code> sections:</p>
+<ul class="simple">
+<li><p>Create the <code class="docutils literal notranslate"><span class="pre">NavigateToPose</span></code> action client for the <code class="docutils literal notranslate"><span class="pre">navigate_to_pose</span></code> action.</p></li>
+<li><p>Send the goal asynchronously and attach <code class="docutils literal notranslate"><span class="pre">goal_response_callback</span></code> to the returned future.</p></li>
+<li><p>Attach <code class="docutils literal notranslate"><span class="pre">goal_result_callback</span></code> to the result future.</p></li>
+<li><p>(Used in Part 4 only) Create the <code class="docutils literal notranslate"><span class="pre">/initialpose</span></code> publisher and publish the initial pose.</p></li>
+</ul>
+<p>Notice that the node never calls <code class="docutils literal notranslate"><span class="pre">time.sleep()</span></code> or blocks inside a callback. The one-second pause between goals is a one-shot timer. Blocking inside a callback would freeze the node’s executor.</p>
+</li>
+<li><p>Build the package: <code class="docutils literal notranslate"><span class="pre">ccbuild</span> <span class="pre">--packages-select</span> <span class="pre">lab9_slam</span></code>.</p></li>
+<li><p>Start, each in its own terminal: Gazebo (<code class="docutils literal notranslate"><span class="pre">maze.launch.py</span></code>), <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> (<code class="docutils literal notranslate"><span class="pre">online_async_launch.py</span> <span class="pre">use_sim_time:=true</span></code>), Nav2 (<code class="docutils literal notranslate"><span class="pre">navigation_launch.py</span> <span class="pre">use_sim_time:=true</span> <span class="pre">params_file:=$HOME/burger_nav2_new.yaml</span></code>), and RViz (<code class="docutils literal notranslate"><span class="pre">rviz_launch.py</span></code>).</p></li>
+<li><p>Run the waypoint node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab9_slam<span class="w"> </span>navigate
+</pre></div>
+</div>
+<p>Expected output (timings will differ):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span>maze_navigator<span class="o">]</span>:<span class="w"> </span>Nav2<span class="w"> </span>server<span class="w"> </span>available,<span class="w"> </span>starting<span class="w"> </span>navigation...
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span>maze_navigator<span class="o">]</span>:<span class="w"> </span>Sending<span class="w"> </span>goal<span class="w"> </span><span class="m">1</span>:<span class="w"> </span><span class="o">(</span><span class="m">0</span>.5,<span class="w"> </span><span class="m">0</span>.0<span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span>maze_navigator<span class="o">]</span>:<span class="w"> </span>Goal<span class="w"> </span>accepted,<span class="w"> </span>waiting<span class="w"> </span><span class="k">for</span><span class="w"> </span>result...
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span>maze_navigator<span class="o">]</span>:<span class="w"> </span>Goal<span class="w"> </span><span class="m">1</span><span class="w"> </span>reached!
+...
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span>maze_navigator<span class="o">]</span>:<span class="w"> </span>Completed<span class="w"> </span>navigating<span class="w"> </span>the<span class="w"> </span>maze!
+</pre></div>
+</div>
+<p>You may see the robot take some time to get the correct orientation at a corner.</p>
+</li>
+</ol>
+</section>
+<section id="navigation-with-a-saved-map-localization-mode">
+<h3><strong>4. Navigation with a Saved Map (Localization Mode)</strong><a class="headerlink" href="#navigation-with-a-saved-map-localization-mode" title="Link to this heading">#</a></h3>
+<p>Here we use the map saved in Part 1. <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> is <strong>not</strong> running, <code class="docutils literal notranslate"><span class="pre">map_server</span></code> provides <code class="docutils literal notranslate"><span class="pre">/map</span></code>, and <code class="docutils literal notranslate"><span class="pre">AMCL</span></code> (Adaptive Monte Carlo Localization) provides the <code class="docutils literal notranslate"><span class="pre">map</span></code> → <code class="docutils literal notranslate"><span class="pre">odom</span></code> transform by matching LiDAR scans against the map.</p>
+<ol class="arabic">
+<li><p>Start the simulation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_gazebo<span class="w"> </span>maze.launch.py
+</pre></div>
+</div>
+</li>
+<li><p>Start Nav2 in saved-map mode. This one launch file starts <code class="docutils literal notranslate"><span class="pre">map_server</span></code>, <code class="docutils literal notranslate"><span class="pre">AMCL</span></code>, the planner/controller and RViz:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_navigation2<span class="w"> </span>navigation2.launch.py<span class="w"> </span>use_sim_time:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>map:<span class="o">=</span><span class="nv">$HOME</span>/map.yaml<span class="w"> </span>params_file:<span class="o">=</span><span class="nv">$HOME</span>/burger_nav2_new.yaml
+</pre></div>
+</div>
+<p>You no longer need a manual <code class="docutils literal notranslate"><span class="pre">static_transform_publisher</span></code> or a hand-started <code class="docutils literal notranslate"><span class="pre">amcl</span></code> node: the lifecycle manager in this launch file starts them in the correct order.</p>
+</li>
+<li><p>Tell AMCL where the robot is: use the <strong>2D Pose Estimate</strong> tool in RViz (click the robot’s location and drag the arrow to match its heading), <strong>or</strong> let <code class="docutils literal notranslate"><span class="pre">navigate_maze.py</span></code> publish the initial pose by starting it with <code class="docutils literal notranslate"><span class="pre">--ros-args</span> <span class="pre">-p</span> <span class="pre">initial_pose:=true</span></code>.</p>
+<ul class="simple">
+<li><p>Watch the green particle cloud. It should shrink to a tight cluster around the robot as it moves.</p></li>
+<li><p>If the particles never converge, the initial pose was wrong. Set it again.</p></li>
+</ul>
+</li>
+<li><p>Check the transform:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>map<span class="w"> </span>odom
+</pre></div>
+</div>
+<p>Once AMCL is running, this prints a transform that changes slowly as AMCL corrects odometry drift. Translation and rotation are the <em>correction</em> AMCL applies between the map and the odometry frame.</p>
+</li>
+<li><p>Run the waypoint node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab9_slam<span class="w"> </span>navigate<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>initial_pose:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Reflect on Differences</strong>: Compare navigation with a saved map to navigating while mapping. Which was faster to reach each goal? Which one depends on a correct initial pose?</p></li>
+</ol>
+</section>
+<section id="optional-real-robot">
+<h3><strong>5. (Optional) Real Robot</strong><a class="headerlink" href="#optional-real-robot" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Run heavy nodes on the master, not the Pi.</strong> Only <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> runs on the robot. <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code>, Nav2 and RViz run on the master.</p></li>
+<li><p><strong>Match the clocks.</strong> TF compares timestamps, and a robot clock that is off by even a second breaks navigation. On the robot and on the master, run <code class="docutils literal notranslate"><span class="pre">date</span></code> and compare. If they differ, set the robot’s clock from the master (you will be asked for the robot’s password):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-t<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s2">"sudo date -s '</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%Y-%m-%d %H:%M:%S'</span><span class="k">)</span><span class="s2">'"</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>If you see <code class="docutils literal notranslate"><span class="pre">sudo:</span> <span class="pre">unable</span> <span class="pre">to</span> <span class="pre">resolve</span> <span class="pre">host</span> <span class="pre">robotX</span></code>, log on to the robot, run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">nano</span> <span class="pre">/etc/hosts</span></code>, and add the line <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span>&#160;&#160; <span class="pre">robotX</span></code>.</p></li>
+<li><p>If the time zone differs, run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">timedatectl</span> <span class="pre">set-timezone</span> <span class="pre">America/Denver</span></code> on the robot.</p></li>
+</ul>
+</li>
+<li><p>Start <code class="docutils literal notranslate"><span class="pre">bringup</span></code> on the robot and check the LiDAR:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/scan
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">/scan</span></code> shows no data on the master, review the QoS note in Lab 8 (the LiDAR publishes <code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>).</p>
+</li>
+<li><p>Start <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> <strong>without</strong> <code class="docutils literal notranslate"><span class="pre">use_sim_time</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>slam_toolbox<span class="w"> </span>online_async_launch.py<span class="w"> </span>use_sim_time:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</li>
+<li><p>Start Nav2 and RViz <strong>without</strong> <code class="docutils literal notranslate"><span class="pre">use_sim_time</span></code> (the default is <code class="docutils literal notranslate"><span class="pre">false</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>nav2_bringup<span class="w"> </span>navigation_launch.py<span class="w"> </span>params_file:<span class="o">=</span><span class="nv">$HOME</span>/burger_nav2_new.yaml
+ros2<span class="w"> </span>launch<span class="w"> </span>nav2_bringup<span class="w"> </span>rviz_launch.py
+</pre></div>
+</div>
+</li>
+<li><p>Click a Nav2 Goal about one meter in front of the robot. Start simple. Then run <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">lab9_slam</span> <span class="pre">navigate</span></code>.</p></li>
+<li><p>For a saved map on the real robot, repeat Part 4 without <code class="docutils literal notranslate"><span class="pre">use_sim_time:=true</span></code>.</p></li>
+</ol>
+</section>
+<section id="troubleshooting-the-robot-won-t-reach-its-goal">
+<h3>🔧 Troubleshooting: The Robot Won’t Reach Its Goal<a class="headerlink" href="#troubleshooting-the-robot-won-t-reach-its-goal" title="Link to this heading">#</a></h3>
+<p>Work through these in order. Each takes a minute.</p>
+<ol class="arabic simple">
+<li><p><strong>Is Nav2 actually commanding the robot?</strong>
+<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/cmd_vel</span></code> while a goal is active. No messages: Nav2 is not planning (check the Nav2 terminal for errors). Messages but no motion: type mismatch (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">info</span> <span class="pre">/cmd_vel</span> <span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">Twist</span></code> vs <code class="docutils literal notranslate"><span class="pre">TwistStamped</span></code>) or nothing is listening.</p></li>
+<li><p><strong>Is there exactly one <code class="docutils literal notranslate"><span class="pre">/map</span></code> publisher and one <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">→</span> <span class="pre">odom</span></code> publisher?</strong>
+<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">info</span> <span class="pre">/map</span> <span class="pre">--verbose</span></code>. Two publishers means you started both a SLAM node and <code class="docutils literal notranslate"><span class="pre">map_server</span></code>. Stop the one that does not belong to your mode.</p></li>
+<li><p><strong>Is the TF tree complete and fresh?</strong>
+<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">tf2_tools</span> <span class="pre">view_frames</span></code>, and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">tf2_ros</span> <span class="pre">tf2_echo</span> <span class="pre">map</span> <span class="pre">base_footprint</span></code>. Errors like “extrapolation into the future” mean a clock mismatch (robot vs master) or a missing <code class="docutils literal notranslate"><span class="pre">use_sim_time</span></code>.</p></li>
+<li><p><strong>Does the costmap leave room for the robot?</strong>
+In RViz, look at the Global Costmap. If the corridor is entirely colored as obstacle, the path is blocked: reduce <code class="docutils literal notranslate"><span class="pre">inflation_radius</span></code> in the params file.</p></li>
+<li><p><strong>Is the goal on free space?</strong> A goal inside a wall or an unknown (dark gray) area is rejected or aborted.</p></li>
+<li><p><strong>Saved-map mode: is the initial pose right?</strong> If the green particles are scattered, set the 2D Pose Estimate again.</p></li>
+<li><p><strong>Read the Nav2 log.</strong> <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">plan</span></code>, <code class="docutils literal notranslate"><span class="pre">Control</span> <span class="pre">loop</span> <span class="pre">missed</span> <span class="pre">its</span> <span class="pre">desired</span> <span class="pre">rate</span></code>, and <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">is</span> <span class="pre">stuck</span></code> each point to a different cause above.</p></li>
+</ol>
+</section>
+</section>
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>[10 Points] Complete the <code class="docutils literal notranslate"><span class="pre">map_plotter.py</span></code> Script</strong></p>
+<ul class="simple">
+<li><p>Ensure the script is fully functional and implements all required features.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Complete the <code class="docutils literal notranslate"><span class="pre">navigate_maze.py</span></code> Script</strong></p>
+<ul class="simple">
+<li><p>Ensure the script is fully functional and implements all required features.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Submit Screenshots</strong></p>
+<ul class="simple">
+<li><p>Submit the two screenshots on Gradescope: the action-client feedback from the pre-lab and the RViz map.</p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Demonstration</strong></p>
+<ul class="simple">
+<li><p>Show the robot successfully navigating all waypoints of the maze in the simulation environment.</p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Reflection and Analysis</strong></p>
+<ul class="simple">
+<li><p>Provide your reflection and analysis on Gradescope. Include (a) the table from the overview filled in for your own words, (b) the comparison from Part 4, and (c) one problem you hit and how the troubleshooting list helped you find it.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#who-does-what-read-this-first">🧩 Who Does What? (Read This First)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-ros2-client-libraries">🌱 Pre-Lab: ROS2 Client Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedures">🛠️ Lab Procedures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-with-slam-toolbox-in-gazebo"><strong>1. Mapping with <code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code> in Gazebo</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-while-mapping-slam-nav2"><strong>2. Navigating While Mapping (SLAM + Nav2)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#autonomous-waypoint-navigation-in-gazebo"><strong>3. Autonomous Waypoint Navigation in Gazebo</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigation-with-a-saved-map-localization-mode"><strong>4. Navigation with a Saved Map (Localization Mode)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-real-robot"><strong>5. (Optional) Real Robot</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-the-robot-won-t-reach-its-goal">🔧 Troubleshooting: The Robot Won’t Reach Its Goal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

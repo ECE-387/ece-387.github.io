@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab2: ROS &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab2_ROS_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab2_ROS_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab2: ROS</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-introduction">📜 ROS Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-use-this-lab">💻 How to Use This Lab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-environment">1. Configuring environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-turtlesim-ros2-and-rqt">2. Using turtlesim, ros2, and rqt</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-nodes">3. Understanding nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-topics">4. Understanding topics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-services">5. Understanding services</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-parameters">6. Understanding parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-actions">7. Understanding actions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-rqt-console-to-view-logs">8. Using rqt_console to view logs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launching-nodes">9. Launching nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-and-playing-back-data">10. Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">📚 Credits</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab2-ros">
+<h1>🔬 Lab2: ROS<a class="headerlink" href="#lab2-ros" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to configure and verify a ROS2 environment, including understanding how environment variables and workspace setup influence ROS behavior.</p></li>
+<li><p>Students should be able to interact with ROS2 command‑line tools, using nodes, topics, services, parameters, and actions to control and observe system behavior.</p></li>
+<li><p>Students should be able to visualize ROS computation graphs and system activity, using tools such as rqt_graph and rqt_console to interpret node interactions and debug runtime events.</p></li>
+<li><p>Students should be able to record and replay ROS2 data, creating bag files, managing directory structures, and validating recorded sensor or simulation data.</p></li>
+</ul>
+</section>
+<section id="ros-introduction">
+<h2>📜 ROS Introduction<a class="headerlink" href="#ros-introduction" title="Link to this heading">#</a></h2>
+<p>The Robot Operating System (ROS) is a flexible framework for writing robot software. It is a collection of tools, libraries, and conventions that aim to simplify the task of creating complex and robust robot behavior across a wide variety of robotic platforms. ROS is sometimes called a meta operating system because it performs many functions of an operating system, but it requires a computer’s operating system such as Linux.</p>
+<p>Why? Because creating truly robust, general-purpose robot software is hard. From the robot’s perspective, problems that seem trivial to humans often vary wildly between instances of tasks and environments. Dealing with these variations is so hard that no single individual, laboratory, or institution can hope to do it on their own.</p>
+<p>As a result, ROS was built from the ground up to encourage collaborative robotics software development. For example, one laboratory might have experts in mapping indoor environments, and could contribute a world-class system for producing maps. Another group might have experts at using maps to navigate, and yet another group might have discovered a computer vision approach that works well for recognizing small objects in clutter. ROS was designed specifically for groups like these to collaborate and build upon each other’s work.</p>
+<p>ROS 2 Jazzy Jalisco: <a class="reference external" href="https://docs.ros.org/en/jazzy/">https://docs.ros.org/en/jazzy/</a></p>
+</section>
+<section id="how-to-use-this-lab">
+<h2>💻 How to Use This Lab<a class="headerlink" href="#how-to-use-this-lab" title="Link to this heading">#</a></h2>
+<p>This page <strong>contains the whole lab</strong>. For each topic you will find:</p>
+<ol class="arabic simple">
+<li><p>📖 <strong>Official tutorial</strong>: a link to the matching page of the <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html">ROS 2 Jazzy documentation</a>. Open it if you want more detail or pictures. You do <strong>not</strong> need it to finish the lab, and in a few places this lab asks you to do something <em>different</em> from the official page. Where the two disagree, <strong>this page wins</strong>.</p></li>
+<li><p>⌨️ <strong>Do this</strong>: the commands to run, with short explanations.</p></li>
+<li><p>🧪 <strong>Check yourself</strong>: questions you should be able to answer before moving on.</p></li>
+<li><p>🎯 <strong>Graded</strong>: marks any step that produces something you submit.</p></li>
+</ol>
+<a class="reference internal image-reference" href="../_images/Lab2_ROS_Tutorials.png"><img alt="../_images/Lab2_ROS_Tutorials.png" class="align-center" src="../_images/Lab2_ROS_Tutorials.png" style="width: 800px;" />
+</a>
+<br>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Graded items in this lab: <code class="docutils literal notranslate"><span class="pre">rqt_graph</span></code> screenshot (Step 4), 3-turtle screenshot (Step 5), bag file in <code class="docutils literal notranslate"><span class="pre">lab2/bag_files</span></code> (Step 10). Expect 2–3 hours in total.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do <strong>not</strong> take pictures of your screen with a phone. You will receive a grade of -10 every time you submit one. Use a screenshot (<code class="docutils literal notranslate"><span class="pre">Print</span> <span class="pre">Screen</span></code>, or right-click the title bar and choose <code class="docutils literal notranslate"><span class="pre">Take</span> <span class="pre">Screenshot</span></code>).</p>
+</div>
+<div class="seealso admonition">
+<p class="admonition-title">Where the text on this page comes from</p>
+<p>The command walk-throughs below are condensed and adapted from the <strong>ROS 2 Documentation, Jazzy: Beginner: CLI tools</strong> tutorials (<a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html">https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html</a>), © Open Robotics, which are licensed under the <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license (CC BY 4.0)</a>. The text was shortened, reorganized and combined with ECE 387 instructions, and the grading requirements are ours. The introductory paragraphs about ROS come from the ROS wiki (<a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). The turtlesim screenshots on the official pages are not reproduced here.</p>
+</div>
+<section id="configuring-environment">
+<span id="id1"></span><h3>1. Configuring environment<a class="headerlink" href="#configuring-environment" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">Configuring your ROS 2 environment</a></p>
+<p>ROS 2 finds its programs and settings through <em>environment variables</em>, which a <code class="docutils literal notranslate"><span class="pre">source</span></code> command and your <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> set up. The official page explains how to source the installation yourself. <strong>On our computers this is already done for you, so do not run the install or sourcing commands from the official page.</strong> Instead:</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>Open the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span>
+gedit<span class="w"> </span>.bashrc
+</pre></div>
+</div>
+</li>
+<li><p>You should see the following lines at the bottom:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source the ROS 2 Jazzy environment so ros2 commands are available</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+
+<span class="c1"># Source the student's own workspace if it has been built.</span>
+<span class="c1"># "2&gt;/dev/null || true" suppresses the error if it doesn't exist yet.</span>
+<span class="nb">source</span><span class="w"> </span>~/master_ws/install/setup.bash<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">TURTLEBOT3_MODEL</span><span class="o">=</span>burger
+<span class="nb">export</span><span class="w"> </span><span class="nv">RMW_IMPLEMENTATION</span><span class="o">=</span>rmw_fastrtps_cpp
+
+<span class="c1"># colcon helpers</span>
+<span class="nb">source</span><span class="w"> </span>/usr/share/colcon_cd/function/colcon_cd.sh
+<span class="nb">export</span><span class="w"> </span><span class="nv">_colcon_cd_root</span><span class="o">=</span>/opt/ros/jazzy/
+<span class="nb">source</span><span class="w"> </span>/usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+
+<span class="c1"># ROS_DOMAIN_ID separates ROS2 traffic between different robot pairs.</span>
+<span class="c1"># Each student should set this e.g.: export ROS_DOMAIN_ID=X</span>
+<span class="c1"># where X is the robot ID.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">99</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LDS_MODEL</span><span class="o">=</span>LDS-02<span class="w">   </span><span class="c1"># Replace with LDS-03 if using new LIDAR</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=X</span></code> to the number of your robot (<code class="docutils literal notranslate"><span class="pre">RobotX</span></code>), and <code class="docutils literal notranslate"><span class="pre">LDS_MODEL</span></code> to the LiDAR your robot carries (see <a class="reference internal" href="../Appendix/RobotSetupJazzy.html#lds-configuration"><span class="std std-ref">here</span></a>). Save and exit.</p></li>
+<li><p>Open a <strong>new terminal</strong> and check:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>printenv<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>ROS
+</pre></div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">ROS_DISTRO=jazzy</span></code>, your <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>, and more. These variables mean:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ROS_DISTRO</span></code>: which ROS release you are using.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>: ROS 2 nodes with the same ID can talk to each other, nodes with a different ID cannot. We use one ID per robot–master pair so that classmates do not drive each other’s robot.</p></li>
+</ul>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: Why is <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> different for every pair? What would happen if two pairs used <code class="docutils literal notranslate"><span class="pre">0</span></code>?</p>
+</section>
+<section id="using-turtlesim-ros2-and-rqt">
+<h3>2. Using turtlesim, ros2, and rqt<a class="headerlink" href="#using-turtlesim-ros2-and-rqt" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html">Using turtlesim, ros2, and rqt</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> is a simple simulator, used to learn the ROS 2 tools. <strong>Do not install <code class="docutils literal notranslate"><span class="pre">turtlesim</span></code> or <code class="docutils literal notranslate"><span class="pre">rqt</span></code>: they are already installed.</strong></p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>In terminal 1, start the simulator:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node
+</pre></div>
+</div>
+<p>A window with a turtle appears. <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">&lt;package&gt;</span> <span class="pre">&lt;executable&gt;</span></code> starts one node.</p>
+</li>
+<li><p>In terminal 2, start the keyboard controller, click on its terminal, and drive the turtle with the arrow keys:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtle_teleop_key
+</pre></div>
+</div>
+</li>
+<li><p>In terminal 3, list what is running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list
+ros2<span class="w"> </span>topic<span class="w"> </span>list
+ros2<span class="w"> </span>service<span class="w"> </span>list
+ros2<span class="w"> </span>action<span class="w"> </span>list
+</pre></div>
+</div>
+</li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">rqt</span></code> (<code class="docutils literal notranslate"><span class="pre">rqt</span></code>), then choose <em>Plugins → Services → Service Caller</em>, press the refresh button, and select the <code class="docutils literal notranslate"><span class="pre">/spawn</span></code> service. Fill in <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code> and a <code class="docutils literal notranslate"><span class="pre">name</span></code>, and press <em>Call</em>. A second turtle appears.</p></li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: Which node publishes the turtle’s pose, and which node moves the turtle?</p>
+</section>
+<section id="understanding-nodes">
+<h3>3. Understanding nodes<a class="headerlink" href="#understanding-nodes" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html">Understanding nodes</a></p>
+<p>A <em>node</em> is a program that does one job and talks to other nodes over topics, services and actions.</p>
+<p>⌨️ <strong>Do this</strong> (with <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> and <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code> still running)</p>
+<ol class="arabic">
+<li><p>List nodes and ask one about itself:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list
+ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>/turtlesim
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">node</span> <span class="pre">info</span></code> lists the topics the node subscribes to and publishes, and its services and actions.</p>
+</li>
+<li><p><strong>Remap</strong> a node’s name when you start it. Stop <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node<span class="w"> </span>--ros-args<span class="w"> </span>--remap<span class="w"> </span>__node:<span class="o">=</span>my_turtle
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> again to see <code class="docutils literal notranslate"><span class="pre">/my_turtle</span></code>.</p>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: What does <code class="docutils literal notranslate"><span class="pre">--ros-args</span></code> tell <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span></code>? Why would you rename a node?</p>
+</section>
+<section id="understanding-topics">
+<h3>4. Understanding topics<a class="headerlink" href="#understanding-topics" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></p>
+<p>A <em>topic</em> is a named channel. Publishers send messages of one type to it, subscribers receive them. Many-to-many, one-way.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>Restart <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> (without the remap) and <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code>, then open <code class="docutils literal notranslate"><span class="pre">rqt_graph</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rqt_graph
+</pre></div>
+</div>
+<p>Try all the options of the checkboxes at the top of the window. Which settings hide the topics nobody is listening to? Which show the node-to-node view?</p>
+</li>
+<li><p>List topics, with their message types:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span>-t
+</pre></div>
+</div>
+</li>
+<li><p>Watch the data in <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> while you drive:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/turtle1/cmd_vel
+</pre></div>
+</div>
+</li>
+<li><p>Get information about the topic and its message type:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/turtle1/cmd_vel
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>geometry_msgs/msg/Twist
+</pre></div>
+</div>
+</li>
+<li><p>Publish a message yourself (once, then repeatedly):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/turtle1/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">"{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.8}}"</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--rate<span class="w"> </span><span class="m">1</span><span class="w"> </span>/turtle1/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">"{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.8}}"</span>
+</pre></div>
+</div>
+<p>(Stop the second with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>.)</p>
+</li>
+<li><p>Measure how often a topic is published:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/turtle1/pose
+</pre></div>
+</div>
+</li>
+<li><p>🎯 <strong>Graded:</strong> Recreate the graph shown below in <code class="docutils literal notranslate"><span class="pre">rqt_graph</span></code> and save it as a <code class="docutils literal notranslate"><span class="pre">.png</span></code>. The block locations may differ, but the structure must match. Use the <em>Save as image</em> button in the top-right corner. Submit it on Gradescope.</p>
+<a class="reference internal image-reference" href="../_images/Lab2_rqt_graph.png"><img alt="../_images/Lab2_rqt_graph.png" class="align-center" src="../_images/Lab2_rqt_graph.png" style="width: 720px;" />
+</a>
+ <br>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: What type does <code class="docutils literal notranslate"><span class="pre">/turtle1/cmd_vel</span></code> carry, and what are its two fields? Why does <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">pub</span> <span class="pre">--once</span></code> move the turtle only once?</p>
+</section>
+<section id="understanding-services">
+<h3>5. Understanding services<a class="headerlink" href="#understanding-services" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html">Understanding services</a></p>
+<p>A <em>service</em> is a request/response call: the client asks, the server answers once. Unlike a topic, it is two-way and not continuous.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>List services with their types and look at one type:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>list<span class="w"> </span>-t
+ros2<span class="w"> </span>service<span class="w"> </span><span class="nb">type</span><span class="w"> </span>/clear
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>turtlesim/srv/Spawn
+</pre></div>
+</div>
+<p>The text above the <code class="docutils literal notranslate"><span class="pre">---</span></code> line is the request, the text below is the response.</p>
+</li>
+<li><p>Call a service. Clear the turtle’s trail, then spawn a turtle:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/clear<span class="w"> </span>std_srvs/srv/Empty
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/spawn<span class="w"> </span>turtlesim/srv/Spawn<span class="w"> </span><span class="s2">"{x: 2, y: 2, theta: 0.2, name: ''}"</span>
+</pre></div>
+</div>
+<p>Leaving <code class="docutils literal notranslate"><span class="pre">name</span></code> empty lets turtlesim choose one (<code class="docutils literal notranslate"><span class="pre">turtle2</span></code>).</p>
+</li>
+<li><p>🎯 <strong>Graded:</strong> Spawn one more turtle so that <strong>three turtles</strong> are on the screen, with the new ones near the center of the window. Take a screenshot (right-click the title bar → <code class="docutils literal notranslate"><span class="pre">Take</span> <span class="pre">Screenshot</span></code>, or the <code class="docutils literal notranslate"><span class="pre">Print</span> <span class="pre">Screen</span></code> key) and submit it on Gradescope.</p>
+<a class="reference internal image-reference" href="../_images/Lab2_Spawn3Turtles.png"><img alt="../_images/Lab2_Spawn3Turtles.png" class="align-center" src="../_images/Lab2_Spawn3Turtles.png" style="width: 320px;" />
+</a>
+ <br>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: What is the difference between a service type’s request and response? Which services does <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> offer, and which of them takes no arguments?</p>
+</section>
+<section id="understanding-parameters">
+<h3>6. Understanding parameters<a class="headerlink" href="#understanding-parameters" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html">Understanding parameters</a></p>
+<p>A <em>parameter</em> is a configuration value that belongs to a node, such as a color or a speed limit.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>List and read parameters:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>param<span class="w"> </span>list
+ros2<span class="w"> </span>param<span class="w"> </span>get<span class="w"> </span>/turtlesim<span class="w"> </span>background_g
+</pre></div>
+</div>
+</li>
+<li><p>Change them while the node runs (the background changes color immediately):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/turtlesim<span class="w"> </span>background_r<span class="w"> </span><span class="m">150</span>
+</pre></div>
+</div>
+</li>
+<li><p>Save all of a node’s parameters to a file, and load them back when starting a node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>param<span class="w"> </span>dump<span class="w"> </span>/turtlesim<span class="w"> </span>&gt;<span class="w"> </span>turtlesim.yaml
+ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node<span class="w"> </span>--ros-args<span class="w"> </span>--params-file<span class="w"> </span>turtlesim.yaml
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">turtlesim.yaml</span></code> and find the values you set.</p>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: What is the difference between a parameter and a topic? Why would you save parameters to a YAML file?</p>
+</section>
+<section id="understanding-actions">
+<h3>7. Understanding actions<a class="headerlink" href="#understanding-actions" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></p>
+<p>An <em>action</em> is for long-running goals. The client sends a goal, receives <strong>feedback</strong> while the work is in progress, and gets a <strong>result</strong> at the end. It can also cancel the goal. You will use an action in Lab 9 to send waypoints to Nav2.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>List the actions and look at one:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>action<span class="w"> </span>list<span class="w"> </span>-t
+ros2<span class="w"> </span>action<span class="w"> </span>info<span class="w"> </span>/turtle1/rotate_absolute
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>turtlesim/action/RotateAbsolute
+</pre></div>
+</div>
+<p>The interface has three sections: goal, result and feedback.</p>
+</li>
+<li><p>Send a goal from the command line and watch the feedback:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>action<span class="w"> </span>send_goal<span class="w"> </span>/turtle1/rotate_absolute<span class="w"> </span>turtlesim/action/RotateAbsolute<span class="w"> </span><span class="s2">"{theta: 1.57}"</span><span class="w"> </span>--feedback
+</pre></div>
+</div>
+</li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: When would you use an action rather than a service?</p>
+</section>
+<section id="using-rqt-console-to-view-logs">
+<h3>8. Using rqt_console to view logs<a class="headerlink" href="#using-rqt-console-to-view-logs" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console.html">Using rqt_console to view logs</a></p>
+<p>Nodes report events at a <em>log level</em>: <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code>, <code class="docutils literal notranslate"><span class="pre">INFO</span></code>, <code class="docutils literal notranslate"><span class="pre">WARN</span></code>, <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> and <code class="docutils literal notranslate"><span class="pre">FATAL</span></code>, from least to most severe. <code class="docutils literal notranslate"><span class="pre">rqt_console</span></code> collects and filters them.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>Start the console:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_console<span class="w"> </span>rqt_console
+</pre></div>
+</div>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> and make the turtle hit the wall (drive it into an edge). A <code class="docutils literal notranslate"><span class="pre">WARN</span></code> message appears in the console. Use the filter panels to show only warnings and errors.</p></li>
+<li><p>Choose the logger level when you start a node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>turtlesim<span class="w"> </span>turtlesim_node<span class="w"> </span>--ros-args<span class="w"> </span>--log-level<span class="w"> </span>WARN
+</pre></div>
+</div>
+<p>Now <code class="docutils literal notranslate"><span class="pre">INFO</span></code> messages from this node are suppressed. You will use <code class="docutils literal notranslate"><span class="pre">--log-level</span> <span class="pre">DEBUG</span></code> in later labs to see extra output.</p>
+</li>
+</ol>
+</section>
+<section id="launching-nodes">
+<h3>9. Launching nodes<a class="headerlink" href="#launching-nodes" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Launching-Multiple-Nodes/Launching-Multiple-Nodes.html">Launching nodes</a></p>
+<p>Opening a terminal for every node does not scale. A <em>launch file</em> starts and configures many nodes with one command.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>Stop everything (<code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> in every terminal) and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlesim<span class="w"> </span>multisim.launch.py
+</pre></div>
+</div>
+<p>Two turtlesim windows appear, each in its own namespace (<code class="docutils literal notranslate"><span class="pre">/turtlesim1</span></code> and <code class="docutils literal notranslate"><span class="pre">/turtlesim2</span></code>).</p>
+</li>
+<li><p>In another terminal, drive each one separately by remapping the topic:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/turtlesim1/turtle1/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">"{linear: {x: 2.0}, angular: {z: 1.8}}"</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/turtlesim2/turtle1/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">"{linear: {x: 2.0}, angular: {z: -1.8}}"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Look at the launch file (find it with <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">/opt/ros/jazzy</span> <span class="pre">-name</span> <span class="pre">multisim.launch.py</span></code>) and read how it starts two nodes. You will write a launch file in Lab 8.</p></li>
+</ol>
+</section>
+<section id="recording-and-playing-back-data">
+<h3>10. Recording and playing back data<a class="headerlink" href="#recording-and-playing-back-data" title="Link to this heading">#</a></h3>
+<p>📖 Official tutorial: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">Recording and playing back data</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> saves the messages on topics into a <em>bag</em> and replays them later. You will use it with real sensor data.</p>
+<p>⌨️ <strong>Do this</strong></p>
+<ol class="arabic">
+<li><p>🎯 <strong>Graded:</strong> Create a directory called <code class="docutils literal notranslate"><span class="pre">lab2</span></code> inside your local repository, and a directory <code class="docutils literal notranslate"><span class="pre">bag_files</span></code> inside it. The bag must end up <strong>in <code class="docutils literal notranslate"><span class="pre">lab2/bag_files</span></code></strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/master_ws/src/ece387-yourname<span class="w">    </span><span class="c1"># your own repository</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>lab2/bag_files
+<span class="nb">cd</span><span class="w"> </span>lab2/bag_files
+</pre></div>
+</div>
+</li>
+<li><p>Start <code class="docutils literal notranslate"><span class="pre">turtlesim_node</span></code> and <code class="docutils literal notranslate"><span class="pre">turtle_teleop_key</span></code>. Look at the topics you want to record:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+</pre></div>
+</div>
+</li>
+<li><p>Record two topics into a bag called <code class="docutils literal notranslate"><span class="pre">subset</span></code>, and drive the turtle around for about <strong>10 seconds</strong>. Stop the recording with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>subset<span class="w"> </span>/turtle1/cmd_vel<span class="w"> </span>/turtle1/pose
+</pre></div>
+</div>
+</li>
+<li><p>Inspect it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>subset
+</pre></div>
+</div>
+<p>Check that the duration is about 10 s, and note the topics and message counts.</p>
+</li>
+<li><p>Play it back. Restart (or clear) turtlesim first so you can see the turtle repeat your path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>subset
+</pre></div>
+</div>
+</li>
+<li><p>Push your repository (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>) so that <code class="docutils literal notranslate"><span class="pre">lab2/bag_files/subset</span></code> is on GitHub.</p></li>
+</ol>
+<p>🧪 <strong>Check yourself</strong>: Which of the two recorded topics actually <em>drives</em> the turtle during playback? What does that tell you about how to design a replay?</p>
+</section>
+</section>
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Go to Gradescope and submit the <code class="docutils literal notranslate"><span class="pre">Lab2</span></code> assignment with:</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">rqt_graph</span></code> image (Step 4).</p></li>
+<li><p>The 3-turtle screenshot (Step 5).</p></li>
+<li><p>The bag file <code class="docutils literal notranslate"><span class="pre">subset</span></code> pushed to <code class="docutils literal notranslate"><span class="pre">lab2/bag_files</span></code> in your repository (Step 10).</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="credits">
+<h2>📚 Credits<a class="headerlink" href="#credits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>ROS 2 Documentation, <em>Beginner: CLI tools</em> (Jazzy). © Open Robotics. Licensed under <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source: <a class="reference external" href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html">https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools.html</a>. Adapted and condensed for ECE 387; changes were made.</p></li>
+<li><p>ROS wiki, <em>Introduction</em>. Licensed under <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Source: <a class="reference external" href="https://wiki.ros.org/ROS/Introduction">https://wiki.ros.org/ROS/Introduction</a>.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-introduction">📜 ROS Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-use-this-lab">💻 How to Use This Lab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-environment">1. Configuring environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-turtlesim-ros2-and-rqt">2. Using turtlesim, ros2, and rqt</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-nodes">3. Understanding nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-topics">4. Understanding topics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-services">5. Understanding services</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-parameters">6. Understanding parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-actions">7. Understanding actions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-rqt-console-to-view-logs">8. Using rqt_console to view logs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launching-nodes">9. Launching nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-and-playing-back-data">10. Recording and playing back data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">📚 Credits</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

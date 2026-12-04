@@ -104,7 +104,7 @@ Sometimes, we need to execute commands remotely without logging into the remote 
         source ~/robot_ws/install/setup.bash
         export TURTLEBOT3_MODEL=burger
         export ROS_DOMAIN_ID=98     # TURTLEBOT3
-        export LDS_MODEL=LDS-02     # Replace with LDS-01 if using old LIDAR
+        export LDS_MODEL=LDS-02     # Replace with LDS-03 if using new LIDAR
 
         return
     fi

@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ECE387 Home Server and Client Setup Handoff &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Appendix/HomeSetupHandoff';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Labs/FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Appendix/HomeSetupHandoff.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ECE387 Home Server and Client Setup Handoff</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#home-client-status-elephant-november-20-2026">Home client status: elephant (November 20, 2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verified-setup">Verified setup</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deferred-or-untested">Deferred or untested</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prompt-for-codex">Prompt for Codex</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ece387-home-server-and-client-setup-handoff">
+<h1>ECE387 Home Server and Client Setup Handoff<a class="headerlink" href="#ece387-home-server-and-client-setup-handoff" title="Link to this heading">#</a></h1>
+<p>Use this handoff to continue the ECE387 setup on a home login server and master client. Give the prompt below to Codex on either machine. The configuration recorded here reflects work through November 20, 2026; inspect the current state before making changes.</p>
+<section id="home-client-status-elephant-november-20-2026">
+<h2>Home client status: elephant (November 20, 2026)<a class="headerlink" href="#home-client-status-elephant-november-20-2026" title="Link to this heading">#</a></h2>
+<p>Each system configuration step was approved individually by the user. Retain that workflow for further changes.</p>
+<section id="verified-setup">
+<h3>Verified setup<a class="headerlink" href="#verified-setup" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Client: <code class="docutils literal notranslate"><span class="pre">elephant</span></code>, Intel NUC, Ubuntu 24.04.5, x86-64. During inspection, <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> used DHCP address <code class="docutils literal notranslate"><span class="pre">192.168.0.63/24</span></code> on home Wi-Fi <code class="docutils literal notranslate"><span class="pre">BAEK-5G</span></code>; Ethernet <code class="docutils literal notranslate"><span class="pre">enp89s0</span></code> was disconnected. Hostname and network profiles were preserved.</p></li>
+<li><p>Home server: user identified <code class="docutils literal notranslate"><span class="pre">phoenix</span></code> at static address <code class="docutils literal notranslate"><span class="pre">192.168.0.151</span></code>. Do not use the lab address <code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code> on this client. SSH as <code class="docutils literal notranslate"><span class="pre">stanbaek</span></code> did not authenticate with the client’s available credentials; server-side inspection was performed by the user locally.</p></li>
+<li><p>Existing home TLS was reused. The user confirmed the server CA path <code class="docutils literal notranslate"><span class="pre">/etc/ssl/certs/ece387-home-ldap-ca.crt</span></code> and certificate path <code class="docutils literal notranslate"><span class="pre">/etc/ssl/certs/ece387-home-ldap-server.crt</span></code>. The server certificate covers <code class="docutils literal notranslate"><span class="pre">phoenix</span></code>, <code class="docutils literal notranslate"><span class="pre">phoenix.ece387.local</span></code>, and <code class="docutils literal notranslate"><span class="pre">192.168.0.151</span></code> and expires February 22, 2029 UTC. The home CA expires November 17, 2036 UTC.</p></li>
+<li><p>Public home CA installed on elephant at <code class="docutils literal notranslate"><span class="pre">/etc/sssd/pki/ece387-home-ldap-ca.crt</span></code>, <code class="docutils literal notranslate"><span class="pre">root:root</span></code>, mode <code class="docutils literal notranslate"><span class="pre">644</span></code>. Its SHA-256 fingerprint was checked against output the user obtained on phoenix:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D0:E3:93:F0:E7:97:92:41:E5:E4:EC:F7:AB:36:9E:12:2F:7B:B4:B5:0E:54:F3:79:BA:77:C0:77:57:68:BF:69
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/sssd/sssd.conf</span></code> is <code class="docutils literal notranslate"><span class="pre">root:root</span></code>, mode <code class="docutils literal notranslate"><span class="pre">600</span></code>; SSSD is enabled and active. Domain <code class="docutils literal notranslate"><span class="pre">ece387.local</span></code> uses LDAP at <code class="docutils literal notranslate"><span class="pre">192.168.0.151</span></code>, required StartTLS, certificate verification, anonymous student/group searches, and credential caching. No LDAP administrator password is stored. Configuration validation passed, encrypted lookups succeeded, and the user confirmed online domain status and a successful <code class="docutils literal notranslate"><span class="pre">m3a</span></code> password login.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m3a</span></code> resolves to UID <code class="docutils literal notranslate"><span class="pre">20000</span></code>, GID <code class="docutils literal notranslate"><span class="pre">10000</span></code> (<code class="docutils literal notranslate"><span class="pre">ece387students</span></code>), with home <code class="docutils literal notranslate"><span class="pre">/home/students/m3a</span></code>. Phoenix exports <code class="docutils literal notranslate"><span class="pre">/home/students</span></code> to <code class="docutils literal notranslate"><span class="pre">192.168.0.0/24</span></code>. Autofs is enabled and active, with <code class="docutils literal notranslate"><span class="pre">/etc/auto.master.d/students.autofs</span></code> and <code class="docutils literal notranslate"><span class="pre">/etc/auto.students</span></code> configured for a 600-second idle timeout. An actual NFS 4.2 mount was verified with <code class="docutils literal notranslate"><span class="pre">hard,timeo=30,retrans=2</span></code>, ownership <code class="docutils literal notranslate"><span class="pre">20000:10000</span></code>, and home mode <code class="docutils literal notranslate"><span class="pre">700</span></code>.</p></li>
+<li><p>ROS Jazzy Desktop, TurtleBot3 packages, <code class="docutils literal notranslate"><span class="pre">ros-dev-tools</span></code>, Gazebo integration through <code class="docutils literal notranslate"><span class="pre">ros_gz</span></code>, and the guide’s ROS vision, hardware, and teleoperation packages are installed. Package checks, <code class="docutils literal notranslate"><span class="pre">rclpy</span></code>/<code class="docutils literal notranslate"><span class="pre">cv_bridge</span></code> imports, and the student’s ROS environment test passed. The original missing <code class="docutils literal notranslate"><span class="pre">/opt/ros/jazzy/setup.bash</span></code> warning is resolved.</p></li>
+<li><p>VS Code was already installed. The active inotify watch limit is already <code class="docutils literal notranslate"><span class="pre">524288</span></code>, persisted in <code class="docutils literal notranslate"><span class="pre">/etc/sysctl.d/99-megasync-inotify-limit.conf</span></code>; no duplicate setting was added. Course utilities include <code class="docutils literal notranslate"><span class="pre">tree</span></code>, <code class="docutils literal notranslate"><span class="pre">terminator</span></code>, <code class="docutils literal notranslate"><span class="pre">python3-pip</span></code>, <code class="docutils literal notranslate"><span class="pre">qtwayland5</span></code>, and <code class="docutils literal notranslate"><span class="pre">jstest-gtk</span></code>. At the user’s request, <code class="docutils literal notranslate"><span class="pre">obs-studio</span></code> was removed from the Jazzy client and standalone setup instructions.</p></li>
+<li><p>Local <code class="docutils literal notranslate"><span class="pre">ece387rescue</span></code> has a home on the local ext4 disk and belongs to <code class="docutils literal notranslate"><span class="pre">dialout</span></code>, <code class="docutils literal notranslate"><span class="pre">video</span></code>, and <code class="docutils literal notranslate"><span class="pre">plugdev</span></code>, with no membership in <code class="docutils literal notranslate"><span class="pre">sudo</span></code>. Its password login and writable home passed. Its <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> loads Jazzy and sets <code class="docutils literal notranslate"><span class="pre">TURTLEBOT3_MODEL=burger</span></code>, <code class="docutils literal notranslate"><span class="pre">LDS_MODEL=LDS-02</span></code>, and <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=99</span></code>; those values were verified. Effective sudo permissions for the rescue account were not independently checked.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/sudoers.d/ece387-students</span></code> grants the guide’s approved passwordless package-manager and shutdown/reboot commands. Full sudo syntax validation and <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">-l</span> <span class="pre">-U</span> <span class="pre">m3a</span></code> passed. The user approved the explanation that package-manager access is effectively full root access.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/polkit-1/rules.d/50-ece387-network.rules</span></code> grants students the three documented NetworkManager actions. A student <code class="docutils literal notranslate"><span class="pre">nmcli</span> <span class="pre">general</span> <span class="pre">permissions</span></code> check showed <code class="docutils literal notranslate"><span class="pre">yes</span></code> for all three; hostname modification still requires authentication. Before installation, NetworkManager profiles and <code class="docutils literal notranslate"><span class="pre">/etc/netplan</span></code> were backed up under root-only <code class="docutils literal notranslate"><span class="pre">/etc/NetworkManager/ece387-backup.KYBDZUDp</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/udev/rules.d/99-ece387.rules</span></code> grants mode <code class="docutils literal notranslate"><span class="pre">0666</span></code> to serial devices with vendor <code class="docutils literal notranslate"><span class="pre">0483</span></code> and all video devices. File contents and ownership were verified; the user ran the reload and trigger commands. No matching devices were connected for a functional test.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/sysctl.d/61-dmesg.conf</span></code> persists <code class="docutils literal notranslate"><span class="pre">kernel.dmesg_restrict=0</span></code>. The active value and unprivileged kernel-log access were verified.</p></li>
+<li><p>The user approved an NFS workspace for <code class="docutils literal notranslate"><span class="pre">m3a</span></code> and reported creating <code class="docutils literal notranslate"><span class="pre">~/master_ws/src</span></code>; no <code class="docutils literal notranslate"><span class="pre">/local</span></code> workspace was configured. The user subsequently reported that the requested graphical-login and workspace checks looked good; their detailed output was not captured.</p></li>
+</ul>
+</section>
+<section id="deferred-or-untested">
+<h3>Deferred or untested<a class="headerlink" href="#deferred-or-untested" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Robot Wi-Fi is reserved for the user. No robot profiles, interface renaming, or robot connectivity changes were made.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlib</span></code>, <code class="docutils literal notranslate"><span class="pre">pydantic</span></code>, <code class="docutils literal notranslate"><span class="pre">imutils</span></code>, and <code class="docutils literal notranslate"><span class="pre">pupil-apriltags</span></code> installation or changes remain deferred. Generative AI blocking was not implemented.</p></li>
+<li><p>Reboot persistence, offline student authentication, rescue login during a network outage, actual student network changes, connected hardware access, and a ROS workspace build remain untested.</p></li>
+<li><p>Server export options such as <code class="docutils literal notranslate"><span class="pre">root_squash</span></code> were not inspected; <code class="docutils literal notranslate"><span class="pre">showmount</span></code> verified the export path and allowed subnet only. No server configuration changes were made in this client session.</p></li>
+<li><p>VS Code student settings seeding was not performed. Review the actual home-server shell template before considering any local-workspace changes; the lab template contains <code class="docutils literal notranslate"><span class="pre">/local</span></code> assumptions, while this home client deliberately uses an NFS workspace.</p></li>
+</ul>
+</section>
+</section>
+<section id="prompt-for-codex">
+<h2>Prompt for Codex<a class="headerlink" href="#prompt-for-codex" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Help me configure my home ECE387 login server and master client, using
+work completed on master99 and phoenix on November 19, 2026 as a reference.
+
+First, read these files from the latest main branch of the ECE387 repo:
+- book/Appendix/login-server.md
+- book/Appendix/login-client.md
+- book/Appendix/RobotSetupJazzy.md, if needed for network context
+
+The reference documentation was updated in commit f5f7ada:
+https://github.com/ECE-387/ece-387.github.io/commit/f5f7adaf9d30b5df00f835aa5a1404677d7986ee
+
+Important working preferences:
+- Inspect the existing configuration before changing it.
+- Explain each proposed configuration, including its purpose and any
+  meaningful tradeoffs, and let me make the final decision before applying it.
+- Preserve existing accounts, files, network access, and configurations
+  unless I approve a change.
+- Do not implement generative AI blocking.
+- Do not install or change dlib, pydantic, imutils, or pupil-apriltags
+  until we discuss them.
+- I will handle robot Wi-Fi connections separately unless I ask for help.
+- Do not assume the home machines use the same IP addresses, interface
+  names, hardware, or certificates as the lab machines.
+
+Reference: what was completed on master99 and phoenix:
+- phoenix was confirmed at 10.99.1.50, serving the LDAP base
+  dc=ece387,dc=local.
+- phoenix was configured for StartTLS with certificate verification.
+  Existing unencrypted LDAP remained available for other clients.
+- A dedicated LDAP CA was created. Its private key remains root-only on
+  phoenix; only the public CA certificate is distributed to clients.
+- master99 uses SSSD with required StartTLS and certificate verification
+  for identity lookup and authentication. Anonymous student and group
+  lookups work, so the active SSSD configuration does not store the
+  LDAP administrator password.
+- An online student lookup and password login were tested successfully.
+- The student-home autofs map on master99 was changed to hard NFS mounts.
+  An existing m3a mount still showed soft and needed to expire or be
+  safely remounted before verifying the new option.
+- master99 temporarily uses two USB Wi-Fi adapters: one for the lab
+  network and one reserved for robots. Students were granted NetworkManager
+  permissions, but that access still needs a student test.
+
+For the home setup:
+1. Identify the server and client, their addresses, network interfaces,
+   operating systems, and existing LDAP, NFS, ROS, and Wi-Fi configuration.
+2. Check whether the home server already has TLS and a trusted CA.
+   Reuse an existing valid configuration when appropriate; do not
+   regenerate or replace a CA without discussing it with me.
+3. Propose server TLS and client SSSD settings. The server certificate
+   must match the actual address or hostname used by the client.
+4. Test encrypted student and group lookups and, when I can enter a
+   password locally, test student authentication.
+5. Review NFS home directories and discuss hard-mount behavior before
+   changing it. Verify actual mount options after any change.
+6. Review the local rescue account, student privileges, network-management
+   permissions, and workspace location with me before changing them.
+7. Keep a record of what was verified, what remains untested, and any
+   differences between the home and lab setups.
+
+Start with a read-only inspection and tell me what you find.
+</pre></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Appendix"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#home-client-status-elephant-november-20-2026">Home client status: elephant (November 20, 2026)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verified-setup">Verified setup</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deferred-or-untested">Deferred or untested</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prompt-for-codex">Prompt for Codex</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

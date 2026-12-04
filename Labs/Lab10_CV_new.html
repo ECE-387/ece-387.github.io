@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab10: Computer Vision &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab10_CV_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab10_CV_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab10: Computer Vision</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-hand-designed-features-to-learned-features">From hand-designed features to learned features</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-seeing-hog-features">🌱 Pre-Lab: Seeing HOG Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-instructions">🧪 Lab Instructions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-tools"><strong>1. Check Your Tools</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-yolo-on-still-images"><strong>2. Try YOLO on Still Images</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-live-camera-streaming"><strong>3. ROS: Live Camera Streaming</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#detect-stop-signs-in-a-ros-node"><strong>4. Detect Stop Signs in a ROS Node</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estimating-distance-to-a-stop-sign"><strong>5. Estimating Distance to a Stop Sign</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-5-points-compare-with-hog"><strong>6. (Optional, +5 points) Compare with HOG</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab10-computer-vision">
+<h1>🔬 Lab10: Computer Vision<a class="headerlink" href="#lab10-computer-vision" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to explain how Histogram of Oriented Gradients (HOG) features describe the shape of an object.</p></li>
+<li><p>Students should be able to run a pretrained neural-network object detector (YOLO) and explain what “pretrained” and “confidence” mean.</p></li>
+<li><p>Students should be able to measure and compare detector speed on a CPU and on a GPU.</p></li>
+<li><p>Students should be able to stream camera images in ROS 2 using <code class="docutils literal notranslate"><span class="pre">usb_cam</span></code> and process them with OpenCV.</p></li>
+<li><p>Students should be able to implement a ROS node that detects stop signs in real time and estimates their distance with a pinhole camera model.</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>📜 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<section id="from-hand-designed-features-to-learned-features">
+<h3>From hand-designed features to learned features<a class="headerlink" href="#from-hand-designed-features-to-learned-features" title="Link to this heading">#</a></h3>
+<p>For years, object detectors were built from <strong>hand-designed features</strong>. The best known is the <em>Histogram of Oriented Gradients</em> (HOG). Rather than comparing every pixel, HOG groups pixels into small cells, computes the gradient direction of each pixel in the cell, and collects the directions into a histogram weighted by gradient strength. This keeps the shape of an object, reduces the effect of noise, and tolerates small variations. A Support Vector Machine (SVM) is then trained on many labeled examples to tell “object” from “not object”.</p>
+<a class="reference internal image-reference" href="../_images/Lab10_HOG_Features.jpg"><img alt="../_images/Lab10_HOG_Features.jpg" class="align-center" src="../_images/Lab10_HOG_Features.jpg" style="width: 600px;" />
+</a>
+<br>
+<a class="reference internal image-reference" href="../_images/Lab10_HOG_Histogram.jpg"><img alt="../_images/Lab10_HOG_Histogram.jpg" class="align-center" src="../_images/Lab10_HOG_Histogram.jpg" style="width: 500px;" />
+</a>
+<br>
+<p>HOG + SVM works, but you must label your own training images, and the result is only as good as your examples. Modern detectors instead <strong>learn the features</strong> with a convolutional neural network (CNN). <strong>YOLO</strong> (“You Only Look Once”) looks at the whole image a single time and predicts bounding boxes, classes and confidences directly. Networks like this are trained once, on millions of labeled images, and then shared. We will use one trained on the COCO dataset, whose 80 classes already include <strong>“stop sign”</strong>. We do not need to train anything.</p>
+<p>The heavy part of a CNN is a huge number of multiply-adds, which is exactly what a GPU is built for. In this lab you will measure how much faster the lab computers’ NVIDIA GPU is than the CPU.</p>
+<div class="note admonition">
+<p class="admonition-title">A note on licenses</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ultralytics</span></code> package that provides YOLO is licensed under AGPL-3.0, which is fine for coursework. If you ever ship it in a product, read the license or use a different implementation.</p>
+</div>
+</section>
+</section>
+<section id="pre-lab-seeing-hog-features">
+<h2>🌱 Pre-Lab: Seeing HOG Features<a class="headerlink" href="#pre-lab-seeing-hog-features" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Create a package named <code class="docutils literal notranslate"><span class="pre">lab10_cv</span></code> with the <code class="docutils literal notranslate"><span class="pre">BSD-3-Clause</span></code> license and dependencies:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rclpy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cv_bridge</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std_msgs</span></code></p></li>
+</ul>
+<p><em>Hint: There’s a way to include all dependencies at the time of package creation.</em></p>
+</li>
+<li><p>Download the <a class="reference download internal" download="" href="../_downloads/6b53939f3cd3f401ea91be886258820e/lab10_prelab.tar.xz"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">lab10_prelab.tar.xz</span></code></span></a>. Extract the files and move them to <code class="docutils literal notranslate"><span class="pre">~/master_ws/src/ece387_ws/lab10_cv/test</span></code>.</p></li>
+<li><p>Open the Jupyter Notebook file, <code class="docutils literal notranslate"><span class="pre">lab10_prelab.ipynb</span></code> with VS Code.</p></li>
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">Select</span> <span class="pre">Kernel</span></code> in the top right corner, choose <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">Environments</span></code>, and select <code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code>.</p></li>
+<li><p>Read through the notebook and run each cell with the arrow button.</p></li>
+<li><p>If the following message pops up, choose <code class="docutils literal notranslate"><span class="pre">Install</span></code></p>
+<a class="reference internal image-reference" href="../_images/Lab10_ipykernel.png"><img alt="../_images/Lab10_ipykernel.png" class="align-center" src="../_images/Lab10_ipykernel.png" style="width: 450px;" />
+</a>
+ <br>
+</li>
+<li><p>Take a screenshot of the gradient image and submit it on Gradescope.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="lab-instructions">
+<h2>🧪 Lab Instructions<a class="headerlink" href="#lab-instructions" title="Link to this heading">#</a></h2>
+<section id="check-your-tools">
+<h3><strong>1. Check Your Tools</strong><a class="headerlink" href="#check-your-tools" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Is there a GPU, and does PyTorch see it?</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch, ultralytics; print('CUDA available:', torch.cuda.is_available())"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> lists the GPU, its memory and the processes using it. Keep it open in a terminal: <code class="docutils literal notranslate"><span class="pre">watch</span> <span class="pre">-n</span> <span class="pre">1</span> <span class="pre">nvidia-smi</span></code> refreshes every second. If the second command prints <code class="docutils literal notranslate"><span class="pre">False</span></code> or fails with an import error, tell your instructor. The lab still works on the CPU, just slower.</p>
+</li>
+</ol>
+</section>
+<section id="try-yolo-on-still-images">
+<h3><strong>2. Try YOLO on Still Images</strong><a class="headerlink" href="#try-yolo-on-still-images" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Create a short script <code class="docutils literal notranslate"><span class="pre">try_yolo.py</span></code> in the <code class="docutils literal notranslate"><span class="pre">test</span></code> directory:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">"yolov8n.pt"</span><span class="p">)</span>   <span class="c1"># "n" = nano: the smallest, fastest model</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">boxes</span><span class="p">),</span> <span class="s2">"stop sign(s);"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">speed</span><span class="p">[</span><span class="s1">'inference'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">classes=[11]</span></code>: keep only the COCO class “stop sign”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conf=0.5</span></code>: ignore detections the network is less than 50% sure about.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">save=True</span></code>: writes annotated images to <code class="docutils literal notranslate"><span class="pre">runs/detect/predict/</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Run it with <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">try_yolo.py</span></code> and look at the saved images. Did it find every stop sign? Were there false detections? Try <code class="docutils literal notranslate"><span class="pre">conf=0.25</span></code> and <code class="docutils literal notranslate"><span class="pre">conf=0.8</span></code>. What changes, and why?</p></li>
+<li><p>Note the <code class="docutils literal notranslate"><span class="pre">inference</span></code> time per image. You will compare it with the ROS node later.</p></li>
+</ol>
+</section>
+<section id="ros-live-camera-streaming">
+<h3><strong>3. ROS: Live Camera Streaming</strong><a class="headerlink" href="#ros-live-camera-streaming" title="Link to this heading">#</a></h3>
+<p>ROS includes tools for commercial off-the-shelf cameras like the USB camera on your robot. We use the <a class="reference external" href="https://docs.ros.org/en/jazzy/p/usb_cam/">usb_cam</a> package, which is already installed.</p>
+<ol class="arabic">
+<li><p>SSH into your robot and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>usb_cam<span class="w"> </span>usb_cam_node_exe<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>video_device:<span class="o">=</span>/dev/video0
+</pre></div>
+</div>
+<p>If it cannot find the <code class="docutils literal notranslate"><span class="pre">usb_cam</span></code> package, install it with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">ros-jazzy-usb-cam</span></code>. If you get a permission error, run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">usermod</span> <span class="pre">-aG</span> <span class="pre">video</span> <span class="pre">$USER</span></code> and reboot the robot. Ignore any calibration error messages for now.</p>
+</li>
+<li><p>On your Master PC, run <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>. You should see topics like <code class="docutils literal notranslate"><span class="pre">/image_raw</span></code> and <code class="docutils literal notranslate"><span class="pre">/camera_info</span></code>.</p></li>
+<li><p>Check the bandwidth and rate of the image topic:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>bw<span class="w"> </span>/image_raw
+ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/image_raw
+</pre></div>
+</div>
+</li>
+<li><p>View the camera feed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_image_view<span class="w"> </span>rqt_image_view
+</pre></div>
+</div>
+<p>Select <code class="docutils literal notranslate"><span class="pre">/image_raw</span></code>. Wave your hand in front of the camera to check latency.</p>
+</li>
+<li><p>Streaming raw images over WiFi is slow. For development, plug the camera into the <strong>master computer</strong> and run the same <code class="docutils literal notranslate"><span class="pre">usb_cam_node_exe</span></code> command there. Re-check <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">hz</span> <span class="pre">/image_raw</span></code>. This is also where the GPU is, so a detector node should run on the master anyway.</p></li>
+</ol>
+</section>
+<section id="detect-stop-signs-in-a-ros-node">
+<h3><strong>4. Detect Stop Signs in a ROS Node</strong><a class="headerlink" href="#detect-stop-signs-in-a-ros-node" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Download <a class="reference download internal" download="" href="../_downloads/96f91723a7a89b04e57d81862bdc2ffd/stop_detector_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">stop_detector_new.py</span></code></span></a>, rename it <code class="docutils literal notranslate"><span class="pre">stop_detector.py</span></code>, and place it in your package. Add the entry point <code class="docutils literal notranslate"><span class="pre">stop_detector</span> <span class="pre">=</span> <span class="pre">lab10_cv.stop_detector:main</span></code> to <code class="docutils literal notranslate"><span class="pre">setup.py</span></code>.</p></li>
+<li><p>Read the file. Then complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code> sections:</p>
+<ul class="simple">
+<li><p>Subscribe to <code class="docutils literal notranslate"><span class="pre">/image_raw</span></code>.</p></li>
+<li><p>Create a publisher for <code class="docutils literal notranslate"><span class="pre">/stop_dist</span></code> (<code class="docutils literal notranslate"><span class="pre">Float32</span></code>).</p></li>
+<li><p>In the callback, take each box that <code class="docutils literal notranslate"><span class="pre">model.predict</span></code> returns, compute its width in pixels, publish a distance, and draw a rectangle and label with OpenCV.</p></li>
+</ul>
+<p>Leave the distance function for Part 5. For now, make the node detect and draw.</p>
+</li>
+<li><p>Build and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ccbuild<span class="w"> </span>--packages-select<span class="w"> </span>lab10_cv
+ros2<span class="w"> </span>run<span class="w"> </span>lab10_cv<span class="w"> </span>stop_detector
+</pre></div>
+</div>
+<p>The node logs which device it uses (<code class="docutils literal notranslate"><span class="pre">cuda</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu</span></code>). A window shows the camera image with the stop sign outlined.</p>
+</li>
+<li><p><strong>GPU vs CPU.</strong> Run the node with debug logging to print the inference time of every frame:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab10_cv<span class="w"> </span>stop_detector<span class="w"> </span>--ros-args<span class="w"> </span>--log-level<span class="w"> </span>debug
+</pre></div>
+</div>
+<p>Then hide the GPU from PyTorch and run it again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>lab10_cv<span class="w"> </span>stop_detector<span class="w"> </span>--ros-args<span class="w"> </span>--log-level<span class="w"> </span>debug
+</pre></div>
+</div>
+<p>Record the typical inference time (ms) and the resulting frames per second for both. Watch <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> during the GPU run. Also try a larger model with <code class="docutils literal notranslate"><span class="pre">--ros-args</span> <span class="pre">-p</span> <span class="pre">model:=yolov8s.pt</span></code>. Which resources does each use?</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The very first frame is slower than the rest because the network is being loaded onto the device. Ignore it in your measurements.</p>
+</div>
+</li>
+<li><p>Record your detector in action with OBS Studio.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>obs-studio<span class="w"> </span>qtwayland5
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">obs</span></code>, then in the <em>Scenes</em> panel click <strong><code class="docutils literal notranslate"><span class="pre">+</span></code></strong> and name the scene (e.g., “Stop Sign Detection”).</p></li>
+<li><p>In the <em>Sources</em> panel, click <strong><code class="docutils literal notranslate"><span class="pre">+</span></code></strong>, choose <strong>Window Capture</strong>, and select the detector window.</p></li>
+<li><p>Click <strong>Start Recording</strong>. Show the sign from different angles, distances and rotations, then <strong>Stop Recording</strong>.</p></li>
+<li><p>Upload the recording to the class Teams channel.</p></li>
+</ul>
+</li>
+</ol>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9eR6FfNGUfo?si=rEm6W9HU0e8J9pK6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</center>
+</section>
+<section id="estimating-distance-to-a-stop-sign">
+<h3><strong>5. Estimating Distance to a Stop Sign</strong><a class="headerlink" href="#estimating-distance-to-a-stop-sign" title="Link to this heading">#</a></h3>
+<p>In this section, you’ll determine the distance between the stop sign and the camera using its known size.</p>
+<ol class="arabic">
+<li><p><strong>Calculate the Camera’s Focal Length</strong>: Place a stop sign with known width <span class="math notranslate nohighlight">\(Y\)</span> at a known distance <span class="math notranslate nohighlight">\(Z\)</span> from the camera. The detector reports its width in pixels, <span class="math notranslate nohighlight">\(y\)</span>. The camera’s focal length (in pixels) is</p>
+<div class="math notranslate nohighlight">
+\[f = Z \times \frac{y}{Y}\]</div>
+<p>Print the width <code class="docutils literal notranslate"><span class="pre">y</span></code> from your node to get it.</p>
+<a class="reference internal image-reference" href="../_images/Lab10_CameraModel.png"><img alt="../_images/Lab10_CameraModel.png" class="align-center" src="../_images/Lab10_CameraModel.png" style="width: 300px;" />
+</a>
+ <br>
+</li>
+<li><p><strong>Estimate the Distance</strong>: Once you know <span class="math notranslate nohighlight">\(f\)</span>, the distance follows from the perceived width:</p>
+<div class="math notranslate nohighlight">
+\[Z = f \times \frac{Y}{y}\]</div>
+</li>
+<li><p><strong>Implement <code class="docutils literal notranslate"><span class="pre">get_distance</span></code></strong>: Set the class variables <code class="docutils literal notranslate"><span class="pre">FOCAL</span></code> and <code class="docutils literal notranslate"><span class="pre">STOP_WIDTH</span></code> (calibrated for YOLO’s boxes, which are not the same as the HOG boxes of the old version of this lab) and complete the class method <code class="docutils literal notranslate"><span class="pre">get_distance</span></code>.</p></li>
+<li><p><strong>Publish the Distance</strong>: Publish a <code class="docutils literal notranslate"><span class="pre">Float32</span></code> on <code class="docutils literal notranslate"><span class="pre">/stop_dist</span></code> for every detection. Verify with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/stop_dist</span></code> while moving the sign toward and away from the camera. Then record two measurements, at 0.3 m and at 1.0 m, with a tape measure.</p></li>
+</ol>
+</section>
+<section id="optional-5-points-compare-with-hog">
+<h3><strong>6. (Optional, +5 points) Compare with HOG</strong><a class="headerlink" href="#optional-5-points-compare-with-hog" title="Link to this heading">#</a></h3>
+<p>The previous version of this lab trained a HOG + SVM detector with <code class="docutils literal notranslate"><span class="pre">dlib</span></code> on 19 hand-labeled images. If you want to see the difference first-hand, follow the original <a class="reference internal" href="Lab10_CV.html"><span class="std std-doc">Lab 10</span></a> Parts 1 and 2 and compare, for the same test images, the false positives and misses of the HOG detector with YOLO’s.</p>
+</section>
+</section>
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>[15 Points] Complete the <code class="docutils literal notranslate"><span class="pre">stop_detector.py</span></code> Script</strong></p>
+<ul class="simple">
+<li><p>Ensure the script is fully functional and implements all required features.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Submit Screenshots</strong></p>
+<ul class="simple">
+<li><p>Submit the screenshot of the gradient image from the pre-lab Jupyter notebook.</p></li>
+</ul>
+</li>
+<li><p><strong>[15 Points] Demonstration</strong></p>
+<ul class="simple">
+<li><p>Show the <code class="docutils literal notranslate"><span class="pre">stop_detector</span></code> node successfully detecting the stop sign.</p></li>
+<li><p>OBS recording showing real-time detection (upload to Teams), with varied angles and distances and visible bounding boxes.</p></li>
+<li><p>Published distances on <code class="docutils literal notranslate"><span class="pre">/stop_dist</span></code> (verified via <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Summary</strong></p>
+<ul class="simple">
+<li><p>A table with inference time and frames per second for GPU and CPU (and for <code class="docutils literal notranslate"><span class="pre">yolov8n</span></code> vs <code class="docutils literal notranslate"><span class="pre">yolov8s</span></code> if you tried it).</p></li>
+<li><p>Your measured vs. estimated distance at 0.3 m and 1.0 m, and a sentence on where the error comes from.</p></li>
+<li><p>Two or three sentences comparing what HOG does (hand-designed features, you label the data) with what YOLO does (learned features, pretrained).</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-hand-designed-features-to-learned-features">From hand-designed features to learned features</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-seeing-hog-features">🌱 Pre-Lab: Seeing HOG Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-instructions">🧪 Lab Instructions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-tools"><strong>1. Check Your Tools</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-yolo-on-still-images"><strong>2. Try YOLO on Still Images</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-live-camera-streaming"><strong>3. ROS: Live Camera Streaming</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#detect-stop-signs-in-a-ros-node"><strong>4. Detect Stop Signs in a ROS Node</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estimating-distance-to-a-stop-sign"><strong>5. Estimating Distance to a Stop Sign</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-5-points-compare-with-hog"><strong>6. (Optional, +5 points) Compare with HOG</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

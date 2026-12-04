@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab1: Linux &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab1_Linux_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab1_Linux_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab1: Linux</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-commands">Linux Commands 🐧</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-filesystem">Using Filesystem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files">Listing Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-deleting-files">Creating and Deleting Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-removing-directories">Creating and Removing Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copying-moving-and-renaming-files">Copying, Moving, and Renaming Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-commands">Useful Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output-and-pipes">Input, Output, and Pipes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-faster-tab-double-tab-and-the-arrow-keys">Working Faster: Tab, Double Tab and the Arrow Keys</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tab-completion">Tab completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arrow-keys-and-command-history">The arrow keys and command history</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-keyboard-shortcuts-worth-knowing">Other keyboard shortcuts worth knowing</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help">Getting Help</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-searching-text">Reading and Searching Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-bashrc-and-aliases">Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-your-own-programs">Running Your Own Programs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#archives-and-downloads">Archives and Downloads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#editors">Editors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-sudo-apt-and-pip">Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-basics">Network Basics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-basics">Git Basics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-challenge">A Short Challenge</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab1-linux">
+<h1>🔬 Lab1: Linux<a class="headerlink" href="#lab1-linux" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to use commands like <code class="docutils literal notranslate"><span class="pre">ls</span></code>, <code class="docutils literal notranslate"><span class="pre">pwd</span></code>, and <code class="docutils literal notranslate"><span class="pre">cd</span></code> to explore directories, navigate using relative and absolute paths, and understand the structure of the Linux filesystem.</p></li>
+<li><p>Students should be able to create, copy, move and delete files and directories with <code class="docutils literal notranslate"><span class="pre">touch</span></code>, <code class="docutils literal notranslate"><span class="pre">mkdir</span></code>, <code class="docutils literal notranslate"><span class="pre">cp</span></code>, <code class="docutils literal notranslate"><span class="pre">mv</span></code>, <code class="docutils literal notranslate"><span class="pre">rm</span></code> and <code class="docutils literal notranslate"><span class="pre">rmdir</span></code>, including hidden and non-empty directories.</p></li>
+<li><p>Students should be able to use Tab and double-Tab completion, and the arrow keys with history search (configured in <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code>), to type commands quickly and accurately.</p></li>
+<li><p>Students should be able to read and search text with <code class="docutils literal notranslate"><span class="pre">cat</span></code>, <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>, <code class="docutils literal notranslate"><span class="pre">less</span></code>, <code class="docutils literal notranslate"><span class="pre">grep</span></code> and <code class="docutils literal notranslate"><span class="pre">find</span></code>, and to combine commands with output redirection (<code class="docutils literal notranslate"><span class="pre">&gt;</span></code>) and pipes (<code class="docutils literal notranslate"><span class="pre">|</span></code>).</p></li>
+<li><p>Students should be able to inspect and set environment variables, edit <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>, and use <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span></code> and <code class="docutils literal notranslate"><span class="pre">alias</span></code>.</p></li>
+<li><p>Students should be able to make a script executable with <code class="docutils literal notranslate"><span class="pre">chmod</span></code>, run it, and stop or kill running processes.</p></li>
+<li><p>Students should be able to extract archives, install software with <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code>, and use <code class="docutils literal notranslate"><span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">ping</span></code>, <code class="docutils literal notranslate"><span class="pre">ip</span></code> and basic <code class="docutils literal notranslate"><span class="pre">git</span></code> commands.</p></li>
+</ul>
+</section>
+<section id="linux-commands">
+<h2>Linux Commands 🐧<a class="headerlink" href="#linux-commands" title="Link to this heading">#</a></h2>
+<p>During class, we covered several basic Linux commands. In this lab, we will get hands-on practice with those commands.</p>
+<ol class="arabic">
+<li><p>To log in the Master computer, use your login ID, starting with <code class="docutils literal notranslate"><span class="pre">a27-</span></code>.</p></li>
+<li><p>Click the Terminal icon on the Dock to open a terminal and practice commands.</p>
+<a class="reference internal image-reference" href="../_images/Lab1_Terminal.png"><img alt="../_images/Lab1_Terminal.png" class="align-center" src="../_images/Lab1_Terminal.png" style="width: 300px;" />
+</a>
+ <br>
+</li>
+<li><p>You can select an open terminal and use <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">n</span></code> to open a new terminal window or <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">t</span></code> to add a new tab to the current terminal.</p></li>
+<li><p>When observing the terminal (or Shell) you will notice the following</p>
+<ul class="simple">
+<li><p>Syntax: <code class="docutils literal notranslate"><span class="pre">username&#64;hostname:</span></code>(e.g., on the master: <code class="docutils literal notranslate"><span class="pre">a27-yy&#64;masterX:</span></code>, on the robot: <code class="docutils literal notranslate"><span class="pre">pi&#64;robotX</span></code>)</p></li>
+<li><p>Current working directory: Represented as <code class="docutils literal notranslate"><span class="pre">~</span></code>, which refers to the user’s home directory.</p></li>
+<li><p>Prompt: The <code class="docutils literal notranslate"><span class="pre">$</span></code> character followed by a blinking cursor, which indicates the terminal is active and ready for commands.</p></li>
+</ul>
+</li>
+</ol>
+<section id="using-filesystem">
+<h3>Using Filesystem<a class="headerlink" href="#using-filesystem" title="Link to this heading">#</a></h3>
+<p>To master Linux, it’s crucial to understand the filesystem and become comfortable with the Terminal (or shell). While the command line may feel intimidating at first, regular practice will make it second nature.</p>
+<ol class="arabic">
+<li><p><strong>View Directory Contents</strong>: Enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> to see the contents of the current directory. You’ll see directories like Desktop, Documents, and Downloads. Color coding helps identify types: directories are blue, files are white, executable files are bright green, and archived files are red. For now, just note that directories are blue and files are white.</p></li>
+<li><p><strong>Display Current Directory Path</strong>: Enter <code class="docutils literal notranslate"><span class="pre">pwd</span></code> to display the path of the current directory. This will show your home directory path, such as <code class="docutils literal notranslate"><span class="pre">/home/students/a27-m0</span></code>.</p></li>
+<li><p><strong>Change Directory</strong>: To move from your home directory to the Downloads directory, enter <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">Downloads</span></code>. The <code class="docutils literal notranslate"><span class="pre">cd</span></code> command stands for “change directory.” Enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> again to view the files inside the Downloads directory.</p></li>
+<li><p><strong>Navigate to Parent Directory</strong>: Use <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code> to navigate back to the home directory. In Linux, two dots <code class="docutils literal notranslate"><span class="pre">..</span></code> refer to the directory above (the parent directory). A single dot <code class="docutils literal notranslate"><span class="pre">.</span></code> refers to the current directory. While you don’t use <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">.</span></code> to switch to the current directory, knowing this can be useful for some commands.</p></li>
+<li><p><strong>Root Directory</strong>: The root directory is always <code class="docutils literal notranslate"><span class="pre">/</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/</span></code> to list the contents of the root directory, and <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/</span></code> to switch to the root directory. It’s important to understand the difference between <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">Downloads</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/Downloads</span></code>. The first command lists the contents of the Downloads directory within the current directory, while the second tries to list a Downloads directory directly under the root, which usually doesn’t exist.</p></li>
+<li><p><strong>View Root Directory Contents</strong>: Enter <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/</span></code> followed by <code class="docutils literal notranslate"><span class="pre">ls</span></code> to view the files inside the root directory.</p></li>
+<li><p><strong>Return to Home Directory</strong>: Enter <code class="docutils literal notranslate"><span class="pre">cd</span></code> to move back to your home directory. Note that <code class="docutils literal notranslate"><span class="pre">cd</span></code> is equivalent to <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code>.</p></li>
+<li><p><strong>Complex Paths</strong>: The <code class="docutils literal notranslate"><span class="pre">ls</span></code> and <code class="docutils literal notranslate"><span class="pre">cd</span></code> commands can also be used with more complex paths. For example, enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/opt/ros/jazzy</span></code> to view the contents of the “jazzy” directory inside “ros,” which is inside “opt.” Switch to this directory using <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/opt/ros/jazzy</span></code>. To move back up three parent directories, use <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">../../..</span></code>.</p></li>
+<li><p><strong>Autocomplete</strong>: Type <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/o</span></code> followed by the tab key. It will autocomplete to <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/opt/</span></code>. Press the tab key again to see options like <code class="docutils literal notranslate"><span class="pre">google</span></code> and <code class="docutils literal notranslate"><span class="pre">ros</span></code>. Type <code class="docutils literal notranslate"><span class="pre">r</span></code> and press the tab key to choose <code class="docutils literal notranslate"><span class="pre">ros</span></code>, then press the tab key again to choose <code class="docutils literal notranslate"><span class="pre">jazzy</span></code> as it is the only directory inside <code class="docutils literal notranslate"><span class="pre">ros</span></code>. (See <em>Working Faster</em> below for double-Tab and the arrow keys.)</p>
+<a class="reference internal image-reference" href="../_images/Lab1_Autocomplete.gif"><img alt="../_images/Lab1_Autocomplete.gif" class="align-center" src="../_images/Lab1_Autocomplete.gif" style="width: 520px;" />
+</a>
+ <br>
+</li>
+</ol>
+</section>
+<section id="listing-files">
+<h3>Listing Files<a class="headerlink" href="#listing-files" title="Link to this heading">#</a></h3>
+<p>Using the desktop GUI to list and move files is easier than using the Terminal and keyboard, but it’s an important skill that you’ll appreciate as you advance with ROS and Linux.</p>
+<ol class="arabic">
+<li><p><strong>Basic Listing</strong>: We’ve already looked at <code class="docutils literal notranslate"><span class="pre">ls</span></code>, which lists the files in the working directory. You’re more likely to use a command like <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-lah</span></code>. The bit after the command (the <code class="docutils literal notranslate"><span class="pre">-lah</span></code>) is known as the argument. This option modifies the behavior of the command. The <code class="docutils literal notranslate"><span class="pre">-l</span></code> argument lists files and directories in “long” format. Each file and directory is now on a single line, and before each file is a lot of text. First, you’ll see letters and dashes, like <code class="docutils literal notranslate"><span class="pre">drwxr-xr-x</span></code>. These are <code class="docutils literal notranslate"><span class="pre">permissions</span></code>, and we briefly discussed in class.</p>
+<a class="reference internal image-reference" href="../_images/Lab1_ls-lah.png"><img alt="../_images/Lab1_ls-lah.png" class="align-center" src="../_images/Lab1_ls-lah.png" style="width: 520px;" />
+</a>
+ <br>
+</li>
+<li><p><strong>File Count</strong>: After the permission letters, there’s a single number. This is the number of files in the item. If it’s a file, it will be 1, but if it’s a directory, it will be at least 2. Each directory contains two hidden files: one with a single dot (<code class="docutils literal notranslate"><span class="pre">.</span></code>) and one with two dots (<code class="docutils literal notranslate"><span class="pre">..</span></code>). Directories containing files or other directories will have a higher number.</p></li>
+<li><p><strong>Owner and Group</strong>: Next, you’ll see your username twice on each line. The first is the owner of the file, and the second is the group. Typically, these will be the same, and you’ll see either <code class="docutils literal notranslate"><span class="pre">root</span></code> or your username. You can enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">/</span></code> to view the files and directories in the root directory that belongs to the root account.</p></li>
+<li><p><strong>File Size</strong>: The next number relates to the size of the files, in bytes. The <code class="docutils literal notranslate"><span class="pre">h</span></code> argument in <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-lah</span></code> humanizes the number, making it easier to read.</p></li>
+<li><p><strong>Hidden Files</strong>: Be aware that hidden files in Linux are listed using the <code class="docutils literal notranslate"><span class="pre">-a</span></code> argument. Hidden files and directories begin with a dot (<code class="docutils literal notranslate"><span class="pre">.</span></code>), so you should never start a file or directory with a dot, unless you want to hide it. Typically, you can combine all three arguments into the command <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-lah</span></code>.</p></li>
+</ol>
+</section>
+<section id="creating-and-deleting-files">
+<h3>Creating and Deleting Files<a class="headerlink" href="#creating-and-deleting-files" title="Link to this heading">#</a></h3>
+<p>Creating and deleting files is a fundamental computing skill. When using the Linux Terminal, remember that deleted files are not sent to the system recycle bin, so extra care is needed.</p>
+<ol class="arabic simple">
+<li><p><strong>Create a File</strong>: Enter <code class="docutils literal notranslate"><span class="pre">cd</span></code> to move to the home directory. Type <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">testfile</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> to view the files. You’ll see a new file called <code class="docutils literal notranslate"><span class="pre">testfile</span></code> with a size of 0 because it’s empty.</p></li>
+<li><p><strong>Case Sensitivity</strong>: Linux is case sensitive. If you enter <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">Testfile</span></code> (with a capital T), it creates a second file called <code class="docutils literal notranslate"><span class="pre">Testfile</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> to see both files. To avoid confusion, most people use lowercase letters consistently.</p></li>
+<li><p><strong>Update Timestamp</strong>: Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> and note the timestamp of <code class="docutils literal notranslate"><span class="pre">testfile</span></code>. Then enter <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">testfile</span></code> followed by <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> and notice the updated time. The touch command updates files or directories with the current system time.</p></li>
+<li><p><strong>No Spaces in File Names</strong>: Avoid using spaces in file names. Entering <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">test</span> <span class="pre">file</span></code> creates two files: <code class="docutils literal notranslate"><span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">file</span></code>. Instead, use an underscore (<code class="docutils literal notranslate"><span class="pre">_</span></code>), like <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">test_file</span></code>.</p></li>
+<li><p><strong>Delete Files</strong>: If you’ve followed the steps, you should have five files: <code class="docutils literal notranslate"><span class="pre">testfile</span></code>, <code class="docutils literal notranslate"><span class="pre">Testfile</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>, and <code class="docutils literal notranslate"><span class="pre">test_file</span></code>. To delete files, use the <code class="docutils literal notranslate"><span class="pre">rm</span></code> command. Enter <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">Testfile</span></code> to delete the file named <code class="docutils literal notranslate"><span class="pre">Testfile</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> to confirm its deletion.</p></li>
+<li><p><strong>Use Wildcards</strong>: Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">test*</span></code> to view files that match the word <code class="docutils literal notranslate"><span class="pre">test</span></code> followed by any characters. The <code class="docutils literal notranslate"><span class="pre">*</span></code> wildcard means “any characters here.” Enter <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">test*</span></code> to delete <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">testfile</span></code>, and <code class="docutils literal notranslate"><span class="pre">test_file</span></code>. Finally, enter <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">file</span></code> to delete it.</p></li>
+</ol>
+</section>
+<section id="creating-and-removing-directories">
+<h3>Creating and Removing Directories<a class="headerlink" href="#creating-and-removing-directories" title="Link to this heading">#</a></h3>
+<p>After learning to create files, you’ll want to know how to make directories and move items around.</p>
+<ol class="arabic simple">
+<li><p><strong>Create a Directory</strong>: Enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> to view directories in the home directory. Use <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> to create directories. Enter <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">testdir</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> again to see it.</p></li>
+<li><p><strong>Timestamp Update</strong>: Unlike touch, <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> does not update the timestamp if used on an existing directory.</p></li>
+<li><p><strong>Multiple Directories</strong>: You can create multiple directories at once with <code class="docutils literal notranslate"><span class="pre">mkdir</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">testdir2</span> <span class="pre">testdir3</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> to see several directories.</p></li>
+<li><p><strong>Nested Directories</strong>: You can create directories within directories using the directory path. Enter <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">Documents/photos</span></code> to create a <code class="docutils literal notranslate"><span class="pre">photos</span></code> directory inside <code class="docutils literal notranslate"><span class="pre">Documents</span></code>. The parent directory must exist, so <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">articles/reports</span></code> will fail if <code class="docutils literal notranslate"><span class="pre">articles</span></code> does not exist.</p></li>
+<li><p><strong>Create Directory Path</strong>: Use the <code class="docutils literal notranslate"><span class="pre">-p</span></code> option with <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> to create a directory path. Enter <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">-p</span> <span class="pre">articles/reports</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> to view the <code class="docutils literal notranslate"><span class="pre">articles</span></code> directory, and <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">articles</span></code> to see the <code class="docutils literal notranslate"><span class="pre">reports</span></code> directory inside.</p></li>
+<li><p><strong>Remove a Directory</strong>: Ensure you’re in the home directory by entering <code class="docutils literal notranslate"><span class="pre">cd</span></code>. Then enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> to view contents. Use <code class="docutils literal notranslate"><span class="pre">rmdir</span></code> to delete directories. Enter <code class="docutils literal notranslate"><span class="pre">rmdir</span> <span class="pre">testdir3</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> to confirm deletion.</p></li>
+<li><p><strong>Non-Empty Directories</strong>: Try to delete the <code class="docutils literal notranslate"><span class="pre">articles</span></code> directory containing the <code class="docutils literal notranslate"><span class="pre">reports</span></code> directory. Enter <code class="docutils literal notranslate"><span class="pre">rmdir</span> <span class="pre">articles</span></code>. You will get an error. The <code class="docutils literal notranslate"><span class="pre">rmdir</span></code> command only removes empty directories. To delete non-empty directories, use <code class="docutils literal notranslate"><span class="pre">rm</span></code> with the <code class="docutils literal notranslate"><span class="pre">-r</span></code> (recursive) option. Enter <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-r</span> <span class="pre">articles</span></code> to delete the <code class="docutils literal notranslate"><span class="pre">articles</span></code> directory containing the <code class="docutils literal notranslate"><span class="pre">reports</span></code> directory.</p></li>
+<li><p><strong>Interactive Deletion</strong>: Use the <code class="docutils literal notranslate"><span class="pre">-i</span></code> (interactive) option with <code class="docutils literal notranslate"><span class="pre">rm</span></code> to prompt before each deletion. Enter <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-ri</span> <span class="pre">test*</span></code> and enter <code class="docutils literal notranslate"><span class="pre">Y</span></code> or <code class="docutils literal notranslate"><span class="pre">y</span></code> for each prompt. Using <code class="docutils literal notranslate"><span class="pre">-i</span></code> is a good practice with the <code class="docutils literal notranslate"><span class="pre">rm</span></code> command.</p></li>
+</ol>
+</section>
+<section id="copying-moving-and-renaming-files">
+<h3>Copying, Moving, and Renaming Files<a class="headerlink" href="#copying-moving-and-renaming-files" title="Link to this heading">#</a></h3>
+<p>In Linux, renaming a file is essentially moving it from one name to another, and copying a file involves moving it without deleting the original.</p>
+<ol class="arabic">
+<li><p><strong>Create Test File and Directory</strong>: Enter <code class="docutils literal notranslate"><span class="pre">touch</span> <span class="pre">testfile</span></code> and <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">testdir</span></code> to create a test file and directory in your home directory. Enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> to confirm their presence.</p></li>
+<li><p><strong>Move Files and Directories</strong>: Use the <code class="docutils literal notranslate"><span class="pre">mv</span></code> command with two arguments: source and destination. Enter <code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">testfile</span> <span class="pre">testdir</span></code> to move <code class="docutils literal notranslate"><span class="pre">testfile</span></code> into <code class="docutils literal notranslate"><span class="pre">testdir</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span></code> to see it’s no longer in the home directory, and <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">testdir</span></code> to see it inside <code class="docutils literal notranslate"><span class="pre">testdir</span></code>. Create a new directory with <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">newparent</span></code>.</p></li>
+<li><p><strong>Move Directories</strong>: Move directories with files using the same command. Enter <code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">testdir</span> <span class="pre">newparent</span></code> to move <code class="docutils literal notranslate"><span class="pre">testdir</span></code> into <code class="docutils literal notranslate"><span class="pre">newparent</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">newparent/testdir</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> to see <code class="docutils literal notranslate"><span class="pre">testfile</span></code> inside <code class="docutils literal notranslate"><span class="pre">testdir</span></code>.</p></li>
+<li><p><strong>Move Up Levels</strong>: Use the double dot (<code class="docutils literal notranslate"><span class="pre">..</span></code>) to move up directories. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-la</span></code> to view files, including single and double dot entries. Move <code class="docutils literal notranslate"><span class="pre">testfile</span></code> up one level with <code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">testfile</span> <span class="pre">..</span></code> and enter <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code> to move to the parent directory.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Use the tab key to autocomplete paths for the following step.</p>
+</div>
+</li>
+<li><p><strong>Longer Paths</strong>: Move files using longer paths. Enter <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code> to return to the home directory, then <code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">newparent/testfile</span> <span class="pre">newparent/testdir/testfile</span></code> to move <code class="docutils literal notranslate"><span class="pre">testfile</span></code> back to <code class="docutils literal notranslate"><span class="pre">testdir</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">newparent/testdir</span></code> to confirm.</p></li>
+<li><p><strong>Rename Files</strong>: Rename and move a file at the same time. Enter <code class="docutils literal notranslate"><span class="pre">mv</span> <span class="pre">newparent/testdir/testfile</span> <span class="pre">newparent/testfile2</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">newparent</span></code> to see <code class="docutils literal notranslate"><span class="pre">testfile2</span></code> in the <code class="docutils literal notranslate"><span class="pre">newparent</span></code> directory.</p></li>
+</ol>
+</section>
+<section id="useful-commands">
+<h3>Useful Commands<a class="headerlink" href="#useful-commands" title="Link to this heading">#</a></h3>
+<p>Linux is a vast and versatile command line language with hundreds of commands you can learn. Here are a few that can help you get more from your Ubuntu.</p>
+<ol class="arabic simple">
+<li><p><strong>View Processor Details</strong>: Enter <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/cpuinfo</span></code> to see details about the processors.</p></li>
+<li><p><strong>Using <code class="docutils literal notranslate"><span class="pre">cat</span></code></strong>: The <code class="docutils literal notranslate"><span class="pre">cat</span></code> command lists the contents of a text file, such as <code class="docutils literal notranslate"><span class="pre">cpuinfo</span></code>. You can also open this text file using gedit, a GUI text editor. Enter <code class="docutils literal notranslate"><span class="pre">gedit</span> <span class="pre">/proc/cpuinfo</span></code> to view the file in gedit. Note that <code class="docutils literal notranslate"><span class="pre">cpuinfo</span></code> is read-only.</p></li>
+<li><p><strong>View Memory Information</strong>: Enter <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/meminfo</span></code> to get information about your memory.</p></li>
+<li><p><strong>Process Status</strong>: Type <code class="docutils literal notranslate"><span class="pre">ps</span></code> to see two items: <code class="docutils literal notranslate"><span class="pre">bash</span></code> and <code class="docutils literal notranslate"><span class="pre">ps</span></code>. To view processes used by other users (including those started by root), enter <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-a</span></code>. This option shows processes for all users but does not include background processes. For that, enter <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-A</span></code> or <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-e</span></code>, which shows every process on the system, including background processes. You may need to pipe it through <code class="docutils literal notranslate"><span class="pre">less</span></code> using <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-e</span> <span class="pre">|</span> <span class="pre">less</span></code>. The <code class="docutils literal notranslate"><span class="pre">less</span></code> command allows you to view the contents one screen at a time. Press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit <code class="docutils literal notranslate"><span class="pre">less</span></code>.</p></li>
+<li><p><strong>Real-Time Process Monitoring</strong>: While <code class="docutils literal notranslate"><span class="pre">ps</span></code> is useful, you may need to view processes in real-time, especially to check CPU and memory usage. Use the <code class="docutils literal notranslate"><span class="pre">top</span></code> command for this.</p></li>
+<li><p><strong>Shutdown and Restart</strong>: To shut down the computer from the command line, enter <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">shutdown</span> <span class="pre">-h</span> <span class="pre">now</span></code>. The <code class="docutils literal notranslate"><span class="pre">-h</span></code> option stands for “halt.” To restart, enter <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">shutdown</span> <span class="pre">-r</span></code> or <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">reboot</span></code>.</p></li>
+</ol>
+</section>
+<section id="input-output-and-pipes">
+<h3>Input, Output, and Pipes<a class="headerlink" href="#input-output-and-pipes" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Redirect Output</strong>: Change the standard output using the <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> character after your command. For example, <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">/etc</span></code> lists all items in the <code class="docutils literal notranslate"><span class="pre">/etc</span></code> directory. Using <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">/etc</span> <span class="pre">&gt;</span> <span class="pre">etc.txt</span></code> outputs the list to a new text file called <code class="docutils literal notranslate"><span class="pre">etc.txt</span></code>.</p></li>
+<li><p><strong>View Output File</strong>: The <code class="docutils literal notranslate"><span class="pre">etc.txt</span></code> file now contains the output from the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command. Check it using <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">etc.txt</span></code> or <code class="docutils literal notranslate"><span class="pre">nano</span> <span class="pre">etc.txt</span></code>. The output from <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code> was sent to this file instead of the screen. Press <code class="docutils literal notranslate"><span class="pre">Ctrl+X</span></code> to quit <code class="docutils literal notranslate"><span class="pre">nano</span></code>. The <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> character allows you to output to files, but you can also get input from a file.</p></li>
+<li><p><strong>Using Pipes</strong>: As you advance in Linux, you create more powerful commands using the pipe character (<code class="docutils literal notranslate"><span class="pre">|</span></code>). Enter <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">~/.bashrc</span></code> to display the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file’s content. Now enter <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">~/.bashrc</span> <span class="pre">|</span> <span class="pre">wc</span></code>. The output from <code class="docutils literal notranslate"><span class="pre">cat</span></code> is piped into the <code class="docutils literal notranslate"><span class="pre">wc</span></code> (word count) command, showing the number of lines, words, and characters in the document.</p></li>
+<li><p><strong>Chaining Commands</strong>: You can pipe commands multiple times. Enter <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">~/.bashrc</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">source*</span></code> to list lines starting with “source” in alphabetical order. The output from <code class="docutils literal notranslate"><span class="pre">cat</span></code> is passed to <code class="docutils literal notranslate"><span class="pre">sort</span></code>, and <code class="docutils literal notranslate"><span class="pre">sort</span></code>’s output is passed to <code class="docutils literal notranslate"><span class="pre">grep</span></code>, which filters out content starting with “source.”</p></li>
+</ol>
+</section>
+<section id="working-faster-tab-double-tab-and-the-arrow-keys">
+<h3>Working Faster: Tab, Double Tab and the Arrow Keys<a class="headerlink" href="#working-faster-tab-double-tab-and-the-arrow-keys" title="Link to this heading">#</a></h3>
+<p>You will type hundreds of commands in this course. These three habits will save you more time than any other skill in this lab.</p>
+<section id="tab-completion">
+<h4>Tab completion<a class="headerlink" href="#tab-completion" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p><strong>Single Tab completes what is unambiguous.</strong> Type <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Doc</span></code> and press <strong>Tab</strong>. It completes to <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Documents/</span></code>. If you type <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Do</span></code> instead, there are two candidates (<code class="docutils literal notranslate"><span class="pre">Documents</span></code> and <code class="docutils literal notranslate"><span class="pre">Downloads</span></code>), so Tab does nothing but beep.</p></li>
+<li><p><strong>Double Tab lists the candidates.</strong> With <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Do</span></code> still on the line, press <strong>Tab twice</strong> quickly. The shell prints <code class="docutils literal notranslate"><span class="pre">Documents/</span>&#160; <span class="pre">Downloads/</span></code>. Type one more letter (<code class="docutils literal notranslate"><span class="pre">w</span></code>) and press Tab: it completes to <code class="docutils literal notranslate"><span class="pre">Downloads/</span></code>.</p></li>
+<li><p><strong>Tab completes more than file names.</strong> Try each of these, pressing Tab (or Tab Tab) where you see <code class="docutils literal notranslate"><span class="pre">&lt;Tab&gt;</span></code>:</p>
+<ul class="simple">
+<li><p>Commands: <code class="docutils literal notranslate"><span class="pre">gedi&lt;Tab&gt;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">gedit</span></code>. <code class="docutils literal notranslate"><span class="pre">sys&lt;Tab&gt;&lt;Tab&gt;</span></code> lists every command that starts with <code class="docutils literal notranslate"><span class="pre">sys</span></code>.</p></li>
+<li><p>Variables: <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$ROS_&lt;Tab&gt;&lt;Tab&gt;</span></code> lists the <code class="docutils literal notranslate"><span class="pre">ROS_*</span></code> variables.</p></li>
+<li><p>ROS 2 (once ROS is sourced, which Lab 2 sets up): <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">&lt;Tab&gt;&lt;Tab&gt;</span></code> lists the sub-commands, <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">&lt;Tab&gt;&lt;Tab&gt;</span></code> lists the topic commands, and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">turtlesim</span> <span class="pre">&lt;Tab&gt;&lt;Tab&gt;</span></code> lists the programs in that package.</p></li>
+<li><p>Build tools: <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">bui&lt;Tab&gt;</span></code> completes <code class="docutils literal notranslate"><span class="pre">build</span></code>. Later in the course, <code class="docutils literal notranslate"><span class="pre">ccbuild</span> <span class="pre">--packages-select</span> <span class="pre">lab&lt;Tab&gt;</span></code> completes your package names.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If completing is slow, you are typing too much. If it does not complete, either the text is ambiguous (press Tab Tab to see why) or the thing does not exist (you misspelled something earlier in the path).</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="the-arrow-keys-and-command-history">
+<h4>The arrow keys and command history<a class="headerlink" href="#the-arrow-keys-and-command-history" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p><strong>Up and Down</strong> walk through the commands you typed before. Press <strong>↑</strong> a few times, then <strong>↓</strong> to come back.</p></li>
+<li><p><strong>Search by prefix.</strong> On the course computers the arrow keys do something smarter: type <code class="docutils literal notranslate"><span class="pre">ls</span></code> and <strong>do not press Enter</strong>. Now press <strong>↑</strong>. It shows only previous commands that <em>start with</em> <code class="docutils literal notranslate"><span class="pre">ls</span></code>. Press <strong>↓</strong> to go forward again. Compare with an empty prompt, where ↑ shows every previous command.</p></li>
+<li><p><strong>Where does that come from? The <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code> file.</strong> Bash reads its keyboard behavior from a library called <em>readline</em>, which is configured by <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code>. Look at yours:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.inputrc
+</pre></div>
+</div>
+<p>You should see (the instructor maintains this file for you):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ~/.inputrc: readline initialization file.</span>
+<span class="nv">$include</span><span class="w"> </span>/etc/inputrc
+
+<span class="c1"># Arrow keys search history based on what's already typed</span>
+<span class="s2">"\e[A"</span>:<span class="w"> </span>history-search-backward
+<span class="s2">"\e[B"</span>:<span class="w"> </span>history-search-forward
+
+<span class="c1"># Case-insensitive tab completion</span>
+<span class="nb">set</span><span class="w"> </span>completion-ignore-case<span class="w"> </span>on
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$include</span> <span class="pre">/etc/inputrc</span></code> keeps all of Ubuntu’s defaults. A user <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code> <em>replaces</em> the system file, it does not add to it, so this line must stay.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;\e[A&quot;</span></code> is the code your terminal sends for the Up arrow, <code class="docutils literal notranslate"><span class="pre">&quot;\e[B&quot;</span></code> is Down. We bind them to <em>search backward/forward in the history for lines that start with what I have typed</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">completion-ignore-case</span> <span class="pre">on</span></code> makes Tab ignore capitals. Try <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/dow&lt;Tab&gt;</span></code>: it completes to <code class="docutils literal notranslate"><span class="pre">Downloads/</span></code> even though you typed a lowercase <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Try it yourself (and then put it back).</strong></p>
+<ol class="arabic simple">
+<li><p>Open the file: <code class="docutils literal notranslate"><span class="pre">nano</span> <span class="pre">~/.inputrc</span></code>.</p></li>
+<li><p>Put a <code class="docutils literal notranslate"><span class="pre">#</span></code> in front of the two arrow-key lines, save (<code class="docutils literal notranslate"><span class="pre">Ctrl+O</span></code>, Enter) and exit (<code class="docutils literal notranslate"><span class="pre">Ctrl+X</span></code>).</p></li>
+<li><p>Open a <strong>new</strong> terminal window. Readline reads <code class="docutils literal notranslate"><span class="pre">.inputrc</span></code> only when a shell starts, so <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/.bashrc</span></code> will not help.</p></li>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">ls</span></code> and press ↑. Now it shows the previous command, whatever it was.</p></li>
+<li><p>Remove the <code class="docutils literal notranslate"><span class="pre">#</span></code> characters, open another new terminal, and confirm the prefix search works again.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">.inputrc</span></code> file may be overwritten by the instructor’s sync. If your edits disappear, that is expected. Do not store anything else in it.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="other-keyboard-shortcuts-worth-knowing">
+<h4>Other keyboard shortcuts worth knowing<a class="headerlink" href="#other-keyboard-shortcuts-worth-knowing" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Keys</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code></p></td>
+<td><p>Stop the running program (you will use this to stop every ROS node)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+D</span></code></p></td>
+<td><p>End of input: exits the shell (same as <code class="docutils literal notranslate"><span class="pre">exit</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+L</span></code></p></td>
+<td><p>Clear the screen (same as <code class="docutils literal notranslate"><span class="pre">clear</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+A</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+E</span></code></p></td>
+<td><p>Jump to the start / end of the line</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+U</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+W</span></code></p></td>
+<td><p>Delete to the start of the line / delete the previous word</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code></p></td>
+<td><p>Search history for any text anywhere in a command; press <code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code> again for the next match, Enter to run, <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to edit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+C</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+V</span></code></p></td>
+<td><p>Copy / paste in the terminal (plain <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> interrupts!)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">!!</span></code></p></td>
+<td><p>Repeat the previous command (e.g., <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">!!</span></code> re-runs it as root)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">history</span> <span class="pre">|</span> <span class="pre">tail</span></code> to see your last commands and <code class="docutils literal notranslate"><span class="pre">history</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">ros2</span></code> to find old ones.</p>
+</section>
+</section>
+<section id="getting-help">
+<h3>Getting Help<a class="headerlink" href="#getting-help" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--help</span></code></strong>: most commands print a short summary of their options. Try <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">--help</span> <span class="pre">|</span> <span class="pre">less</span></code> and <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">--help</span></code>. For ROS: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">--help</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">man</span></code></strong> shows the full manual page: <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">ls</span></code>. Use the arrow keys or Space to scroll, <code class="docutils literal notranslate"><span class="pre">/word</span></code> to search, and <code class="docutils literal notranslate"><span class="pre">q</span></code> to quit.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">which</span></code></strong> tells you which file runs when you type a command: <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python3</span></code>, <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">ros2</span></code>. If <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">ros2</span></code> prints nothing, ROS is not sourced in this terminal.</p></li>
+</ol>
+</section>
+<section id="reading-and-searching-text">
+<h3>Reading and Searching Text<a class="headerlink" href="#reading-and-searching-text" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Look at the beginning or the end of a file.</strong> <code class="docutils literal notranslate"><span class="pre">head</span></code> prints the first 10 lines, <code class="docutils literal notranslate"><span class="pre">tail</span></code> the last 10. Try <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-n</span> <span class="pre">3</span> <span class="pre">/proc/cpuinfo</span></code> and <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-n</span> <span class="pre">5</span> <span class="pre">~/.bashrc</span></code>. <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span> <span class="pre">file</span></code> keeps printing new lines as they are added, which is useful for logs.</p></li>
+<li><p><strong>Page through long output with <code class="docutils literal notranslate"><span class="pre">less</span></code>.</strong> Try <code class="docutils literal notranslate"><span class="pre">less</span> <span class="pre">/etc/passwd</span></code>. Space moves down a page, <code class="docutils literal notranslate"><span class="pre">/text</span></code> searches, <code class="docutils literal notranslate"><span class="pre">q</span></code> quits. <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">file</span> <span class="pre">|</span> <span class="pre">less</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">|</span> <span class="pre">less</span></code> do the same for any output.</p></li>
+<li><p><strong>Search inside files with <code class="docutils literal notranslate"><span class="pre">grep</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">source</span> <span class="pre">~/.bashrc</span></code> shows every line containing <code class="docutils literal notranslate"><span class="pre">source</span></code>. Useful options: <code class="docutils literal notranslate"><span class="pre">-i</span></code> ignores case, <code class="docutils literal notranslate"><span class="pre">-n</span></code> shows line numbers, <code class="docutils literal notranslate"><span class="pre">-r</span></code> searches a whole directory (<code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-rn</span> <span class="pre">&quot;cmd_vel&quot;</span> <span class="pre">~/master_ws/src</span></code>), and <code class="docutils literal notranslate"><span class="pre">-v</span></code> shows lines that do <em>not</em> match. Pipes combine it with anything: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">scan</span></code>.</p></li>
+<li><p><strong>Find files by name with <code class="docutils literal notranslate"><span class="pre">find</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~</span> <span class="pre">-name</span> <span class="pre">&quot;*.py&quot;</span></code> lists every Python file under your home directory. <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~/master_ws/src</span> <span class="pre">-name</span> <span class="pre">&quot;setup.py&quot;</span></code> helps when you lose a package.</p></li>
+<li><p><strong>Count things with <code class="docutils literal notranslate"><span class="pre">wc</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">|</span> <span class="pre">wc</span> <span class="pre">-l</span></code> counts the entries in a directory.</p></li>
+</ol>
+</section>
+<section id="environment-variables-bashrc-and-aliases">
+<h3>Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases<a class="headerlink" href="#environment-variables-bashrc-and-aliases" title="Link to this heading">#</a></h3>
+<p>Your robot software finds its settings in <em>environment variables</em>: named values the shell passes to every program it starts.</p>
+<ol class="arabic simple">
+<li><p><strong>Print a variable.</strong> <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$HOME</span></code> and <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$USER</span></code>. A <code class="docutils literal notranslate"><span class="pre">$</span></code> in front of a name means “the value of”.</p></li>
+<li><p><strong>List them all, or filter.</strong> <code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">|</span> <span class="pre">less</span></code>. After ROS is set up (Lab 2): <code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">ROS</span></code> shows <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">ROS_DISTRO</span></code> and others.</p></li>
+<li><p><strong>Set one for this terminal only.</strong> <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">MY_NAME=cadet</span></code>, then <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$MY_NAME</span></code>. Open a new terminal and run <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$MY_NAME</span></code>: it is empty. An exported variable lives only in that shell and the programs it starts.</p></li>
+<li><p><strong>Make settings permanent with <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>.</strong> Bash runs <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> every time a terminal opens. This is where ROS and your <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> are set. Open it with <code class="docutils literal notranslate"><span class="pre">gedit</span> <span class="pre">~/.bashrc</span></code> (or <code class="docutils literal notranslate"><span class="pre">nano</span> <span class="pre">~/.bashrc</span></code>) and scroll to the bottom to see what the course put there.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">source</span></code> runs a file in your current shell.</strong> After editing <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> you do not need a new terminal: <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/.bashrc</span></code> applies the changes now. (The <code class="docutils literal notranslate"><span class="pre">.inputrc</span></code> is the exception, as noted above.) You will also use <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">install/setup.bash</span></code> after building a ROS workspace.</p></li>
+<li><p><strong>Shortcuts with <code class="docutils literal notranslate"><span class="pre">alias</span></code>.</strong> Type <code class="docutils literal notranslate"><span class="pre">alias</span> <span class="pre">ll='ls</span> <span class="pre">-lah'</span></code> and then <code class="docutils literal notranslate"><span class="pre">ll</span></code>. Add the line to <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> to keep it. Run <code class="docutils literal notranslate"><span class="pre">alias</span></code> with no arguments to list all your aliases. In Lab 6 you will meet <code class="docutils literal notranslate"><span class="pre">ccbuild</span></code>, a function that does a build in the right directory, and in Lab 7 an alias that starts the robot over SSH.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">PATH</span></code></strong> is the list of directories searched for commands: <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$PATH</span> <span class="pre">|</span> <span class="pre">tr</span> <span class="pre">':'</span> <span class="pre">'\n'</span></code>. This is why <code class="docutils literal notranslate"><span class="pre">ls</span></code> works from anywhere but your own script needs <code class="docutils literal notranslate"><span class="pre">./</span></code> in front.</p></li>
+</ol>
+</section>
+<section id="running-your-own-programs">
+<h3>Running Your Own Programs<a class="headerlink" href="#running-your-own-programs" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Create a small script:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>hello.py
+</pre></div>
+</div>
+<p>Type the following, then save and exit:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hello from Linux"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first line (the <em>shebang</em>) tells Linux which program should run the file.</p>
+</li>
+<li><p><strong>Run it through the interpreter:</strong> <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">hello.py</span></code>.</p></li>
+<li><p><strong>Run it as a program.</strong> Try <code class="docutils literal notranslate"><span class="pre">./hello.py</span></code>. You get <em>Permission denied</em> because the file is not executable yet. Check <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">hello.py</span></code>: there is no <code class="docutils literal notranslate"><span class="pre">x</span></code> in the permission string.</p></li>
+<li><p><strong>Make it executable:</strong> <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">+x</span> <span class="pre">hello.py</span></code>, then <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">hello.py</span></code> (the <code class="docutils literal notranslate"><span class="pre">x</span></code> is there and the name is green) and <code class="docutils literal notranslate"><span class="pre">./hello.py</span></code>. The <code class="docutils literal notranslate"><span class="pre">./</span></code> means “in the current directory”, which is not in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">+x</span></code> makes the file executable for everyone. To make it executable <strong>only for the owner</strong>, use <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">u+x</span></code>. Permissions are written as three groups, owner / group / others, and each can be <code class="docutils literal notranslate"><span class="pre">r</span></code> (read), <code class="docutils literal notranslate"><span class="pre">w</span></code> (write) and <code class="docutils literal notranslate"><span class="pre">x</span></code> (execute). You will be asked about this later.</p>
+</div>
+</li>
+<li><p><strong>Stop a running program</strong> with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>. If a program ignores it (or runs in another terminal), find it with <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-e</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">python</span></code> and stop it with <code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">&lt;pid&gt;</span></code>, or by name with <code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">hello</span></code>. Use <code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">-9</span> <span class="pre">&lt;pid&gt;</span></code> only as a last resort.</p></li>
+</ol>
+</section>
+<section id="archives-and-downloads">
+<h3>Archives and Downloads<a class="headerlink" href="#archives-and-downloads" title="Link to this heading">#</a></h3>
+<p>Many files in this course arrive as <code class="docutils literal notranslate"><span class="pre">.tar.xz</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> or <code class="docutils literal notranslate"><span class="pre">.zip</span></code>.</p>
+<ol class="arabic simple">
+<li><p><strong>Extract a tar archive:</strong> <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-xf</span> <span class="pre">archive.tar.xz</span></code> (<strong>x</strong> = extract, <strong>f</strong> = file name). Add <code class="docutils literal notranslate"><span class="pre">-v</span></code> to list what it extracts. To see the content without extracting: <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-tf</span> <span class="pre">archive.tar.xz</span></code>.</p></li>
+<li><p><strong>Create one:</strong> <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-czf</span> <span class="pre">backup.tar.gz</span> <span class="pre">mydir/</span></code> (<strong>c</strong> = create, <strong>z</strong> = gzip compress).</p></li>
+<li><p><strong>Zip files:</strong> <code class="docutils literal notranslate"><span class="pre">unzip</span> <span class="pre">risk.zip</span></code> extracts, and <code class="docutils literal notranslate"><span class="pre">unzip</span> <span class="pre">-l</span> <span class="pre">risk.zip</span></code> lists.</p></li>
+<li><p><strong>Download from a terminal:</strong> <code class="docutils literal notranslate"><span class="pre">wget</span> <span class="pre">https://example.com/file.zip</span></code> (if the tool is installed), or use the browser and look in <code class="docutils literal notranslate"><span class="pre">~/Downloads</span></code>.</p></li>
+<li><p><strong>Check free disk space:</strong> <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">-h</span></code> (the whole disk) and <code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/Downloads</span></code> (one directory).</p></li>
+</ol>
+</section>
+<section id="editors">
+<h3>Editors<a class="headerlink" href="#editors" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Command</p></th>
+<th class="head"><p>When to use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nano</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nano</span> <span class="pre">file</span></code></p></td>
+<td><p>Quick edits in a terminal, including over SSH. <code class="docutils literal notranslate"><span class="pre">Ctrl+O</span></code> saves, <code class="docutils literal notranslate"><span class="pre">Ctrl+X</span></code> exits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gedit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gedit</span> <span class="pre">file</span></code></p></td>
+<td><p>Simple graphical editor on the master computer.</p></td>
+</tr>
+<tr class="row-even"><td><p>VS Code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">.</span></code></p></td>
+<td><p>Opens the current directory as a project. Use it for all your Python code.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Always run <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">.</span></code> from the directory you want as the project root, for example <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/master_ws/src/ece387-yourname</span> <span class="pre">&amp;&amp;</span> <span class="pre">code</span> <span class="pre">.</span></code>.</p>
+</section>
+<section id="software-sudo-apt-and-pip">
+<h3>Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code><a class="headerlink" href="#software-sudo-apt-and-pip" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sudo</span></code></strong> runs one command with administrator rights (you will use it for <code class="docutils literal notranslate"><span class="pre">apt</span></code>, <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> and on your robot). Read the command twice before you press Enter: with <code class="docutils literal notranslate"><span class="pre">sudo</span></code> the system will not stop you from deleting files it needs.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">apt</span></code></strong> installs system software on Ubuntu: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> refreshes the package list, <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">ros-jazzy-usb-cam</span></code> installs a package, and <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--installed</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">rqt</span></code> shows what is installed. ROS packages are named <code class="docutils literal notranslate"><span class="pre">ros-&lt;distro&gt;-&lt;package-name&gt;</span></code>, with dashes instead of underscores.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pip</span></code></strong> installs Python libraries: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">scikit-learn</span></code>. Use <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">numpy;</span> <span class="pre">print(numpy.__version__)&quot;</span></code> to check that a library is available.</p></li>
+</ol>
+</section>
+<section id="network-basics">
+<h3>Network Basics<a class="headerlink" href="#network-basics" title="Link to this heading">#</a></h3>
+<p>You will use these in Lab 5 to find and log in to your robot.</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">hostname</span></code></strong> prints this computer’s name. <strong><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">a</span></code></strong> (short for <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span></code>) lists the network interfaces and their addresses, such as <code class="docutils literal notranslate"><span class="pre">192.168.50.x</span></code> on the robot’s Wi-Fi.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">robotX</span></code></strong> (or an IP address) tests whether another computer answers. Stop it with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>. <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">-c</span> <span class="pre">3</span> <span class="pre">192.168.50.1</span></code> sends exactly three.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">pi&#64;robotX</span></code></strong> opens a terminal on the robot, and <code class="docutils literal notranslate"><span class="pre">exit</span></code> (or <code class="docutils literal notranslate"><span class="pre">Ctrl+D</span></code>) closes it. The prompt shows which computer you are on: <code class="docutils literal notranslate"><span class="pre">a27-yy&#64;masterX</span></code> or <code class="docutils literal notranslate"><span class="pre">pi&#64;robotX</span></code>. Check it before you run anything. <code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">file</span> <span class="pre">pi&#64;robotX:~/</span></code> copies a file to the robot.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">date</span></code></strong> shows the date and time. Computers in a ROS network must agree on the time, and you will compare the robot’s <code class="docutils literal notranslate"><span class="pre">date</span></code> with the master’s in Lab 9.</p></li>
+</ol>
+</section>
+<section id="git-basics">
+<h3>Git Basics<a class="headerlink" href="#git-basics" title="Link to this heading">#</a></h3>
+<p>You will submit all your code with Git. After you follow <a class="reference internal" href="../Appendix/GitSetup.html"><span class="std std-doc">Git Repo Setup</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w">                    </span><span class="c1"># What changed?</span>
+git<span class="w"> </span>add<span class="w"> </span>-A<span class="w">                    </span><span class="c1"># Stage everything</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Lab1 done"</span><span class="w">     </span><span class="c1"># Save a snapshot with a message</span>
+git<span class="w"> </span>push<span class="w">                      </span><span class="c1"># Upload to GitHub</span>
+git<span class="w"> </span>pull<span class="w">                      </span><span class="c1"># Download changes from GitHub</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">      </span><span class="c1"># Last few commits</span>
+</pre></div>
+</div>
+<p>Read the output of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> before you commit and before you push. It tells you which files will be included.</p>
+</section>
+<section id="a-short-challenge">
+<h3>A Short Challenge<a class="headerlink" href="#a-short-challenge" title="Link to this heading">#</a></h3>
+<p>Use only the keyboard (and as few keystrokes as possible, thanks to Tab and the arrow keys) to do the following in your home directory. Write down which shortcut you used for each step.</p>
+<ol class="arabic simple">
+<li><p>Create a directory <code class="docutils literal notranslate"><span class="pre">lab1_challenge</span></code> and go into it.</p></li>
+<li><p>Copy <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> into it as <code class="docutils literal notranslate"><span class="pre">bashrc_copy</span></code>.</p></li>
+<li><p>Create a file <code class="docutils literal notranslate"><span class="pre">sources.txt</span></code> that contains only the lines of <code class="docutils literal notranslate"><span class="pre">bashrc_copy</span></code> that mention <code class="docutils literal notranslate"><span class="pre">source</span></code>, in alphabetical order. (Hint: <code class="docutils literal notranslate"><span class="pre">grep</span></code>, <code class="docutils literal notranslate"><span class="pre">sort</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>.)</p></li>
+<li><p>Display how many lines <code class="docutils literal notranslate"><span class="pre">sources.txt</span></code> has.</p></li>
+<li><p>Show the five most recent commands that contain <code class="docutils literal notranslate"><span class="pre">grep</span></code> from your history.</p></li>
+<li><p>Clean up: leave the directory and remove it with <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-ri</span> <span class="pre">lab1_challenge</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Visit <a class="reference internal" href="../Appendix/GitSetup.html"><span class="std std-doc">Git Repo Setup</span></a> to create a ROS workspace on the <code class="docutils literal notranslate"><span class="pre">Master</span></code> computer and configure your ECE387 classroom repository.</p></li>
+<li><p>Submit Lab 1 on Gradescope.</p></li>
+</ol>
+<br>
+<p><strong>References</strong>
+<br></p>
+<ol class="arabic simple">
+<li><p>“Raspberry Pi Tips, Tricks &amp; Fixes Vol. 35”, Edited by James Cale, BDM Limited, 2019, ISBN: 2046-2743.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-commands">Linux Commands 🐧</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-filesystem">Using Filesystem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files">Listing Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-deleting-files">Creating and Deleting Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-removing-directories">Creating and Removing Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copying-moving-and-renaming-files">Copying, Moving, and Renaming Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-commands">Useful Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output-and-pipes">Input, Output, and Pipes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-faster-tab-double-tab-and-the-arrow-keys">Working Faster: Tab, Double Tab and the Arrow Keys</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tab-completion">Tab completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arrow-keys-and-command-history">The arrow keys and command history</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-keyboard-shortcuts-worth-knowing">Other keyboard shortcuts worth knowing</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help">Getting Help</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-searching-text">Reading and Searching Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-bashrc-and-aliases">Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-your-own-programs">Running Your Own Programs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#archives-and-downloads">Archives and Downloads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#editors">Editors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-sudo-apt-and-pip">Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-basics">Network Basics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-basics">Git Basics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-challenge">A Short Challenge</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

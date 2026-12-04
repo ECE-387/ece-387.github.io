@@ -34,10 +34,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -57,7 +58,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -421,7 +422,7 @@
 <hr class="docutils" />
 <section id="hardware">
 <h2>Hardware<a class="headerlink" href="#hardware" title="Link to this heading">#</a></h2>
-<p>For our application, we are using <a class="reference external" href="https://www.intel.com/content/www/us/en/products/details/nuc/kits.html">Intel NUC Kits</a> but these instructions will work on any AMD64 architecture.</p>
+<p>These instructions will work on any AMD64 architecture master computer.</p>
 </section>
 <section id="software">
 <h2>Software<a class="headerlink" href="#software" title="Link to this heading">#</a></h2>
@@ -429,7 +430,7 @@
 <h3>Ubuntu 22.04<a class="headerlink" href="#ubuntu-22-04" title="Link to this heading">#</a></h3>
 <p>For the desktop machine you will first need to download <a class="reference external" href="https://releases.ubuntu.com/jammy/">Ubuntu Desktop 22.04 LTS</a>.</p>
 <p>Once downloaded, follow the instructions to create a <a class="reference external" href="https://ubuntu.com/tutorials/create-a-usb-stick-on-ubuntu#1-overview">bootable Ubuntu USB stick</a> within Ubuntu. The guide provides links to create USB sticks from Windows and macOS as well.</p>
-<p>Once the bootable USB stick is created, follow the guide to <a class="reference external" href="https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview">Install Ubuntu desktop</a> selecting a useful computer name such as <code class="docutils literal notranslate"><span class="pre">master0</span></code>. The NUC requires you to press and hold F10 on startup to boot from a USB stick.</p>
+<p>Once the bootable USB stick is created, follow the guide to <a class="reference external" href="https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview">Install Ubuntu desktop</a> selecting a useful computer name such as <code class="docutils literal notranslate"><span class="pre">master0</span></code>. Check your machine’s boot-menu key (often F10, F12, Esc, or Del) to boot from a USB stick.</p>
 </section>
 <section id="update-alternatives">
 <h3>Update Alternatives<a class="headerlink" href="#update-alternatives" title="Link to this heading">#</a></h3>

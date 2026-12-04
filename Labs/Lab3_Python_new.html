@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab3: Python Containers and NumPy &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab3_Python_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab3_Python_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab3: Python Containers and NumPy</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-0-classes-in-one-page">🧩 Part 0: Classes in One Page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">🛠 Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-containers">🔷 Part A: Containers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b-numpy">🔷 Part B: NumPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c-simplified-risk-with-containers-and-numpy">🔷 Part C: Simplified Risk, with Containers and NumPy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules">The rules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">The data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-tasks">Your tasks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it">Run it</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab3-python-containers-and-numpy">
+<h1>🔬 Lab3: Python Containers and NumPy<a class="headerlink" href="#lab3-python-containers-and-numpy" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to read and write small Python classes at the level needed for ROS 2: object variables (<code class="docutils literal notranslate"><span class="pre">self.x</span></code>), methods, the constructor, and creating and using an object.</p></li>
+<li><p>Students should be able to choose and use Python’s built-in containers (lists, tuples, dictionaries and sets), including slicing, sorting with a <code class="docutils literal notranslate"><span class="pre">key</span></code>, comprehensions, <code class="docutils literal notranslate"><span class="pre">zip</span></code> and <code class="docutils literal notranslate"><span class="pre">enumerate</span></code>.</p></li>
+<li><p>Students should be able to create and reshape NumPy arrays, index and slice them, and select elements with boolean masks.</p></li>
+<li><p>Students should be able to replace Python loops with vectorized NumPy operations, broadcasting and the <code class="docutils literal notranslate"><span class="pre">axis</span></code> argument.</p></li>
+<li><p>Students should be able to apply these tools to robot data: convert LiDAR readings to points, classify map pixels, and fit a line.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="overview">
+<h2>📜 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>The rest of this course is Python, and nearly all of it is <strong>containers and NumPy</strong>: a ROS message holds lists, a LiDAR scan is an array of 360 ranges, a map is a 2-D array, and a list of waypoints is a list of tuples. You will also <em>use</em> classes constantly, because every ROS 2 node is a class, but you will almost never <em>design</em> one with inheritance hierarchies.</p>
+<p>This lab therefore has three parts:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Topic</p></th>
+<th class="head"><p>What it prepares</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Classes: just what you need</p></td>
+<td><p>Reading every node in Labs 4 to 11</p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p>Containers</p></td>
+<td><p>Waypoint lists, message fields, parameter dicts</p></td>
+</tr>
+<tr class="row-even"><td><p>B</p></td>
+<td><p>NumPy</p></td>
+<td><p>LiDAR (Lab 8), maps (Lab 9), camera images (Lab 10), AprilTags (Lab 11)</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p>Simplified Risk game</p></td>
+<td><p>Putting A and B together on a small game</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The earlier version of this lab built the Risk game with a class hierarchy (<code class="docutils literal notranslate"><span class="pre">Unit</span></code>, <code class="docutils literal notranslate"><span class="pre">Footman</span></code>, <code class="docutils literal notranslate"><span class="pre">Archer</span></code>, …). Here, the same game is written with dictionaries and NumPy arrays, so you practice the tools you need later instead.</p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="part-0-classes-in-one-page">
+<h2>🧩 Part 0: Classes in One Page<a class="headerlink" href="#part-0-classes-in-one-page" title="Link to this heading">#</a></h2>
+<p>You do not need to design class hierarchies in this course, but you must be able to read this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Robot</span><span class="p">:</span>
+    <span class="n">wheel_radius</span> <span class="o">=</span> <span class="mf">0.033</span>              <span class="c1"># class variable: shared by every Robot</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>         <span class="c1"># constructor: runs when you write Robot("r1")</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>              <span class="c1"># object variables: each Robot has its own copy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">):</span>           <span class="c1"># method: a function that belongs to the object</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+=</span> <span class="n">dy</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">position</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+
+
+<span class="n">r1</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="s2">"r1"</span><span class="p">)</span>                      <span class="c1"># create an object (an instance)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="s2">"r2"</span><span class="p">)</span>
+<span class="n">r1</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>                     <span class="c1"># call a method; Python passes r1 as `self`</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r1</span><span class="o">.</span><span class="n">position</span><span class="p">(),</span> <span class="n">r2</span><span class="o">.</span><span class="n">position</span><span class="p">())</span>   <span class="c1"># (1.0, 2.0) (0.0, 0.0): two independent objects</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Robot</span><span class="o">.</span><span class="n">wheel_radius</span><span class="p">)</span>             <span class="c1"># class variable, read through the class</span>
+</pre></div>
+</div>
+<p>The vocabulary, in plain words:</p>
+<ul class="simple">
+<li><p><strong>Object variable (<code class="docutils literal notranslate"><span class="pre">self.x</span></code>)</strong>: data stored <em>in one particular object</em>. Inside the class you always write <code class="docutils literal notranslate"><span class="pre">self.</span></code>, outside you write <code class="docutils literal notranslate"><span class="pre">r1.x</span></code>.</p></li>
+<li><p><strong>Method</strong>: a function defined inside the class. The first parameter is always <code class="docutils literal notranslate"><span class="pre">self</span></code>, and you do not pass it yourself.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">__init__</span></code></strong>: the constructor. It sets up the object’s variables.</p></li>
+<li><p><strong>Class variable</strong>: one value shared by the class, such as <code class="docutils literal notranslate"><span class="pre">StopDetector.FOCAL</span></code> in Lab 10.</p></li>
+</ul>
+<p>Every ROS 2 node follows the same pattern, and you will <strong>copy</strong> this pattern, not invent it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyNode</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>                   <span class="c1"># "(Node)" means: my node gets all the features of a ROS node</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"my_node"</span><span class="p">)</span>   <span class="c1"># first line: let the ROS Node set itself up</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># object variable shared by all callbacks</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tick</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tick</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                   <span class="c1"># callback method</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>That is all you need to know about inheritance: the <code class="docutils literal notranslate"><span class="pre">(Node)</span></code> and <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> lines are boilerplate, and <code class="docutils literal notranslate"><span class="pre">self.count</span></code> is how callbacks share data.</p>
+<p>🧪 <strong>Check yourself</strong> (answer in a comment at the top of your <code class="docutils literal notranslate"><span class="pre">lab3_risk.py</span></code>, 1 to 2 sentences each):</p>
+<ol class="arabic simple">
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">Robot</span></code> example, why does <code class="docutils literal notranslate"><span class="pre">r2.position()</span></code> still print <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code> after <code class="docutils literal notranslate"><span class="pre">r1.move(1.0,</span> <span class="pre">2.0)</span></code>?</p></li>
+<li><p>What would go wrong in <code class="docutils literal notranslate"><span class="pre">MyNode</span></code> if you wrote <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">=</span> <span class="pre">0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">self.count</span> <span class="pre">=</span> <span class="pre">0</span></code> inside <code class="docutils literal notranslate"><span class="pre">__init__</span></code>?</p></li>
+<li><p>Why do callbacks use <code class="docutils literal notranslate"><span class="pre">self.something</span></code> to remember values between calls instead of ordinary local variables?</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="setup">
+<h2>🛠 Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Go to your local repository and create a fresh <code class="docutils literal notranslate"><span class="pre">lab3</span></code> directory. If you already have one, move it away first (do <strong>not</strong> use <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span></code> on a directory you have not looked at):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/master_ws/src/ece387-yourname
+mv<span class="w"> </span>lab3<span class="w"> </span>lab3_old<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+mkdir<span class="w"> </span>lab3<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>lab3
+touch<span class="w"> </span>COLCON_IGNORE
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">COLCON_IGNORE</span></code> tells ROS 2’s build tool to skip this directory in later labs.</p>
+</li>
+<li><p>Download the three files and save them in <code class="docutils literal notranslate"><span class="pre">lab3</span></code>, removing the <code class="docutils literal notranslate"><span class="pre">_new</span></code> from each name:</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../_downloads/cd203f6bdc3515d04804f0bc8c691dbc/lab3_containers_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">lab3_containers_new.py</span></code></span></a> → <code class="docutils literal notranslate"><span class="pre">lab3_containers.py</span></code></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/fb5c239c25e02ec330ebfbac27a914e9/lab3_numpy_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">lab3_numpy_new.py</span></code></span></a> → <code class="docutils literal notranslate"><span class="pre">lab3_numpy.py</span></code></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/03ff5c971892e8bd39558e30c6f2d0ed/lab3_risk_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">lab3_risk_new.py</span></code></span></a> → <code class="docutils literal notranslate"><span class="pre">lab3_risk.py</span></code></p></li>
+</ul>
+</li>
+<li><p>Open the project in VS Code:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>code<span class="w"> </span>.
+</pre></div>
+</div>
+</li>
+<li><p>Run a file to see the status of its checks. Right now everything fails, which is expected:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>lab3_containers.py
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="part-a-containers">
+<h2>🔷 Part A: Containers<a class="headerlink" href="#part-a-containers" title="Link to this heading">#</a></h2>
+<p>Open <code class="docutils literal notranslate"><span class="pre">lab3_containers.py</span></code> and complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code>s, one function at a time. After each function, run the file and watch its line turn from <code class="docutils literal notranslate"><span class="pre">FAIL</span></code> to <code class="docutils literal notranslate"><span class="pre">PASS</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Container</p></th>
+<th class="head"><p>Syntax</p></th>
+<th class="head"><p>Use it when</p></th>
+<th class="head"><p>You practice it in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code></p></td>
+<td><p>an ordered, changeable sequence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">count_units</span></code>, <code class="docutils literal notranslate"><span class="pre">total_cost</span></code>, <code class="docutils literal notranslate"><span class="pre">slices</span></code>, <code class="docutils literal notranslate"><span class="pre">alive_healths</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>tuple</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2,</span> <span class="pre">3)</span></code></p></td>
+<td><p>a fixed group of values, e.g. <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">theta)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cheapest</span></code>, <code class="docutils literal notranslate"><span class="pre">unpack</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>dict</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;a&quot;:</span> <span class="pre">1}</span></code></p></td>
+<td><p>look-up by name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">count_units</span></code>, <code class="docutils literal notranslate"><span class="pre">cost_per_health</span></code>, <code class="docutils literal notranslate"><span class="pre">rank_by_threshold</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>set</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{1,</span> <span class="pre">2,</span> <span class="pre">3}</span></code></p></td>
+<td><p>membership and “what is missing?”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unit_types_missing</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Things to learn along the way:</p>
+<ul class="simple">
+<li><p><strong>Slicing</strong> <code class="docutils literal notranslate"><span class="pre">a[start:stop:step]</span></code>: <code class="docutils literal notranslate"><span class="pre">a[:3]</span></code>, <code class="docutils literal notranslate"><span class="pre">a[-2:]</span></code>, <code class="docutils literal notranslate"><span class="pre">a[::2]</span></code>, <code class="docutils literal notranslate"><span class="pre">a[::-1]</span></code>. The stop index is excluded.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sorted(items,</span> <span class="pre">key=...)</span></code></strong> returns a new list and leaves the original unchanged. <code class="docutils literal notranslate"><span class="pre">list.sort()</span></code> changes the list in place. A key that returns a tuple sorts by several criteria, and <code class="docutils literal notranslate"><span class="pre">-x</span></code> reverses a number.</p></li>
+<li><p><strong>Comprehensions</strong> build containers in one line: <code class="docutils literal notranslate"><span class="pre">[h</span> <span class="pre">for</span> <span class="pre">h</span> <span class="pre">in</span> <span class="pre">healths</span> <span class="pre">if</span> <span class="pre">h</span> <span class="pre">&gt;</span> <span class="pre">0]</span></code> and <code class="docutils literal notranslate"><span class="pre">{k:</span> <span class="pre">v</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">for</span> <span class="pre">k,</span> <span class="pre">v</span> <span class="pre">in</span> <span class="pre">d.items()}</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">zip</span></code> and <code class="docutils literal notranslate"><span class="pre">enumerate</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">i,</span> <span class="pre">(name,</span> <span class="pre">hp)</span> <span class="pre">in</span> <span class="pre">enumerate(zip(names,</span> <span class="pre">healths),</span> <span class="pre">start=1)</span></code>.</p></li>
+<li><p><strong>Unpacking</strong>: <code class="docutils literal notranslate"><span class="pre">cost,</span> <span class="pre">health,</span> <span class="pre">threshold</span> <span class="pre">=</span> <span class="pre">stats</span></code> and <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">name,</span> <span class="pre">(cost,</span> <span class="pre">health,</span> <span class="pre">_)</span> <span class="pre">in</span> <span class="pre">d.items()</span></code>.</p></li>
+<li><p><strong>References</strong>: assigning a list to another variable does <strong>not</strong> copy it (<code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a</span></code> makes both names point to the same list). Use <code class="docutils literal notranslate"><span class="pre">a.copy()</span></code> or <code class="docutils literal notranslate"><span class="pre">list(a)</span></code>. This causes real bugs in ROS callbacks.</p></li>
+</ul>
+<p>Try these in a Python prompt (<code class="docutils literal notranslate"><span class="pre">python3</span></code>) to see the difference:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="part-b-numpy">
+<h2>🔷 Part B: NumPy<a class="headerlink" href="#part-b-numpy" title="Link to this heading">#</a></h2>
+<p>Open <code class="docutils literal notranslate"><span class="pre">lab3_numpy.py</span></code>. <strong>Do not write <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</strong>: every function can be written with NumPy operations in one to three lines. Many of these are used again later:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>The operation</p></th>
+<th class="head"><p>Used again in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_arrays</span></code>, <code class="docutils literal notranslate"><span class="pre">describe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zeros</span></code>, <code class="docutils literal notranslate"><span class="pre">arange</span></code>, <code class="docutils literal notranslate"><span class="pre">reshape</span></code>, <code class="docutils literal notranslate"><span class="pre">linspace</span></code>, <code class="docutils literal notranslate"><span class="pre">.shape</span></code>, <code class="docutils literal notranslate"><span class="pre">.ndim</span></code></p></td>
+<td><p>everywhere</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pieces</span></code></p></td>
+<td><p>slicing: <code class="docutils literal notranslate"><span class="pre">m[1]</span></code>, <code class="docutils literal notranslate"><span class="pre">m[:,</span> <span class="pre">-1]</span></code>, <code class="docutils literal notranslate"><span class="pre">m[1:-1,</span> <span class="pre">1:-1]</span></code></p></td>
+<td><p>images (Labs 10, 11)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clean_ranges</span></code></p></td>
+<td><p>boolean mask with <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> and <code class="docutils literal notranslate"><span class="pre">np.isfinite</span></code></p></td>
+<td><p>LiDAR (Lab 8)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_map</span></code></p></td>
+<td><p>assign with masks: <code class="docutils literal notranslate"><span class="pre">out[m</span> <span class="pre">==</span> <span class="pre">0]</span> <span class="pre">=</span> <span class="pre">100</span></code></p></td>
+<td><p>occupancy map (Lab 9, <code class="docutils literal notranslate"><span class="pre">map_plotter.py</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polar_to_xy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.cos</span></code>, <code class="docutils literal notranslate"><span class="pre">np.sin</span></code>, <code class="docutils literal notranslate"><span class="pre">np.column_stack</span></code></p></td>
+<td><p>LiDAR (Lab 8)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wrap_angle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">%</span></code> on a whole array</p></td>
+<td><p>yaw errors (Labs 6, 7)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">column_stats</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mean(axis=0)</span></code>, <code class="docutils literal notranslate"><span class="pre">argmax(axis=1)</span></code></p></td>
+<td><p>data analysis</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normalize_columns</span></code></p></td>
+<td><p>broadcasting <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span> <span class="pre">-</span> <span class="pre">(3,)</span></code></p></td>
+<td><p>data analysis</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit_line</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.polyfit(x,</span> <span class="pre">y,</span> <span class="pre">1)</span></code></p></td>
+<td><p>walls (Lab 8)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">roll_hits</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rng.integers</span></code>, comparison gives booleans, <code class="docutils literal notranslate"><span class="pre">.sum()</span></code></p></td>
+<td><p>the game in Part C</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Key ideas:</p>
+<ul class="simple">
+<li><p><strong>Shape and <code class="docutils literal notranslate"><span class="pre">axis</span></code></strong>: for an array of shape <code class="docutils literal notranslate"><span class="pre">(rows,</span> <span class="pre">cols)</span></code>, <code class="docutils literal notranslate"><span class="pre">axis=0</span></code> collapses the rows (one result per column) and <code class="docutils literal notranslate"><span class="pre">axis=1</span></code> collapses the columns (one result per row).</p></li>
+<li><p><strong>Boolean masks</strong>: <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is an array of <code class="docutils literal notranslate"><span class="pre">True</span></code>/<code class="docutils literal notranslate"><span class="pre">False</span></code>. Use it as an index (<code class="docutils literal notranslate"><span class="pre">m[m</span> <span class="pre">&gt;</span> <span class="pre">3]</span></code>), as an assignment target (<code class="docutils literal notranslate"><span class="pre">m[m</span> <span class="pre">&gt;</span> <span class="pre">3]</span> <span class="pre">=</span> <span class="pre">0</span></code>), or sum it to count (<code class="docutils literal notranslate"><span class="pre">(m</span> <span class="pre">&gt;</span> <span class="pre">3).sum()</span></code>). Combine masks with <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">~</span></code> and <strong>parentheses</strong>: <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">&gt;</span> <span class="pre">1)</span> <span class="pre">&amp;</span> <span class="pre">(a</span> <span class="pre">&lt;</span> <span class="pre">5)</span></code>.</p></li>
+<li><p><strong>Broadcasting</strong>: NumPy stretches the smaller array to fit, so <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">-</span> <span class="pre">m.mean(axis=0)</span></code> subtracts each column’s mean from that column.</p></li>
+<li><p><strong>Views vs copies</strong>: a slice is a <em>view</em> of the same memory. <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a[1:3];</span> <span class="pre">b[0]</span> <span class="pre">=</span> <span class="pre">99</span></code> changes <code class="docutils literal notranslate"><span class="pre">a</span></code>. Use <code class="docutils literal notranslate"><span class="pre">a.copy()</span></code> when you need your own data.</p></li>
+<li><p><strong>Why vectorize?</strong> A NumPy operation on 360 LiDAR points is typically much faster than the equivalent Python loop, and it is shorter. Time it yourself with <code class="docutils literal notranslate"><span class="pre">%timeit</span></code> in a notebook, or with <code class="docutils literal notranslate"><span class="pre">time.perf_counter()</span></code>, on an array of one million numbers: <code class="docutils literal notranslate"><span class="pre">np.sin(x)</span></code> versus <code class="docutils literal notranslate"><span class="pre">[math.sin(v)</span> <span class="pre">for</span> <span class="pre">v</span> <span class="pre">in</span> <span class="pre">x]</span></code>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="part-c-simplified-risk-with-containers-and-numpy">
+<h2>🔷 Part C: Simplified Risk, with Containers and NumPy<a class="headerlink" href="#part-c-simplified-risk-with-containers-and-numpy" title="Link to this heading">#</a></h2>
+<section id="the-rules">
+<h3>The rules<a class="headerlink" href="#the-rules" title="Link to this heading">#</a></h3>
+<p>Two players (<strong>user</strong> and <strong>computer</strong>) each recruit an army with a 30-coin budget and take turns attacking until one army is gone.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Cost</p></th>
+<th class="head"><p>Health</p></th>
+<th class="head"><p>Hit threshold</p></th>
+<th class="head"><p>Dice per attack</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Footman</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>5+</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Archer</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>4+</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Knight</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+<td><p>3+</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Siege Machine</p></td>
+<td><p>10</p></td>
+<td><p>3</p></td>
+<td><p>3+</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Recruiting:</strong> pick random affordable unit types until you cannot afford any. At most <strong>2 Siege Machines</strong> per army.</p></li>
+<li><p><strong>Attacking:</strong> the user attacks first. On each turn the attacker uses <strong>one unit type</strong>, in the repeating order Siege Machine → Archer → Knight → Footman. Every living unit of that type rolls its dice, and every roll that is <em>greater than or equal to</em> the unit’s <strong>hit threshold</strong> is a hit.</p></li>
+<li><p><strong>Defending:</strong> each hit takes one health point from a random living unit of the defender. Units at 0 health are removed. The game ends when an army is empty.</p></li>
+</ul>
+</section>
+<section id="the-data">
+<h3>The data<a class="headerlink" href="#the-data" title="Link to this heading">#</a></h3>
+<p>An army is <strong>two parallel arrays</strong>: <code class="docutils literal notranslate"><span class="pre">kinds</span></code> (the unit names) and <code class="docutils literal notranslate"><span class="pre">health</span></code> (remaining health), so unit <code class="docutils literal notranslate"><span class="pre">i</span></code> is <code class="docutils literal notranslate"><span class="pre">(kinds[i],</span> <span class="pre">health[i])</span></code>. A boolean mask selects groups: <code class="docutils literal notranslate"><span class="pre">kinds</span> <span class="pre">==</span> <span class="pre">&quot;Knight&quot;</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> for every Knight, and <code class="docutils literal notranslate"><span class="pre">(kinds</span> <span class="pre">==</span> <span class="pre">&quot;Knight&quot;)</span> <span class="pre">&amp;</span> <span class="pre">(health</span> <span class="pre">&gt;</span> <span class="pre">0)</span></code> selects the living ones. The unit table is a dictionary of tuples (see <code class="docutils literal notranslate"><span class="pre">STATS</span></code> in the file).</p>
+</section>
+<section id="your-tasks">
+<h3>Your tasks<a class="headerlink" href="#your-tasks" title="Link to this heading">#</a></h3>
+<p>Complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code>s in <code class="docutils literal notranslate"><span class="pre">lab3_risk.py</span></code>. The comments contain the steps:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recruit</span></code>: loop with a list of affordable names, <code class="docutils literal notranslate"><span class="pre">rng.choice</span></code>, and two Python lists that you convert to arrays at the end.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">composition</span></code>: a dict comprehension with <code class="docutils literal notranslate"><span class="pre">(kinds</span> <span class="pre">==</span> <span class="pre">name).sum()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attack</span></code>: a mask, then one call to <code class="docutils literal notranslate"><span class="pre">rng.integers(1,</span> <span class="pre">7,</span> <span class="pre">size=(n,</span> <span class="pre">dice))</span></code> for <strong>all</strong> the dice at once, and <code class="docutils literal notranslate"><span class="pre">(rolls</span> <span class="pre">&gt;=</span> <span class="pre">threshold).sum()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">take_damage</span></code>: <code class="docutils literal notranslate"><span class="pre">np.flatnonzero(health</span> <span class="pre">&gt;</span> <span class="pre">0)</span></code> and <code class="docutils literal notranslate"><span class="pre">rng.choice</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove_dead</span></code>: a single boolean mask used on both arrays.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">play</span></code>: the three-line turn from the comment.</p></li>
+</ol>
+</section>
+<section id="run-it">
+<h3>Run it<a class="headerlink" href="#run-it" title="Link to this heading">#</a></h3>
+<p>A random game, and a repeatable one (the seed makes the random numbers identical every run, which helps while debugging):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>lab3_risk.py
+python3<span class="w"> </span>lab3_risk.py<span class="w"> </span>--seed<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Complete the <code class="docutils literal notranslate"><span class="pre">TODO</span></code> sections in <code class="docutils literal notranslate"><span class="pre">lab3_containers.py</span></code>, <code class="docutils literal notranslate"><span class="pre">lab3_numpy.py</span></code> and <code class="docutils literal notranslate"><span class="pre">lab3_risk.py</span></code>. <code class="docutils literal notranslate"><span class="pre">lab3_containers.py</span></code> and <code class="docutils literal notranslate"><span class="pre">lab3_numpy.py</span></code> must each print <code class="docutils literal notranslate"><span class="pre">11/11</span> <span class="pre">checks</span> <span class="pre">passed</span></code>.</p></li>
+<li><p>Save the output of the three programs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>lab3_containers.py<span class="w"> </span>&gt;<span class="w"> </span>containers_output.txt
+python3<span class="w"> </span>lab3_numpy.py<span class="w"> </span>&gt;<span class="w"> </span>numpy_output.txt
+python3<span class="w"> </span>lab3_risk.py<span class="w"> </span>--seed<span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>output.txt
+</pre></div>
+</div>
+</li>
+<li><p>Put your answers to the three Part 0 questions in comments at the top of <code class="docutils literal notranslate"><span class="pre">lab3_risk.py</span></code>.</p></li>
+<li><p>Push the three <code class="docutils literal notranslate"><span class="pre">.py</span></code> files and the three <code class="docutils literal notranslate"><span class="pre">.txt</span></code> files to your GitHub repository.</p></li>
+<li><p>Submit the <strong>Lab3</strong> assignment on Gradescope.</p></li>
+</ol>
+<hr class="docutils" />
+<p>Good luck, and enjoy coding! 🎯</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-0-classes-in-one-page">🧩 Part 0: Classes in One Page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">🛠 Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-containers">🔷 Part A: Containers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b-numpy">🔷 Part B: NumPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c-simplified-risk-with-containers-and-numpy">🔷 Part C: Simplified Risk, with Containers and NumPy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rules">The rules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-data">The data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-tasks">Your tasks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it">Run it</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

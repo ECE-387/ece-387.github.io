@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab8: LiDAR &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab8_LIDAR_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab8_LIDAR_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab8: LiDAR</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-lidar-works">📹 How LiDAR Works</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turtlebot3-lidar-example">📹 TurtleBot3 LiDAR Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-two-walls-two-numbers">🧭 The Idea: Two Walls, Two Numbers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-setting-up-and-testing-lidar">🌱 Pre-Lab: Setting Up and Testing LiDAR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ros2-launch-files">Using ROS2 Launch Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-the-square-path-simulation">Open the Square-Path Simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-the-scan-data">Explore the Scan Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedure-lidar-based-wall-following">💻 Lab Procedure: LiDAR-Based Wall Following</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-your-ros2-package">Setting Up Your ROS2 Package</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-python-scripts">Implementing the Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-simulation"><strong>Running the Simulation</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-real-robot">Running the Real Robot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#think-about-it">🔭 Think About It</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab8-lidar">
+<h1>🔬 Lab8: LiDAR<a class="headerlink" href="#lab8-lidar" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to convert LiDAR range data from polar to Cartesian coordinates.</p></li>
+<li><p>Students should be able to estimate the position and direction of a wall with a least-squares line fit.</p></li>
+<li><p>Students should be able to compute a lateral offset and heading error from two walls and use them in a proportional controller.</p></li>
+<li><p>Students should be able to visualize detected walls in RViz and test their implementation in Gazebo.</p></li>
+<li><p>Students should be able to use ROS2 launch files to manage multiple nodes efficiently.</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>📜 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>In this lab, we’ll enable our robot to follow a corridor using LiDAR. While various sensors like cameras, sonar, and infrared can detect objects, we’ll focus on LiDAR due to its affordability and effectiveness.</p>
+<p>Our robots carry a Robotis <strong>LDS-02</strong> or the newer <strong>LDS-03</strong>, a 360-degree laser distance sensor. Instead of looking up specifications, measure them: once the robot is running, <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/scan</span> <span class="pre">--once</span></code> shows <code class="docutils literal notranslate"><span class="pre">angle_min</span></code>, <code class="docutils literal notranslate"><span class="pre">angle_max</span></code>, <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>, <code class="docutils literal notranslate"><span class="pre">range_min</span></code> and <code class="docutils literal notranslate"><span class="pre">range_max</span></code>. Write these down; you will need them.</p>
+<a class="reference internal image-reference" href="../_images/rplidar.png"><img alt="../_images/rplidar.png" class="align-center" src="../_images/rplidar.png" style="width: 300px;" />
+</a>
+<section id="how-lidar-works">
+<h3>📹 How LiDAR Works<a class="headerlink" href="#how-lidar-works" title="Link to this heading">#</a></h3>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/EYbhNSUnIdU?si=idFVZOttywfaJ_Ys" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+</center>
+</section>
+<section id="turtlebot3-lidar-example">
+<h3>📹 TurtleBot3 LiDAR Example<a class="headerlink" href="#turtlebot3-lidar-example" title="Link to this heading">#</a></h3>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9oic8aT3wIc?si=nedLzJ4oj7beh2Xk" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+</center>
+</section>
+<section id="the-idea-two-walls-two-numbers">
+<h3>🧭 The Idea: Two Walls, Two Numbers<a class="headerlink" href="#the-idea-two-walls-two-numbers" title="Link to this heading">#</a></h3>
+<p>You do not need machine learning to follow a corridor. Looking only at the points to the <strong>left</strong> and to the <strong>right</strong> of the robot, we can ask two questions:</p>
+<ol class="arabic simple">
+<li><p><strong>Where is the centre of the corridor?</strong> (lateral offset)</p></li>
+<li><p><strong>Is the robot pointing along the corridor?</strong> (heading error)</p></li>
+</ol>
+<p>The robot frame has <span class="math notranslate nohighlight">\(x\)</span> pointing forward and <span class="math notranslate nohighlight">\(y\)</span> pointing left, and a LiDAR beam at bearing <span class="math notranslate nohighlight">\(a\)</span> with range <span class="math notranslate nohighlight">\(r\)</span> hits the point</p>
+<div class="math notranslate nohighlight">
+\[x = r\cos a, \qquad y = r\sin a .\]</div>
+<p>Take the points with bearings between <span class="math notranslate nohighlight">\(45°\)</span> and <span class="math notranslate nohighlight">\(135°\)</span> (the left wall) and fit a line <span class="math notranslate nohighlight">\(y = m x + b\)</span> through them with ordinary least squares. Then:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(b\)</span> is the distance from the robot to the left wall (the line’s <span class="math notranslate nohighlight">\(y\)</span> at <span class="math notranslate nohighlight">\(x = 0\)</span>), and <span class="math notranslate nohighlight">\(\arctan(m)\)</span> is the angle of that wall relative to the robot’s heading.</p></li>
+<li><p>Do the same for the right wall (bearings <span class="math notranslate nohighlight">\(-135°\)</span> to <span class="math notranslate nohighlight">\(-45°\)</span>). Now <span class="math notranslate nohighlight">\(b\)</span> is negative.</p></li>
+</ul>
+<p>Averaging the two walls gives the centre line:</p>
+<div class="math notranslate nohighlight">
+\[\text{offset} = \frac{b_\text{left} + b_\text{right}}{2}, \qquad \text{heading error} = \frac{\arctan m_\text{left} + \arctan m_\text{right}}{2}\]</div>
+<p>Both are <strong>positive when the centre line is to the robot’s left</strong>. A proportional controller turns toward it:</p>
+<div class="math notranslate nohighlight">
+\[\omega = k_h\cdot \text{heading error} + k_d\cdot \text{offset}\]</div>
+<p>In one line of NumPy, <code class="docutils literal notranslate"><span class="pre">m,</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">np.polyfit(x,</span> <span class="pre">y,</span> <span class="pre">1)</span></code> does the fit. That is the whole algorithm.</p>
+</section>
+</section>
+<section id="pre-lab-setting-up-and-testing-lidar">
+<h2>🌱 Pre-Lab: Setting Up and Testing LiDAR<a class="headerlink" href="#pre-lab-setting-up-and-testing-lidar" title="Link to this heading">#</a></h2>
+<p>Before we dive into wall detection, we need to ensure that our setup is working correctly.</p>
+<section id="using-ros2-launch-files">
+<span id="lidar-launch"></span><h3>Using ROS2 Launch Files<a class="headerlink" href="#using-ros2-launch-files" title="Link to this heading">#</a></h3>
+<p>Managing multiple ROS nodes can become overwhelming, especially as our system grows. Instead of running each node in separate terminals, we’ll use ROS2 launch files to simplify the process.</p>
+<ol class="arabic">
+<li><p><strong>Navigate to Your Package</strong>: Open a terminal and move to the <code class="docutils literal notranslate"><span class="pre">lab4_gamepad</span></code> package.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/master_ws/src/ece387_ws/lab4_gamepad
+</pre></div>
+</div>
+</li>
+<li><p><strong>Create a Launch Directory</strong>: Create a <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory:</p></li>
+<li><p><strong>Create a Launch File</strong>: Inside the <code class="docutils literal notranslate"><span class="pre">launch</span></code> directory, create a new file named <code class="docutils literal notranslate"><span class="pre">gamepad.launch.py</span></code>:</p></li>
+<li><p><strong>Open the File in VS Code</strong>: Open the newly created file in your code editor.</p></li>
+<li><p><strong>Copy and Paste the Following Code</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">launch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">launch_ros.actions</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Launches the gamepad node from lab4_gamepad</span>
+<span class="sd">    and the joy_node from the joy package.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">launch</span><span class="o">.</span><span class="n">LaunchDescription</span><span class="p">([</span>
+        <span class="n">launch_ros</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">'joy'</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">'joy_node'</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">'joy_node'</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">'screen'</span>
+        <span class="p">),</span>
+        <span class="n">launch_ros</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">Node</span><span class="p">(</span>
+            <span class="n">package</span><span class="o">=</span><span class="s1">'lab4_gamepad'</span><span class="p">,</span>
+            <span class="n">executable</span><span class="o">=</span><span class="s1">'gamepad'</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s1">'gamepad_node'</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">'screen'</span>
+        <span class="p">),</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Modify <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> to Include the Launch File</strong>: Open <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> and add:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+</pre></div>
+</div>
+<p>Then, add this line inside <code class="docutils literal notranslate"><span class="pre">data_files</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'share'</span><span class="p">,</span> <span class="n">package_name</span><span class="p">,</span> <span class="s1">'launch'</span><span class="p">),</span> <span class="n">glob</span><span class="p">(</span><span class="s1">'launch/*.launch.py'</span><span class="p">)),</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Update <code class="docutils literal notranslate"><span class="pre">package.xml</span></code></strong>: Ensure the dependencies include:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>launch<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>launch_ros<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Build the Package</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ccbuild<span class="w"> </span>--packages-select<span class="w"> </span>lab4_gamepad
+</pre></div>
+</div>
+</li>
+<li><p><strong>Run the Launch File</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>lab4_gamepad<span class="w"> </span>gamepad.1aunch.py
+</pre></div>
+</div>
+</li>
+<li><p><strong>Verify Nodes Are Running</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list
+</pre></div>
+</div>
+<p>You should see <code class="docutils literal notranslate"><span class="pre">gamepad_node</span></code> and <code class="docutils literal notranslate"><span class="pre">joy_node</span></code> listed.</p>
+</li>
+</ol>
+</section>
+<section id="open-the-square-path-simulation">
+<h3>Open the Square-Path Simulation<a class="headerlink" href="#open-the-square-path-simulation" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Download the <a class="reference download internal" download="" href="../_downloads/2844754c6fc74165cb2a5da1b8af483b/squarepath_gazebo.tar.xz"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">square</span> <span class="pre">path</span> <span class="pre">Gazebo</span> <span class="pre">files</span></code></span></a>. Extract the files and move them inside the appropriate directories in <code class="docutils literal notranslate"><span class="pre">~/master_ws/src/turtlebot3_simulations/turtlebot3_gazebo</span></code>. Ensure each new directory is moved to the existing directory with the same name.</p></li>
+<li><p>Return to the ROS2 workspace root and build the package or simply run <code class="docutils literal notranslate"><span class="pre">ccbuild</span></code>.</p></li>
+<li><p>Open the Gazebo simulation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_gazebo<span class="w"> </span>square_path.launch.py
+</pre></div>
+</div>
+<p>It will open the Gazebo simulation as shown in the figure below.</p>
+<a class="reference internal image-reference" href="../_images/Lab8_SquarePathGazebo.png"><img alt="../_images/Lab8_SquarePathGazebo.png" class="align-center" src="../_images/Lab8_SquarePathGazebo.png" style="width: 500px;" />
+</a>
+</li>
+<li><p>Type the following and observe the command output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/scan
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/scan
+</pre></div>
+</div>
+</li>
+<li><p>Find the message type of the <code class="docutils literal notranslate"><span class="pre">/scan</span></code> topic:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">type</span><span class="w"> </span>/scan
+</pre></div>
+</div>
+<p>Then, examine the details of the message type.</p>
+</li>
+<li><p>Open the RViz visualization tool:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_bringup<span class="w"> </span>rviz.launch.py
+</pre></div>
+</div>
+<p>This should open an RViz window where we can visualize ROS components of our system. In the <code class="docutils literal notranslate"><span class="pre">Displays</span></code> menu on the left, you should see two submenus of interest: <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code> and <code class="docutils literal notranslate"><span class="pre">RobotModel</span></code>. These allow us to depict the TurtleBot3 and LiDAR data. You should see red dots fill the <strong>rviz</strong> map where obstacles exist, as shown below.</p>
+<a class="reference internal image-reference" href="../_images/Lab8_SquarePathRViz.png"><img alt="../_images/Lab8_SquarePathRViz.png" class="align-center" src="../_images/Lab8_SquarePathRViz.png" style="width: 500px;" />
+</a>
+</li>
+</ol>
+</section>
+<section id="explore-the-scan-data">
+<h3>Explore the Scan Data<a class="headerlink" href="#explore-the-scan-data" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Look at one message and note the fields:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/scan<span class="w"> </span>--once
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ranges[0]</span></code> is the beam straight ahead. Bearings increase counter-clockwise, so a quarter of the way through the array is the robot’s left.</p></li>
+<li><p>Beams with no return are reported as <code class="docutils literal notranslate"><span class="pre">inf</span></code> (or <code class="docutils literal notranslate"><span class="pre">0.0</span></code> on some drivers). They must be removed before any math.</p></li>
+</ul>
+</li>
+<li><p>In RViz, wave your hand beside the robot and watch which points move. Which index range corresponds to your hand?</p></li>
+</ol>
+</section>
+</section>
+<section id="lab-procedure-lidar-based-wall-following">
+<h2>💻 Lab Procedure: LiDAR-Based Wall Following<a class="headerlink" href="#lab-procedure-lidar-based-wall-following" title="Link to this heading">#</a></h2>
+<p>Follow the steps below to set up your ROS 2 package, implement the required scripts, and run the simulation or real robot.</p>
+<section id="setting-up-your-ros2-package">
+<h3>Setting Up Your ROS2 Package<a class="headerlink" href="#setting-up-your-ros2-package" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Navigate to Your Workspace:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/master_ws/src/ece387_ws
+</pre></div>
+</div>
+</li>
+<li><p><strong>Create a New ROS2 Package:</strong> Create a new package named <code class="docutils literal notranslate"><span class="pre">lab8_lidar</span></code> with the BSD-3 license:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>--license<span class="w"> </span>BSD-3-Clause<span class="w"> </span>lab8_lidar
+</pre></div>
+</div>
+</li>
+<li><p><strong>Add Dependencies:</strong> Edit <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> to include:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>rclpy<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>sensor_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>geometry_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>std_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>visualization_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>python3-numpy<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Download Required Scripts</strong>: Download the following scripts, rename them (remove <code class="docutils literal notranslate"><span class="pre">_new</span></code>), and save them in the <code class="docutils literal notranslate"><span class="pre">lab8_lidar/lab8_lidar</span></code> directory:</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../_downloads/f428bf6dfca6884093194bedb580c617/wall_detector_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">wall_detector_new.py</span></code></span></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/10e72e4debe04519e5501e82d76aad91/line_follower_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">line_follower_new.py</span></code></span></a></p></li>
+</ul>
+</li>
+<li><p><strong>Modify <code class="docutils literal notranslate"><span class="pre">setup.py</span></code></strong>: Add both scripts under <code class="docutils literal notranslate"><span class="pre">entry_points</span></code>.</p></li>
+</ol>
+</section>
+<section id="implementing-the-python-scripts">
+<h3>Implementing the Python Scripts<a class="headerlink" href="#implementing-the-python-scripts" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Complete <code class="docutils literal notranslate"><span class="pre">wall_detector.py</span></code></strong>
+There are only a handful of TODOs, in this order:</p>
+<ul class="simple">
+<li><p>Subscribe to <code class="docutils literal notranslate"><span class="pre">/scan</span></code> with the provided <code class="docutils literal notranslate"><span class="pre">qos_profile</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">side_points</span></code>: polar to Cartesian.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fit_wall</span></code>: one call to <code class="docutils literal notranslate"><span class="pre">np.polyfit</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wall_errors</span></code>: average the two walls into <code class="docutils literal notranslate"><span class="pre">lateral_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">heading_error</span></code>.</p></li>
+<li><p>Publish the two numbers as a <code class="docutils literal notranslate"><span class="pre">Vector3</span></code> on <code class="docutils literal notranslate"><span class="pre">wall_error</span></code>, and publish the centre line for RViz.</p></li>
+</ul>
+<p>Before running anything on the robot, test <code class="docutils literal notranslate"><span class="pre">wall_errors</span></code> on paper: if the robot is <span class="math notranslate nohighlight">\(0.1\)</span> m to the <strong>left</strong> of the corridor centre, should the offset be positive or negative? Then check that your answer matches the code’s convention (positive means the centre line is to the robot’s left).</p>
+</li>
+<li><p><strong>Complete <code class="docutils literal notranslate"><span class="pre">line_follower.py</span></code></strong>
+Subscribe to <code class="docutils literal notranslate"><span class="pre">wall_error</span></code>, compute <code class="docutils literal notranslate"><span class="pre">gamma</span> <span class="pre">=</span> <span class="pre">kh*heading</span> <span class="pre">+</span> <span class="pre">kd*offset</span></code>, clip it, and publish a <code class="docutils literal notranslate"><span class="pre">Twist</span></code> with a constant forward speed.</p></li>
+<li><p><strong>Build the Package</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ccbuild<span class="w"> </span>--packages-select<span class="w"> </span>lab8_lidar
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="running-the-simulation">
+<h3><strong>Running the Simulation</strong><a class="headerlink" href="#running-the-simulation" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Launch Gazebo with TurtleBot3</strong> Start the Gazebo simulation with the TurtleBot3 robot:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_gazebo<span class="w"> </span>square_path.launch.py
+</pre></div>
+</div>
+</li>
+<li><p><strong>Open RViz for Visualization</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_bringup<span class="w"> </span>rviz.launch.py
+</pre></div>
+</div>
+</li>
+<li><p><strong>Run the Wall Detector Node</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab8_lidar<span class="w"> </span>wall_detector
+</pre></div>
+</div>
+</li>
+<li><p><strong>Observe the Detected Walls in RViz</strong></p>
+<ul class="simple">
+<li><p>Unselect <code class="docutils literal notranslate"><span class="pre">TF</span></code> and <code class="docutils literal notranslate"><span class="pre">Odometry</span></code> in RViz.</p></li>
+<li><p>Click the <code class="docutils literal notranslate"><span class="pre">Add</span></code> button in the bottom left of the RViz window, select the <code class="docutils literal notranslate"><span class="pre">By</span> <span class="pre">topic</span></code> tab, and add the <code class="docutils literal notranslate"><span class="pre">Marker</span></code> messages under the <code class="docutils literal notranslate"><span class="pre">/center_line</span></code> and <code class="docutils literal notranslate"><span class="pre">/wall_markers</span></code> topics.</p></li>
+<li><p>The blue lines should lie on the two walls and the green line should run down the middle.</p></li>
+</ul>
+</li>
+<li><p><strong>Check the Numbers</strong> Print the errors while you push the robot around by hand (gamepad):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/wall_error
+</pre></div>
+</div>
+<p>Verify the signs: when the robot is left of centre, <code class="docutils literal notranslate"><span class="pre">x</span></code> must be negative; when it is rotated to the left of the corridor, <code class="docutils literal notranslate"><span class="pre">y</span></code> must be negative.</p>
+</li>
+<li><p><strong>Run the Line Follower Node</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab8_lidar<span class="w"> </span>line_follower
+</pre></div>
+</div>
+<p>Also launch <code class="docutils literal notranslate"><span class="pre">gamepad.launch.py</span></code> and relinquish control (button A).</p>
+</li>
+<li><p><strong>Tune the Controller Gains</strong>
+Adjust <code class="docutils literal notranslate"><span class="pre">kh</span></code> and <code class="docutils literal notranslate"><span class="pre">kd</span></code> in <code class="docutils literal notranslate"><span class="pre">line_follower.py</span></code>. Start small. Too large and the robot weaves from wall to wall; too small and it drifts into one wall. Record at least three settings and describe what you saw.</p></li>
+</ol>
+</section>
+<section id="running-the-real-robot">
+<h3>Running the Real Robot<a class="headerlink" href="#running-the-real-robot" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Close the Gazebo Simulation</strong> Never run the simulation and the real robot simultaneously.</p></li>
+<li><p><strong>Reopen RViz</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>turtlebot3_bringup<span class="w"> </span>rviz.launch.py
+</pre></div>
+</div>
+</li>
+<li><p><strong>Run the Wall Detector Node</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab8_lidar<span class="w"> </span>wall_detector
+</pre></div>
+</div>
+<p>Because the starter code already uses <code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code> reliability, you should not see a QoS warning. If you do, compare <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">info</span> <span class="pre">/scan</span> <span class="pre">--verbose</span></code> with your subscription’s QoS.</p>
+</li>
+<li><p><strong>Run the Line Follower Node</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>lab8_lidar<span class="w"> </span>line_follower
+</pre></div>
+</div>
+</li>
+<li><p><strong>Demo the Robot</strong> Demonstrate the robot following the walls in a straight path. <strong>Ensure the robot starts 10 cm off the center line and about 15° rotated.</strong></p></li>
+</ol>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/yf1iLbKwU3E?si=f9wdUHjrpu-KqkSU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</center>
+</section>
+<section id="think-about-it">
+<h3>🔭 Think About It<a class="headerlink" href="#think-about-it" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>What happens at the end of the corridor, or at a doorway, where one wall disappears? What does the node do, and what <em>should</em> a robot do?</p></li>
+<li><p>A single glitchy reading (a chair leg, a reflection) lies far from the wall. How much does it move a least-squares line? What could you use instead of a plain fit to ignore such outliers? (Hint: the earlier version of this lab used RANSAC for exactly this reason.)</p></li>
+</ul>
+</section>
+</section>
+<section id="deliverables">
+<h2>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>[20 Points] Complete the <code class="docutils literal notranslate"><span class="pre">wall_detector.py</span></code> Script</strong></p>
+<ul class="simple">
+<li><p>Ensure the script is fully functional and implements all required features.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[15 Points] Complete the <code class="docutils literal notranslate"><span class="pre">line_follower.py</span></code> Script</strong></p>
+<ul class="simple">
+<li><p>Ensure the script is fully functional and implements all required features.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[15 Points] Demonstration</strong></p>
+<ul class="simple">
+<li><p>Show the robot successfully move between two walls.</p></li>
+</ul>
+</li>
+<li><p><strong>[5 Points] Gain Table</strong></p>
+<ul class="simple">
+<li><p>Report your three tuned <code class="docutils literal notranslate"><span class="pre">(kh,</span> <span class="pre">kd)</span></code> settings and what happened with each.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-lidar-works">📹 How LiDAR Works</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turtlebot3-lidar-example">📹 TurtleBot3 LiDAR Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-two-walls-two-numbers">🧭 The Idea: Two Walls, Two Numbers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-setting-up-and-testing-lidar">🌱 Pre-Lab: Setting Up and Testing LiDAR</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ros2-launch-files">Using ROS2 Launch Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-the-square-path-simulation">Open the Square-Path Simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-the-scan-data">Explore the Scan Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedure-lidar-based-wall-following">💻 Lab Procedure: LiDAR-Based Wall Following</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-your-ros2-package">Setting Up Your ROS2 Package</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-python-scripts">Implementing the Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-simulation"><strong>Running the Simulation</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-real-robot">Running the Real Robot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#think-about-it">🔭 Think About It</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

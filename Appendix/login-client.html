@@ -34,10 +34,11 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -57,7 +58,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -396,7 +397,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addresses">Addresses</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-computer-setup-nuc-9-14">1. Master Computer Setup (NUC 9 × 14)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-computer-setup-14-login-clients">1. Master Computer Setup (14 login clients)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fresh-install-ubuntu-24-04-desktop">1.1 Fresh Install Ubuntu 24.04 Desktop</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#do-you-actually-need-mdns">Do you actually need mDNS?</a></li>
 </ul>
@@ -407,7 +408,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#seed-workspace-settings-for-students">Seed workspace settings for students</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-sssd-for-ldap-authentication">1.3 Configure SSSD for LDAP Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-sssd-for-encrypted-ldap-authentication">1.3 Configure SSSD for Encrypted LDAP Authentication</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mount-nfs-home-directories">1.4 Mount NFS Home Directories</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-local-rescue-account">1.5 Create the Local Rescue Account</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grant-students-restricted-sudo-access">1.6 Grant Students Restricted sudo Access</a><ul class="nav section-nav flex-column">
@@ -427,19 +428,19 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-b-usb-wifi-dongle">Option B — USB WiFi Dongle</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-robot-link-on-wlo1">1.8 The Robot Link on <code class="docutils literal notranslate"><span class="pre">wlo1</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-robot-link">1.8 The Robot Link</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-one-setting-that-must-be-changed">The one setting that must be changed</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-this-matters-depends-on-your-topology">How much this matters depends on your topology</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verify">Verify</a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-status-master99-2026-11-19">Current status: <code class="docutils literal notranslate"><span class="pre">master99</span></code> (2026-11-19)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resilience-server-down-or-network-unreliable">2. Resilience — Server Down or Network Unreliable</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authentication-survives-an-outage">Authentication — survives an outage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#home-directories-fail-and-do-not-resync">Home directories — fail, and do not resync</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mid-session-failure">Mid-session failure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-server-returns">When the server returns</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mid-session-failure-and-recovery">Mid-session failure and recovery</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovery-procedure-for-students">Recovery procedure for students</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-status-during-an-outage">Checking status during an outage</a></li>
 </ul>
@@ -491,12 +492,12 @@
 </tr>
 <tr class="row-odd"><td><p><strong>Robot link</strong></p></td>
 <td><p>ROS 2 traffic to the TurtleBot3</p></td>
-<td><p>Onboard WiFi (<code class="docutils literal notranslate"><span class="pre">wlo1</span></code>) → robot’s access point</p></td>
+<td><p>Separate onboard or USB WiFi → robot’s access point</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The onboard adapter <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> is <strong>always</strong> dedicated to the robot. Only the lab-network side changes between the two supported topologies:</p>
+<p>The robot connection uses a separate adapter from the lab connection. An onboard adapter is preferred when available; <code class="docutils literal notranslate"><span class="pre">master99</span></code> temporarily uses a second USB WiFi adapter. Interface names vary by machine:</p>
 <section id="topology-a-ethernet-available-preferred">
 <h3>Topology A — Ethernet available (preferred)<a class="headerlink" href="#topology-a-ethernet-available-preferred" title="Link to this heading">#</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>         ┌──────────────────────────┐
@@ -519,7 +520,7 @@
          └──────────────────────────┘
 </pre></div>
 </div>
-<p>The USB dongle is renamed to a fixed name <code class="docutils literal notranslate"><span class="pre">wlan1</span></code> so one config works across all 14 masters regardless of which dongle is plugged in.</p>
+<p>The lab USB dongle can be named <code class="docutils literal notranslate"><span class="pre">wlan1</span></code>. Match adapters individually when more than one USB WiFi device is present; a generic USB rule can assign the same name to both.</p>
 </section>
 <section id="addresses">
 <h3>Addresses<a class="headerlink" href="#addresses" title="Link to this heading">#</a></h3>
@@ -535,9 +536,9 @@
 <td><p>—</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.99.1.1</span></code> (SSID <code class="docutils literal notranslate"><span class="pre">ECE387</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Login Server</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ece387server</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code> (static)</p></td>
+<tr class="row-odd"><td><p>Login Server used by <code class="docutils literal notranslate"><span class="pre">master99</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phoenix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code> (static on lab Ethernet)</p></td>
 </tr>
 <tr class="row-even"><td><p>Master 01–14</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">master01</span></code>–<code class="docutils literal notranslate"><span class="pre">master14</span></code></p></td>
@@ -554,13 +555,13 @@
 <div><p>Masters are identified by hostname, not IP, since their IP can change after a reboot or DHCP lease renewal. Ubuntu Desktop ships with <code class="docutils literal notranslate"><span class="pre">avahi-daemon</span></code> (mDNS) enabled, so each master is reachable at <code class="docutils literal notranslate"><span class="pre">&lt;hostname&gt;.local</span></code> from any other machine on <code class="docutils literal notranslate"><span class="pre">ECE387</span></code>. This guide uses the domain <code class="docutils literal notranslate"><span class="pre">ece387.local</span></code> for LDAP.</p>
 </div></blockquote>
 <blockquote>
-<div><p><strong>The robot AP hands out its own DHCP lease and default route.</strong> Left alone, <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> will hijack the master’s default route and break access to the login server and the internet. Section 1.8 pins the robot connection so this cannot happen — do not skip it.</p>
+<div><p>The robot AP provides DHCP. Current robot instructions suppress its gateway advertisement, but older images may advertise one. Restrict robot profiles to their own network as described in Section 1.8; a robot default route can interrupt LDAP, NFS, and internet access.</p>
 </div></blockquote>
 </section>
 </section>
 <hr class="docutils" />
-<section id="master-computer-setup-nuc-9-14">
-<h2>1. Master Computer Setup (NUC 9 × 14)<a class="headerlink" href="#master-computer-setup-nuc-9-14" title="Link to this heading">#</a></h2>
+<section id="master-computer-setup-14-login-clients">
+<h2>1. Master Computer Setup (14 login clients)<a class="headerlink" href="#master-computer-setup-14-login-clients" title="Link to this heading">#</a></h2>
 <p>Do this on each of the 14 master computers. Most steps can be scripted and run via Ansible — see <a class="reference internal" href="#ansible-automation-recommended-for-14-machines">Ansible Automation</a>.</p>
 <p>Recommended order: get one master fully working by hand, verify it end to end, then push the rest with Ansible.</p>
 <section id="fresh-install-ubuntu-24-04-desktop">
@@ -617,7 +618,7 @@ systemctl<span class="w"> </span>status<span class="w"> </span>avahi-daemon
 </table>
 </div>
 <p>So mDNS exists purely so <em>you</em> can reach the masters by name from the login server, without caring what address DHCP handed out this week.</p>
-<p>Keep it unless you have a reason not to. <code class="docutils literal notranslate"><span class="pre">avahi-daemon</span></code> ships enabled on Ubuntu Desktop, uses roughly 3–5 MB of RAM, and is idle otherwise — not a meaningful load on a NUC 9. Check on a running machine with:</p>
+<p>Keep it unless you have a reason not to. <code class="docutils literal notranslate"><span class="pre">avahi-daemon</span></code> ships enabled on Ubuntu Desktop, uses roughly 3–5 MB of RAM, and is idle otherwise — not a meaningful load on a master computer. Check on a running machine with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>systemctl<span class="w"> </span>status<span class="w"> </span>avahi-daemon<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Memory
 </pre></div>
 </div>
@@ -633,9 +634,9 @@ sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </
 </div>
 <p>Then replace the <code class="docutils literal notranslate"><span class="pre">ansible_host=masterNN.local</span></code> entries in the Section 4 inventory with the reserved IP addresses, and use IPs in the Section 5 loop.</p>
 <blockquote>
-<div><p>Disabling mDNS without setting up DHCP reservations first will leave you walking to each NUC with a keyboard whenever a config changes. Do the reservations first, confirm they hold across a reboot, then disable.</p>
+<div><p>Disabling mDNS without setting up DHCP reservations first will leave you walking to each master with a keyboard whenever a config changes. Do the reservations first, confirm they hold across a reboot, then disable.</p>
 </div></blockquote>
-<p>Note the exact Ethernet and WiFi interface names from <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code> — you need them in 1.7. The onboard WiFi is <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> on the NUC 9; confirm rather than assume.</p>
+<p>Note the exact Ethernet and WiFi interface names from <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code> — you need them in 1.7. Interface names vary by machine; confirm rather than assume.</p>
 </section>
 </section>
 <section id="install-ros-2-jazzy-and-course-packages">
@@ -677,7 +678,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ros-jazzy-joy<span class="w"> </span>ros-jazzy-teleop-twist-joy<span class="w"> </span>jstest-gtk
 
 <span class="c1"># Utilities</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>tree<span class="w"> </span>terminator<span class="w"> </span>python3-pip<span class="w"> </span>obs-studio<span class="w"> </span>qtwayland5
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>tree<span class="w"> </span>terminator<span class="w"> </span>python3-pip<span class="w"> </span>qtwayland5
 </pre></div>
 </div>
 <blockquote>
@@ -767,18 +768,30 @@ sudo<span class="w"> </span>tee<span class="w"> </span>/etc/skel/.config/Code/Us
 </div></blockquote>
 </section>
 </section>
-<section id="configure-sssd-for-ldap-authentication">
-<h3>1.3 Configure SSSD for LDAP Authentication<a class="headerlink" href="#configure-sssd-for-ldap-authentication" title="Link to this heading">#</a></h3>
-<p>SSSD is the bridge between the master and the login server’s LDAP database. When a student types their username and password, SSSD verifies it against LDAP.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>sssd<span class="w"> </span>sssd-ldap<span class="w"> </span>libpam-sss<span class="w"> </span>libnss-sss<span class="w"> </span>oddjob<span class="w"> </span>oddjob-mkhomedir
+<section id="configure-sssd-for-encrypted-ldap-authentication">
+<h3>1.3 Configure SSSD for Encrypted LDAP Authentication<a class="headerlink" href="#configure-sssd-for-encrypted-ldap-authentication" title="Link to this heading">#</a></h3>
+<p>The LDAP server must support StartTLS and present a certificate signed by a trusted CA with the address used by the client in its subject alternative names. Configure the server first (see <a class="reference internal" href="login-server.html#a-enable-starttls-on-phoenix"><span class="std std-ref">Login Server Setup</span></a>). <code class="docutils literal notranslate"><span class="pre">master99</span></code> uses <code class="docutils literal notranslate"><span class="pre">phoenix</span></code> at <code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code>. Do not configure a client to fall back to unencrypted LDAP.</p>
+<p>Copy <strong>only the public CA certificate</strong> from the server over authenticated SSH. Verify its SHA-256 fingerprint through a trusted independent channel before installation; the current <code class="docutils literal notranslate"><span class="pre">phoenix</span></code> fingerprint is recorded in the server guide. Do not copy the CA private key.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>stanbaek@10.99.1.50:/etc/ssl/certs/ece387-ldap-ca.crt<span class="w"> </span>/tmp/ece387-ldap-ca.crt
+openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>/tmp/ece387-ldap-ca.crt<span class="w"> </span>-noout<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256<span class="w"> </span>-dates
+<span class="c1"># Compare the fingerprint with the trusted value before continuing.</span>
+sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">755</span><span class="w"> </span>/etc/sssd/pki
+sudo<span class="w"> </span>install<span class="w"> </span>-o<span class="w"> </span>root<span class="w"> </span>-g<span class="w"> </span>root<span class="w"> </span>-m<span class="w"> </span><span class="m">644</span><span class="w"> </span>/tmp/ece387-ldap-ca.crt<span class="w"> </span>/etc/sssd/pki/ece387-ldap-ca.crt
+
+<span class="c1"># Require TLS and certificate verification. Both commands should succeed.</span>
+<span class="nv">LDAPTLS_CACERT</span><span class="o">=</span>/etc/sssd/pki/ece387-ldap-ca.crt<span class="w"> </span><span class="nv">LDAPTLS_REQCERT</span><span class="o">=</span>demand<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ldapwhoami<span class="w"> </span>-x<span class="w"> </span>-ZZ<span class="w"> </span>-H<span class="w"> </span>ldap://10.99.1.50
+<span class="nv">LDAPTLS_CACERT</span><span class="o">=</span>/etc/sssd/pki/ece387-ldap-ca.crt<span class="w"> </span><span class="nv">LDAPTLS_REQCERT</span><span class="o">=</span>demand<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ldapsearch<span class="w"> </span>-LLL<span class="w"> </span>-x<span class="w"> </span>-ZZ<span class="w"> </span>-H<span class="w"> </span>ldap://10.99.1.50<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"ou=students,dc=ece387,dc=local"</span><span class="w"> </span><span class="s2">"(uid=m3a)"</span><span class="w"> </span>uid<span class="w"> </span>uidNumber<span class="w"> </span>gidNumber
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/sssd/sssd.conf
+<p>Install the client packages if missing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>sssd<span class="w"> </span>sssd-ldap<span class="w"> </span>sssd-tools<span class="w"> </span>libpam-sss<span class="w"> </span>libnss-sss<span class="w"> </span>ldap-utils<span class="w"> </span>oddjob<span class="w"> </span>oddjob-mkhomedir
 </pre></div>
 </div>
+<p>Back up <code class="docutils literal notranslate"><span class="pre">/etc/sssd/sssd.conf</span></code> before editing it. A backup of a previous configuration may contain credentials; keep it root-only. Preserve any unrelated settings. The relevant configuration is:</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[sssd]</span>
-<span class="c1"># nss = name lookups ("id username", "getent passwd")</span>
-<span class="c1"># pam = login authentication</span>
 <span class="na">services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">nss, pam</span>
 <span class="na">domains</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ece387.local</span>
 <span class="na">config_file_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2</span>
@@ -786,50 +799,31 @@ sudo<span class="w"> </span>tee<span class="w"> </span>/etc/skel/.config/Code/Us
 <span class="k">[domain/ece387.local]</span>
 <span class="na">id_provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ldap</span>
 <span class="na">auth_provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ldap</span>
-
 <span class="na">ldap_uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ldap://10.99.1.50</span>
 <span class="na">ldap_search_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">dc=ece387,dc=local</span>
 <span class="na">ldap_user_search_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ou=students,dc=ece387,dc=local</span>
 <span class="na">ldap_group_search_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ou=groups,dc=ece387,dc=local</span>
-
-<span class="na">ldap_default_bind_dn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">cn=admin,dc=ece387,dc=local</span>
-<span class="na">ldap_default_authtok_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">password</span>
-<span class="na">ldap_default_authtok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">LdapAdmin387!</span>
-
-<span class="c1"># No TLS on the isolated lab network</span>
-<span class="na">ldap_id_use_start_tls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
-
-<span class="c1"># Cache credentials so students can log in when the server is unreachable.</span>
-<span class="c1"># Applies only to accounts that have logged into THIS machine before.</span>
+<span class="na">ldap_id_use_start_tls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">ldap_tls_reqcert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">demand</span>
+<span class="na">ldap_tls_cacert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">/etc/sssd/pki/ece387-ldap-ca.crt</span>
 <span class="na">cache_credentials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
-
-<span class="c1"># Cached credentials never expire (0 = no limit). Without this, offline logins</span>
-<span class="c1"># stop working after a number of days.</span>
-<span class="na">offline_credentials_expiration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
-
-<span class="c1"># Pre-load all accounts so getent and tab-completion work</span>
 <span class="na">enumerate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># SSSD refuses to start if this file is readable by others</span>
+<p>Remove <code class="docutils literal notranslate"><span class="pre">ldap_auth_disable_tls_never_use_in_production</span></code> and any <code class="docutils literal notranslate"><span class="pre">ldap_default_bind_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">ldap_default_authtok_type</span></code>, and <code class="docutils literal notranslate"><span class="pre">ldap_default_authtok</span></code> lines after confirming anonymous student <strong>and group</strong> lookup over TLS works on the server. Do not store the LDAP administrator password in the client configuration. <code class="docutils literal notranslate"><span class="pre">offline_credentials_expiration</span></code> is a <strong>PAM</strong> option, not a domain option; its default is <code class="docutils literal notranslate"><span class="pre">0</span></code> (no time limit). Set it under <code class="docutils literal notranslate"><span class="pre">[pam]</span></code> only if a different policy is desired.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>chown<span class="w"> </span>root:root<span class="w"> </span>/etc/sssd/sssd.conf
 sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/sssd/sssd.conf
-
+sudo<span class="w"> </span>sssctl<span class="w"> </span>config-check
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>sssd
-
-<span class="c1"># Create a home directory on first login if one does not exist</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>sssd
 sudo<span class="w"> </span>pam-auth-update<span class="w"> </span>--enable<span class="w"> </span>mkhomedir
-
-<span class="c1"># SSSD may cache "offline" responses during the first seconds after boot,</span>
-<span class="c1"># before the LDAP connection is established. Clear the cache for fresh lookups.</span>
-sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>sssd
-sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/sss/db/*
-sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>sssd
-sleep<span class="w"> </span><span class="m">5</span>
-
-<span class="c1"># Expected: uid=20000(a27-m0) gid=10000(ece387students) groups=10000(ece387students)</span>
-id<span class="w"> </span>a27-m0
+id<span class="w"> </span>m3a
+sudo<span class="w"> </span>sssctl<span class="w"> </span>domain-status<span class="w"> </span>ece387.local
+<span class="c1"># Test a real student password locally; enter it only at the prompt.</span>
+su<span class="w"> </span>-<span class="w"> </span>m3a<span class="w"> </span>-c<span class="w"> </span><span class="s1">'id'</span>
 </pre></div>
 </div>
+<p>Do not clear SSSD’s cache as a routine setup step: it contains cached credentials needed for offline authentication. A successful cached lookup alone does not prove online authentication. <code class="docutils literal notranslate"><span class="pre">master99</span></code> was verified online against <code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code> with a successful <code class="docutils literal notranslate"><span class="pre">m3a</span></code> password test on 2026-11-19.</p>
 </section>
 <section id="mount-nfs-home-directories">
 <h3>1.4 Mount NFS Home Directories<a class="headerlink" href="#mount-nfs-home-directories" title="Link to this heading">#</a></h3>
@@ -851,10 +845,10 @@ id<span class="w"> </span>a27-m0
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># The * wildcard matches any username; &amp; substitutes the matched name.</span>
 <span class="c1"># Accessing /home/students/a27-m0 mounts 10.99.1.50:/home/students/a27-m0</span>
 <span class="c1">#</span>
-<span class="c1"># soft      = return an error if the server is unreachable, rather than hanging</span>
+<span class="c1"># hard      = retry requests until the NFS server responds</span>
 <span class="c1"># timeo=30  = 3.0 seconds per attempt (units are 0.1s)</span>
-<span class="c1"># retrans=2 = retry twice, so failure surfaces after roughly 6 seconds</span>
-<span class="o">*</span>  <span class="o">-</span><span class="n">fstype</span><span class="o">=</span><span class="n">nfs</span><span class="p">,</span><span class="n">soft</span><span class="p">,</span><span class="n">timeo</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="n">retrans</span><span class="o">=</span><span class="mi">2</span>  <span class="mf">10.99.1.50</span><span class="p">:</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">students</span><span class="o">/&amp;</span>
+<span class="c1"># retrans=2 = report a timeout after retries; hard mounts continue retrying</span>
+<span class="o">*</span>  <span class="o">-</span><span class="n">fstype</span><span class="o">=</span><span class="n">nfs</span><span class="p">,</span><span class="n">hard</span><span class="p">,</span><span class="n">timeo</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="n">retrans</span><span class="o">=</span><span class="mi">2</span>  <span class="mf">10.99.1.50</span><span class="p">:</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">students</span><span class="o">/&amp;</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>autofs
@@ -868,7 +862,7 @@ ls<span class="w"> </span>-la<span class="w">       </span><span class="c1"># .b
 </pre></div>
 </div>
 <blockquote>
-<div><p><strong><code class="docutils literal notranslate"><span class="pre">soft</span></code> trades a hang for an error.</strong> With a <code class="docutils literal notranslate"><span class="pre">hard</span></code> mount (the NFS default) an unreachable server freezes the terminal indefinitely. With <code class="docutils literal notranslate"><span class="pre">soft</span></code>, I/O fails after ~6 seconds instead — the student sees <code class="docutils literal notranslate"><span class="pre">Input/output</span> <span class="pre">error</span></code> and keeps a usable session, but a write interrupted mid-operation can leave a truncated file. See <a class="reference internal" href="#resilience-server-down-or-network-unreliable">Section 2</a>.</p>
+<div><p><strong>Hard mounts favor data integrity.</strong> A server outage can leave programs waiting indefinitely until the server returns. Existing mounts retain their old options until unmounted; reload autofs and verify a newly mounted home with <code class="docutils literal notranslate"><span class="pre">findmnt</span> <span class="pre">-T</span> <span class="pre">/home/students/m3a</span> <span class="pre">-o</span> <span class="pre">TARGET,OPTIONS</span></code>. Do not forcibly unmount an active student session.</p>
 </div></blockquote>
 </section>
 <section id="create-the-local-rescue-account">
@@ -1145,28 +1139,26 @@ nmcli<span class="w"> </span>connection<span class="w"> </span>up<span class="w"
 </section>
 <section id="option-b-usb-wifi-dongle">
 <h4>Option B — USB WiFi Dongle<a class="headerlink" href="#option-b-usb-wifi-dongle" title="Link to this heading">#</a></h4>
-<p><strong>a. Rename the dongle to a fixed <code class="docutils literal notranslate"><span class="pre">wlan1</span></code>.</strong> Each master’s dongle has a different MAC, so match on bus and type instead — the same config then works on every machine:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/network/10-usb-wifi.link
-</pre></div>
-</div>
-<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Match]</span>
+<p><strong>a. Name USB adapters individually.</strong> Identify each adapter and its hardware MAC with <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span></code>, and use a separate <code class="docutils literal notranslate"><span class="pre">.link</span></code> file per device. The example below is specific to <code class="docutils literal notranslate"><span class="pre">master99</span></code>; use the actual MACs on other machines. A catch-all <code class="docutils literal notranslate"><span class="pre">Type=wlan</span></code> / <code class="docutils literal notranslate"><span class="pre">ID_BUS=usb</span></code> rule is unsafe when two USB WiFi adapters are present, because both match <code class="docutils literal notranslate"><span class="pre">wlan1</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># /etc/systemd/network/10-usb-wifi.link: master99 lab adapter</span>
+<span class="k">[Match]</span>
 <span class="na">Type</span><span class="o">=</span><span class="s">wlan</span>
-<span class="na">Property</span><span class="o">=</span><span class="s">ID_BUS=usb</span>
-
+<span class="na">MACAddress</span><span class="o">=</span><span class="s">60:83:e7:71:2e:14</span>
 <span class="k">[Link]</span>
+<span class="na">NamePolicy</span><span class="o">=</span>
 <span class="na">Name</span><span class="o">=</span><span class="s">wlan1</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload
-sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger<span class="w"> </span>--subsystem-match<span class="o">=</span>net<span class="w"> </span>--action<span class="o">=</span>add
-<span class="c1"># Unplug and replug the dongle (or reboot) so it re-enumerates under the new name</span>
-
-ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>wlan1<span class="w">     </span><span class="c1"># confirm; the old wlx&lt;mac&gt; name should be gone</span>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># /etc/systemd/network/11-ece387-robot-usb.link: master99 temporary robot adapter</span>
+<span class="k">[Match]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">wlan</span>
+<span class="na">MACAddress</span><span class="o">=</span><span class="s">dc:62:79:f2:b4:1d</span>
+<span class="k">[Link]</span>
+<span class="na">NamePolicy</span><span class="o">=</span>
+<span class="na">Name</span><span class="o">=</span><span class="s">wlan0</span>
 </pre></div>
 </div>
-<blockquote>
-<div><p>This <code class="docutils literal notranslate"><span class="pre">.link</span></code> file matches <em>any</em> USB WiFi adapter. It has no effect on <code class="docutils literal notranslate"><span class="pre">wlo1</span></code>, which is a PCIe device, so the onboard adapter keeps its name and stays available for the robot.</p>
-</div></blockquote>
+<p>Reload udev rules with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">udevadm</span> <span class="pre">control</span> <span class="pre">--reload</span></code>. The names apply on replug or reboot. Avoid triggering or restarting the active lab adapter remotely. When onboard WiFi is installed, review these assignments before moving the robot connection to it.</p>
 <p><strong>b. Configure the lab networks on <code class="docutils literal notranslate"><span class="pre">wlan1</span></code>.</strong> Ubuntu Desktop uses NetworkManager, and netplan hands control to it. <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/etc/netplan/</span></code> typically shows:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1243,26 +1235,27 @@ ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><s
 </div>
 </section>
 </section>
-<section id="the-robot-link-on-wlo1">
-<h3>1.8 The Robot Link on <code class="docutils literal notranslate"><span class="pre">wlo1</span></code><a class="headerlink" href="#the-robot-link-on-wlo1" title="Link to this heading">#</a></h3>
-<p>The onboard adapter <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> connects to the robot’s access point <code class="docutils literal notranslate"><span class="pre">robotX</span></code>, where X is the robot ID. The robot is at <code class="docutils literal notranslate"><span class="pre">192.168.50.1</span></code>.</p>
+<section id="the-robot-link">
+<h3>1.8 The Robot Link<a class="headerlink" href="#the-robot-link" title="Link to this heading">#</a></h3>
+<p>Use the dedicated robot adapter to connect to <code class="docutils literal notranslate"><span class="pre">robotX</span></code>, where X is the robot ID. The robot is at <code class="docutils literal notranslate"><span class="pre">192.168.50.1</span></code>. The adapter is <code class="docutils literal notranslate"><span class="pre">wlan0</span></code> on <code class="docutils literal notranslate"><span class="pre">master99</span></code> until onboard WiFi is installed; other masters may use <code class="docutils literal notranslate"><span class="pre">wlo1</span></code>. Robot profile setup and testing on <code class="docutils literal notranslate"><span class="pre">master99</span></code> are deferred.</p>
 <p><strong>Students connect through the GUI</strong>, using the AP password provided in lab — there is nothing in <code class="docutils literal notranslate"><span class="pre">/etc/netplan</span></code> for the robot, and no pre-created profile. The connection is deliberately manual: benches are shared and robots move, so an auto-connecting profile would put students on whichever robot happened to be in range, including their neighbor’s.</p>
 <p>Students select the network from the top-right network menu (or <strong>Settings → Network → Wi-Fi</strong>), pick <code class="docutils literal notranslate"><span class="pre">robotX</span></code>, and enter the password. NetworkManager saves the profile, so subsequent sessions at that bench are one click.</p>
 <section id="the-one-setting-that-must-be-changed">
 <h4>The one setting that must be changed<a class="headerlink" href="#the-one-setting-that-must-be-changed" title="Link to this heading">#</a></h4>
-<p>The robot’s access point runs its own DHCP server and advertises itself as a default gateway. If NetworkManager accepts that, the master’s default route points at the robot and <strong>LDAP, NFS, and internet access all stop working</strong> — while the robot itself responds normally, so it presents as a server outage rather than a routing problem.</p>
+<p>The robot’s access point runs its own DHCP server. Current robot instructions suppress the default gateway, but older images may advertise one. If NetworkManager accepts it, the master’s default route points at the robot and <strong>LDAP, NFS, and internet access all stop working</strong> — while the robot itself responds normally, so it presents as a server outage rather than a routing problem.</p>
 <p>After connecting to <code class="docutils literal notranslate"><span class="pre">robotX</span></code> for the first time:</p>
 <p><strong>Settings → Network → <code class="docutils literal notranslate"><span class="pre">robotX</span></code> (gear icon) → IPv4 tab → check “Use this connection only for resources on its network”</strong></p>
 <p>Do the same on the <strong>IPv6</strong> tab, then click Apply and reconnect.</p>
-<p>That checkbox tells NetworkManager to route only the robot’s own subnet over <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> and to ignore its gateway and DNS offers. It is stored in the saved profile, so it only has to be set once per robot per master.</p>
+<p>That checkbox prevents the robot profile from becoming the default route. Also disable automatically supplied DNS for IPv4 and IPv6 as shown below. These settings are stored in the profile for that robot and master.</p>
 <blockquote>
-<div><p><strong>The robot can fix this for every master at once.</strong> DHCP option 3 is what carries the gateway offer, and it is set on the robot’s <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>, not here. Adding <code class="docutils literal notranslate"><span class="pre">dhcp-option=3</span></code> and <code class="docutils literal notranslate"><span class="pre">dhcp-option=6</span></code> to <code class="docutils literal notranslate"><span class="pre">/etc/dnsmasq.conf</span></code> on each robot stops the offer at the source — see the dnsmasq step in <a class="reference internal" href="RobotSetupJazzy.html"><span class="std std-doc">RobotSetupJazzy.md</span></a>. With that in place the checkbox below is belt-and-braces rather than load-bearing. Set it anyway on any master that may meet a robot flashed from an older image.</p>
+<div><p><strong>The robot can fix this for every master at once.</strong> DHCP option 3 is what carries the gateway offer, and it is set on the robot’s <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>, not here. The current <a class="reference internal" href="RobotSetupJazzy.html"><span class="std std-doc">Robot Setup</span></a> uses <code class="docutils literal notranslate"><span class="pre">dhcp-option=3</span></code> to suppress the gateway and disables DNS in dnsmasq. Client-side settings remain useful for older images. Set it anyway on any master that may meet a robot flashed from an older image.</p>
 </div></blockquote>
 <p>The equivalent from a terminal, if you are configuring a machine yourself:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmcli<span class="w"> </span>connection<span class="w"> </span>modify<span class="w"> </span>robotX<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>ipv4.never-default<span class="w"> </span>yes<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>ipv6.never-default<span class="w"> </span>yes<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ipv4.ignore-auto-dns<span class="w"> </span>yes
+<span class="w">  </span>ipv4.ignore-auto-dns<span class="w"> </span>yes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ipv6.ignore-auto-dns<span class="w"> </span>yes
 nmcli<span class="w"> </span>connection<span class="w"> </span>up<span class="w"> </span>robotX
 </pre></div>
 </div>
@@ -1280,7 +1273,7 @@ nmcli<span class="w"> </span>connection<span class="w"> </span>up<span class="w"
 <td><p>Lower. NetworkManager assigns wired connections a much better route metric (~100) than WiFi (~600), so Ethernet usually keeps the default route regardless. DNS can still be affected.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>B — Two WiFi links</strong></p></td>
-<td><p><strong>High.</strong> <code class="docutils literal notranslate"><span class="pre">wlan1</span></code> and <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> receive comparable metrics and the winner is not predictable. Assume it will go wrong.</p></td>
+<td><p><strong>High.</strong> the lab and robot WiFi interfaces can receive comparable metrics and the winner is not predictable. Assume it will go wrong.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1313,6 +1306,20 @@ ssh_robot
 </div></blockquote>
 </section>
 </section>
+<hr class="docutils" />
+<section id="current-status-master99-2026-11-19">
+<h3>Current status: <code class="docutils literal notranslate"><span class="pre">master99</span></code> (2026-11-19)<a class="headerlink" href="#current-status-master99-2026-11-19" title="Link to this heading">#</a></h3>
+<p>For a home-server and client continuation prompt, see <a class="reference internal" href="HomeSetupHandoff.html"><span class="std std-doc">ECE387 Home Setup Handoff</span></a>.</p>
+<ul class="simple">
+<li><p>Hostname <code class="docutils literal notranslate"><span class="pre">master99</span></code>, local admin <code class="docutils literal notranslate"><span class="pre">stanbaek</span></code>; Ubuntu 24.04, ROS 2 Jazzy, TurtleBot3, VS Code, and local <code class="docutils literal notranslate"><span class="pre">ece387rescue</span></code> exist.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phoenix</span></code> at <code class="docutils literal notranslate"><span class="pre">10.99.1.50</span></code>: verified StartTLS and an online <code class="docutils literal notranslate"><span class="pre">m3a</span></code> password login. SSSD uses anonymous lookup and verified TLS.</p></li>
+<li><p>NFS map changed to <code class="docutils literal notranslate"><span class="pre">hard</span></code> and autofs reloaded. An existing <code class="docutils literal notranslate"><span class="pre">m3a</span></code> mount still showed <code class="docutils literal notranslate"><span class="pre">soft</span></code>; verify a new mount after the old one expires before claiming completion.</p></li>
+<li><p>Two USB WiFi adapters are assigned above. Student NetworkManager policy is installed but still needs a student test. Robot connection setup is deferred. Ethernet will be used later.</p></li>
+<li><p>Review the existing student sudo rule and local-workspace behavior before deciding on further changes. Test graphical login and the rescue account. OpenSSH server is not installed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlib</span></code> imported as version 20.0.1 in <code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code>; <code class="docutils literal notranslate"><span class="pre">pydantic</span></code>, <code class="docutils literal notranslate"><span class="pre">imutils</span></code>, and <code class="docutils literal notranslate"><span class="pre">pupil-apriltags</span></code> were not found in that interpreter. Installing or changing these packages is deferred. Confirm student environments separately.</p></li>
+<li><p>NVIDIA hardware was detected; GPU usability and driver status remain to be verified outside the sandbox. Copilot sign-in reported an invalid token; resolution remains unconfirmed. Generative AI blocking is deferred.</p></li>
+</ul>
+</section>
 </section>
 <hr class="docutils" />
 <section id="resilience-server-down-or-network-unreliable">
@@ -1326,35 +1333,11 @@ ssh_robot
 <section id="home-directories-fail-and-do-not-resync">
 <h3>Home directories — fail, and do not resync<a class="headerlink" href="#home-directories-fail-and-do-not-resync" title="Link to this heading">#</a></h3>
 <p><strong>NFS has no offline mode.</strong> There is no local replica on the master; every read and write is a network round-trip. When the server is unreachable there is nothing local to fall back to.</p>
-<p>What actually happens at login:</p>
-<ol class="arabic simple">
-<li><p>autofs attempts the mount, gets no response, gives up after ~6 seconds</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/home/students/&lt;uid&gt;</span></code> does not exist</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pam_mkhomedir</span></code> tries to create it from <code class="docutils literal notranslate"><span class="pre">/etc/skel</span></code> — and fails, because <code class="docutils literal notranslate"><span class="pre">/home/students</span></code> is an autofs-managed mount point where <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> is not permitted</p></li>
-</ol>
-<p>That third step failing is fortunate. If <code class="docutils literal notranslate"><span class="pre">/home/students</span></code> were an ordinary directory, <code class="docutils literal notranslate"><span class="pre">pam_mkhomedir</span></code> would succeed and the student would get a <em>local</em> home directory shadowing their NFS one — they would work in it all period, and when the server returned, autofs could not mount over the now-occupied path. Fourteen masters would each hold a divergent local copy. autofs prevents this, but by side effect rather than design.</p>
-<p>The result: <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> points at a path that does not exist. Text console and SSH sessions start but land in <code class="docutils literal notranslate"><span class="pre">/</span></code> with no <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code>, so no ROS environment, no aliases, no <code class="docutils literal notranslate"><span class="pre">ccbuild</span></code>. <strong>Graphical login typically fails outright</strong>, since GNOME needs a writable <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> for dconf and D-Bus — expect a bounce back to the GDM login screen.</p>
-<blockquote>
-<div><p>Verify this behavior on your hardware before you need it. On the server: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">stop</span> <span class="pre">nfs-kernel-server</span></code>. Then try both a graphical and an SSH login on a master, and note which works. This determines whether students can reach the rescue account from the login screen or need <code class="docutils literal notranslate"><span class="pre">Ctrl+Alt+F3</span></code>.</p>
-</div></blockquote>
+<p>An initial mount or a running session can block while the server is unreachable. Cached SSSD credentials do not provide an offline copy of the student’s home, and graphical login may fail or hang without it. Do not assume a fixed failure timeout. Test outage behavior on the actual hardware and keep the local rescue account available.</p>
 </section>
-<section id="mid-session-failure">
-<h3>Mid-session failure<a class="headerlink" href="#mid-session-failure" title="Link to this heading">#</a></h3>
-<p>If the server dies while students are working, <code class="docutils literal notranslate"><span class="pre">soft</span></code> mounts return <code class="docutils literal notranslate"><span class="pre">EIO</span></code> after ~6 seconds rather than hanging:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> fails partway, possibly leaving a corrupt <code class="docutils literal notranslate"><span class="pre">build/</span></code> or <code class="docutils literal notranslate"><span class="pre">install/</span></code> tree</p></li>
-<li><p>Editor saves fail; unsaved work is lost</p></li>
-<li><p>An interrupted write can truncate a file without an obvious error</p></li>
-</ul>
-<p>Tell students that <code class="docutils literal notranslate"><span class="pre">Input/output</span> <span class="pre">error</span></code> means <strong>stop and wait</strong>, not retry.</p>
-</section>
-<section id="when-the-server-returns">
-<h3>When the server returns<a class="headerlink" href="#when-the-server-returns" title="Link to this heading">#</a></h3>
-<p><strong>Nothing syncs back.</strong> There is no local copy and no queued writes — the writes never landed anywhere. Students see exactly the state the server had when it went down; anything attempted during the outage is gone.</p>
-<p>autofs recovers on next access. A stale mount occasionally needs a nudge:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>autofs
-</pre></div>
-</div>
+<section id="mid-session-failure-and-recovery">
+<h3>Mid-session failure and recovery<a class="headerlink" href="#mid-session-failure-and-recovery" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">hard</span></code> mounts, NFS requests retry while the server is unavailable; an editor, shell, or build can appear stuck. Avoid forcibly unmounting an active home or assuming that an interrupted save completed. Requests may resume after the server returns, but NFS is not an offline synchronization system. Verify files and commit work to Git regularly.</p>
 </section>
 <section id="recovery-procedure-for-students">
 <h3>Recovery procedure for students<a class="headerlink" href="#recovery-procedure-for-students" title="Link to this heading">#</a></h3>
@@ -1378,7 +1361,7 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;u
 </pre></div>
 </div>
 <blockquote>
-<div><p><strong>Git is the actual safety net.</strong> SSSD caching and <code class="docutils literal notranslate"><span class="pre">soft</span></code> mounts limit the damage; only a pushed commit preserves the work. Make an end-of-lab commit and push a graded habit early in the term, not an emergency procedure students read for the first time during an outage.</p>
+<div><p><strong>Git is the actual safety net.</strong> SSSD caching supports previously used accounts, but only a pushed commit provides an independent copy of the work. Make an end-of-lab commit and push a graded habit early in the term, not an emergency procedure students read for the first time during an outage.</p>
 </div></blockquote>
 </section>
 <section id="checking-status-during-an-outage">
@@ -1541,7 +1524,7 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 </tr>
 <tr class="row-even"><td><p><strong>Robot unreachable after <code class="docutils literal notranslate"><span class="pre">nmcli</span> <span class="pre">up</span></code></strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nmcli</span> <span class="pre">device</span> <span class="pre">status</span></code></p></td>
-<td><p>Confirm the profile is bound to <code class="docutils literal notranslate"><span class="pre">wlo1</span></code>, not <code class="docutils literal notranslate"><span class="pre">wlan1</span></code></p></td>
+<td><p>Confirm the profile uses the designated robot adapter, not the lab adapter</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Dongle not named <code class="docutils literal notranslate"><span class="pre">wlan1</span></code></strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code></p></td>
@@ -1551,9 +1534,9 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 <td><p><code class="docutils literal notranslate"><span class="pre">journalctl</span> <span class="pre">-b</span> <span class="pre">-u</span> <span class="pre">gdm</span></code></p></td>
 <td><p>Usually a missing <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> — check NFS; use rescue account meanwhile</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">Input/output</span> <span class="pre">error</span></code> in a student session</strong></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mount</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">students</span></code></p></td>
-<td><p>NFS server unreachable; <code class="docutils literal notranslate"><span class="pre">soft</span></code> mount timed out. Stop work, see Section 2</p></td>
+<tr class="row-odd"><td><p><strong>Student session hangs</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">findmnt</span> <span class="pre">-t</span> <span class="pre">nfs,nfs4</span></code></p></td>
+<td><p>A hard NFS mount may be waiting for the server; restore connectivity and see Section 2</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span></code> stops working for students</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">visudo</span> <span class="pre">-c</span></code></p></td>
@@ -1561,7 +1544,7 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 </tr>
 <tr class="row-odd"><td><p>ROS 2 nodes not discovered</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> on both ends</p></td>
-<td><p>Confirm matching <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>, and that <code class="docutils literal notranslate"><span class="pre">wlo1</span></code> is connected to the right robot</p></td>
+<td><p>Confirm matching <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>, and that the robot adapter is connected to the right robot</p></td>
 </tr>
 </tbody>
 </table>
@@ -1642,7 +1625,7 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addresses">Addresses</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-computer-setup-nuc-9-14">1. Master Computer Setup (NUC 9 × 14)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-computer-setup-14-login-clients">1. Master Computer Setup (14 login clients)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fresh-install-ubuntu-24-04-desktop">1.1 Fresh Install Ubuntu 24.04 Desktop</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#do-you-actually-need-mdns">Do you actually need mDNS?</a></li>
 </ul>
@@ -1653,7 +1636,7 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#seed-workspace-settings-for-students">Seed workspace settings for students</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-sssd-for-ldap-authentication">1.3 Configure SSSD for LDAP Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-sssd-for-encrypted-ldap-authentication">1.3 Configure SSSD for Encrypted LDAP Authentication</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mount-nfs-home-directories">1.4 Mount NFS Home Directories</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-local-rescue-account">1.5 Create the Local Rescue Account</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grant-students-restricted-sudo-access">1.6 Grant Students Restricted sudo Access</a><ul class="nav section-nav flex-column">
@@ -1673,19 +1656,19 @@ sudo<span class="w"> </span>-l<span class="w"> </span>-U<span class="w"> </span>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-b-usb-wifi-dongle">Option B — USB WiFi Dongle</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-robot-link-on-wlo1">1.8 The Robot Link on <code class="docutils literal notranslate"><span class="pre">wlo1</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-robot-link">1.8 The Robot Link</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-one-setting-that-must-be-changed">The one setting that must be changed</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-this-matters-depends-on-your-topology">How much this matters depends on your topology</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verify">Verify</a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-status-master99-2026-11-19">Current status: <code class="docutils literal notranslate"><span class="pre">master99</span></code> (2026-11-19)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resilience-server-down-or-network-unreliable">2. Resilience — Server Down or Network Unreliable</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authentication-survives-an-outage">Authentication — survives an outage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#home-directories-fail-and-do-not-resync">Home directories — fail, and do not resync</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mid-session-failure">Mid-session failure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-the-server-returns">When the server returns</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mid-session-failure-and-recovery">Mid-session failure and recovery</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovery-procedure-for-students">Recovery procedure for students</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-status-during-an-outage">Checking status during an outage</a></li>
 </ul>

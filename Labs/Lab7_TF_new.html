@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🔬 Lab7: Coordinate Frames &#8212; Introduction to Robotic Systems</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=399672b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Labs/Lab7_TF_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/ece387.png" class="logo__image only-light" alt="Introduction to Robotic Systems - Home"/>
+    <img src="../_static/ece387.png" class="logo__image only-dark pst-js-only" alt="Introduction to Robotic Systems - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Info</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">📌 ECE387 Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">📆 Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI_policy.html">🤖 AI Usage Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">🙋 FAQ</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Lab1_Linux.html">🔬 Lab1: Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab2_ROS.html">🔬 Lab2: ROS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab3_Python.html">🔬 Lab3: Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab4_Gamepad.html">🔬 Lab4: Gamepad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab5_TurtleBot.html">🔬 Lab5: Driving the Robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab6_IMU.html">🔬 Lab6: IMU-Based Navigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab7_TF.html">🔬 Lab7: Transformation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab8_LIDAR.html">🔬 Lab8: LiDAR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab9_SLAM.html">🔬 Lab9: SLAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab10_CV.html">🔬 Lab10: CV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Lab11_AprilTag.html">🔬 Lab11: AprilTag</a></li>
+<li class="toctree-l1"><a class="reference internal" href="FinalProject.html">🚀 Final Project</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Supplementary</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonBasic.html">Python PythonBasic</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/PythonIntermediate.html">Python Containers</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/workshops/NumPy.html">NumPy</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://stanbaek.github.io/NoPointer.html">No Pointers in Python?</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupJazzy.html">Robot Setup (ROS2 Jazzy)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-server.html">Login Server Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/login-client.html">Master (Client) Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupJazzy.html">Master Setup — Standalone</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GitSetup.html">Git Repo Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/GamepadSetup.html">Gamepad Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/RobotSetupHumble.html">Robot Setup (ROS2 Humble)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Appendix/MasterSetupHumble.html">Master Setup (ROS2 Humble)</a></li>
+</ul></details></li></ul>
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Labs/Lab7_TF_new.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🔬 Lab7: Coordinate Frames</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-running-commands-remotely">🌱 Pre-Lab: Running Commands Remotely</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-interactive-ssh-sessions">Non-Interactive SSH Sessions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-robot-launch-py-without-ssh-into-the-robot">Running <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> without SSH into the Robot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedure">💻 Lab Procedure</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-ros2-package"><strong>Creating a New ROS2 Package</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-frame-transformations"><strong>Implementing the Frame Transformations</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-service-server-and-client"><strong>Implementing the Service Server and Client</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calling-the-service-from-the-gamepad"><strong>Calling the Service from the Gamepad</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-test-the-package"><strong>Build and Test the Package</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab7-coordinate-frames">
+<h1>🔬 Lab7: Coordinate Frames<a class="headerlink" href="#lab7-coordinate-frames" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>📌 Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Students should be able to explain the difference between a fixed <strong>world frame</strong> and the robot’s <strong>odometry frame</strong>.</p></li>
+<li><p>Students should be able to apply a 2D rotation matrix to convert poses between the two frames.</p></li>
+<li><p>Students should be able to write a ROS2 <strong>service server</strong> and a ROS2 <strong>service client</strong> using <code class="docutils literal notranslate"><span class="pre">std_srvs/srv/Trigger</span></code>.</p></li>
+<li><p>Students should be able to call the TurtleBot3 <code class="docutils literal notranslate"><span class="pre">/reset_odometry</span></code> service from code.</p></li>
+<li><p>Students should be able to debug and troubleshoot coordinate transformation issues on a real robot.</p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>📜 Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>In Lab 6 you reset the odometry from the command line, so every run started at <span class="math notranslate nohighlight">\((0, 0, 0°)\)</span>. In real tasks, though, <strong>goals are given in a fixed frame</strong> (a floor map, a maze, a sheet of tiles), and the robot starts wherever someone placed it. This lab connects those two worlds.</p>
+<p>We use two frames:</p>
+<ul class="simple">
+<li><p><strong>{W}, the world frame</strong>: fixed to the floor. Goals are given here, in tile coordinates.</p></li>
+<li><p><strong>{O}, the odometry frame</strong>: attached to the robot’s pose at the moment <code class="docutils literal notranslate"><span class="pre">/reset_odometry</span></code> was last called. <code class="docutils literal notranslate"><span class="pre">/odom</span></code> reports the robot in {O}.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/Lab7_CoordTransformation.png"><img alt="../_images/Lab7_CoordTransformation.png" class="align-center" src="../_images/Lab7_CoordTransformation.png" style="width: 300px;" />
+</a>
+<p>Suppose that at the last reset the robot stood at <span class="math notranslate nohighlight">\((s_x, s_y)\)</span> in {W} with heading <span class="math notranslate nohighlight">\(s_\theta\)</span>. That pose <em>is</em> the origin of {O}, so the rotation of {O} relative to {W} is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{}^{W}R_O = \begin{bmatrix} \cos s_\theta &amp; -\sin s_\theta \\ \sin s_\theta &amp; \cos s_\theta \end{bmatrix}\end{split}\]</div>
+<p>A point given in {O} is converted to {W} by rotating and then translating:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} {}^{W}x \\ {}^{W}y \end{bmatrix} = {}^{W}R_O \begin{bmatrix} {}^{O}x \\ {}^{O}y \end{bmatrix} + \begin{bmatrix} s_x \\ s_y \end{bmatrix}, \qquad {}^{W}\theta = s_\theta + {}^{O}\theta\end{split}\]</div>
+<p>The robot needs the opposite direction: a goal arrives in {W}, but <code class="docutils literal notranslate"><span class="pre">/odom</span></code> is in {O}. Since a rotation matrix is orthogonal, its inverse is its transpose, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} {}^{O}x \\ {}^{O}y \end{bmatrix} = {}^{W}R_O^{\top} \left(\begin{bmatrix} {}^{W}x \\ {}^{W}y \end{bmatrix} - \begin{bmatrix} s_x \\ s_y \end{bmatrix}\right), \qquad {}^{O}\theta = {}^{W}\theta - s_\theta\end{split}\]</div>
+<a class="reference internal image-reference" href="../_images/Lab7_Orientation.png"><img alt="../_images/Lab7_Orientation.png" class="align-center" src="../_images/Lab7_Orientation.png" style="width: 300px;" />
+</a>
+<p>In this lab the robot drives through a list of waypoints in {W}. When you press the <strong>Y</strong> button on the gamepad, the robot</p>
+<ol class="arabic simple">
+<li><p>computes where it currently is in {W} (this becomes the new <span class="math notranslate nohighlight">\((s_x, s_y, s_\theta)\)</span>),</p></li>
+<li><p>resets its odometry with <code class="docutils literal notranslate"><span class="pre">/reset_odometry</span></code> (so {O} moves to the current pose, with no reboot), and</p></li>
+<li><p>starts driving to the next waypoint.</p></li>
+</ol>
+</section>
+<section id="pre-lab-running-commands-remotely">
+<h2>🌱 Pre-Lab: Running Commands Remotely<a class="headerlink" href="#pre-lab-running-commands-remotely" title="Link to this heading">#</a></h2>
+<section id="non-interactive-ssh-sessions">
+<h3>Non-Interactive SSH Sessions<a class="headerlink" href="#non-interactive-ssh-sessions" title="Link to this heading">#</a></h3>
+<p>Sometimes, we need to execute commands remotely without logging into the remote host via SSH. Here’s how you can run commands remotely from your local computer:</p>
+<ol class="arabic">
+<li><p>Run the following command on your master computer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s1">'ls -la'</span>
+</pre></div>
+</div>
+<p>Here, X is the number assigned to your robot. This command will display the files and directories in the <code class="docutils literal notranslate"><span class="pre">pi</span></code> user’s home directory, allowing us to execute commands on the remote computer without actually logging into it.</p>
+</li>
+<li><p>Try running this command next:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s1">'echo $ROS_DOMAIN_ID'</span>
+</pre></div>
+</div>
+<p>You may notice that it returns an empty string, even though we have already defined <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> inside the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file. To verify it’s defined correctly, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s1">'cat ~/.bashrc'</span>
+</pre></div>
+</div>
+<p>Look for the line:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">99</span>
+</pre></div>
+</div>
+<p>It confirms that <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> is defined correctly in the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file.</p>
+</li>
+<li><p>At the beginning of the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file, you will find the following lines:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># If not running interactively, don't do anything</span>
+<span class="k">case</span><span class="w"> </span><span class="nv">$-</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span>*i*<span class="o">)</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">      </span>*<span class="o">)</span><span class="w"> </span><span class="k">return</span><span class="p">;;</span>
+<span class="k">esac</span>
+</pre></div>
+</div>
+<p>This code prevents the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file from executing if the shell is not in interactive mode. Since our <code class="docutils literal notranslate"><span class="pre">ssh</span></code> command runs in non-interactive mode, this code skips the rest of the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file. When you log into the host computer via SSH, the shell is in interactive mode, and all commands are executed normally.</p>
+</li>
+<li><p>Open Visual Studio Code (<code class="docutils literal notranslate"><span class="pre">VS</span> <span class="pre">Code</span></code>) and click on the <code class="docutils literal notranslate"><span class="pre">Extensions</span></code> icon on the left sidebar or press <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+X</span></code>. Type <code class="docutils literal notranslate"><span class="pre">remote</span></code> and select <code class="docutils literal notranslate"><span class="pre">Remote-SSH</span></code>. Install it if it’s not already installed.</p></li>
+<li><p>Open the Command Palette by pressing <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+P</span></code> or navigating to <code class="docutils literal notranslate"><span class="pre">View</span> <span class="pre">&gt;</span> <span class="pre">Command</span> <span class="pre">Palette</span></code>. Type the first few letters of <code class="docutils literal notranslate"><span class="pre">Remote-SSH</span></code> and select <code class="docutils literal notranslate"><span class="pre">Remote-SSH:</span> <span class="pre">Connect</span> <span class="pre">to</span> <span class="pre">Host</span></code>. Enter <code class="docutils literal notranslate"><span class="pre">pi&#64;robotX</span></code> and hit Enter. Type the password if prompted, though it should be password-free if you’ve set up an SSH key. It may take a couple of minutes to set up the <code class="docutils literal notranslate"><span class="pre">vscode</span> <span class="pre">server</span></code> on the remote computer for the first time.</p></li>
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">Explorer</span></code> on the left sidebar, choose <code class="docutils literal notranslate"><span class="pre">/home/pi</span></code> for the <code class="docutils literal notranslate"><span class="pre">Open</span> <span class="pre">Folder</span></code> option, and hit OK. You should now see all the files in the home directory. Click on <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> to open it. Replace the following lines:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># If not running interactively, don't do anything</span>
+<span class="k">case</span><span class="w"> </span><span class="nv">$-</span><span class="w"> </span><span class="k">in</span>
+<span class="w">    </span>*i*<span class="o">)</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">      </span>*<span class="o">)</span><span class="w"> </span><span class="k">return</span><span class="p">;;</span>
+<span class="k">esac</span>
+</pre></div>
+</div>
+<p>with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># If not running interactively, set the following environment variables</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$-</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>*i*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="w">    </span><span class="nb">source</span><span class="w"> </span>~/robot_ws/install/setup.bash
+<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">TURTLEBOT3_MODEL</span><span class="o">=</span>burger
+<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">98</span><span class="w">     </span><span class="c1"># TURTLEBOT3</span>
+<span class="w">    </span><span class="nb">export</span><span class="w"> </span><span class="nv">LDS_MODEL</span><span class="o">=</span>LDS-02<span class="w">     </span><span class="c1"># Replace with LDS-03 if using new LIDAR</span>
+
+<span class="w">    </span><span class="k">return</span>
+<span class="k">fi</span>
+</pre></div>
+</div>
+<p>Ensure that <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=98</span></code> is set with your domain ID. Save the file.</p>
+</li>
+<li><p>On a terminal, try:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s1">'echo $ROS_DOMAIN_ID'</span>
+</pre></div>
+</div>
+<p>It should now return your domain ID.</p>
+</li>
+</ol>
+</section>
+<section id="running-robot-launch-py-without-ssh-into-the-robot">
+<h3>Running <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> without SSH into the Robot<a class="headerlink" href="#running-robot-launch-py-without-ssh-into-the-robot" title="Link to this heading">#</a></h3>
+<p>Previously, to drive a physical TurtleBot3, we had to log into the remote host using SSH and run <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">turtlebot3_bringup</span> <span class="pre">robot.launch.py</span></code>. Here, we will implement a more convenient method to accomplish the same task without logging into the remote computer:</p>
+<ol class="arabic">
+<li><p>On a terminal, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ssh<span class="w"> </span>pi@robotX<span class="w"> </span><span class="s1">'ros2 launch turtlebot3_bringup robot.launch.py'</span>
+</pre></div>
+</div>
+<p>This command remotely starts the <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> script on the TurtleBot3.</p>
+</li>
+<li><p>To simplify this process, add the following alias to the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file on your <code class="docutils literal notranslate"><span class="pre">master</span></code> computer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">bringup</span><span class="o">=</span><span class="s1">'ssh pi@robotX '</span><span class="se">\'</span><span class="s1">'ros2 launch turtlebot3_bringup robot.launch.py'</span><span class="se">\'</span>
+</pre></div>
+</div>
+</li>
+<li><p>Apply the changes by sourcing the <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file or restarting the terminal. Now, simply run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>bringup
+</pre></div>
+</div>
+<p>This alias will allow you to run the <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> script on your TurtleBot3 without needing to log into the remote computer each time.</p>
+</li>
+<li><p>To verify that the launch file is running correctly, check the active ROS nodes on the <code class="docutils literal notranslate"><span class="pre">master</span></code> computer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ros2<span class="w"> </span>node<span class="w"> </span>list
+</pre></div>
+</div>
+<p>If the expected nodes are running, your setup is correct.</p>
+</li>
+</ol>
+<!--
+1. (Optional) If you need to stop the launch file remotely, you can use:
+    ```bash
+    $ ssh pi@robotX 'pkill -f robot.launch.py'
+    ```
+    This will terminate the running launch process on the TurtleBot3.
+-->
+<p>Following these steps will ensure a seamless and efficient workflow for launching ROS2 on your TurtleBot3 without needing manual SSH logins each time.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="lab-procedure">
+<h2>💻 Lab Procedure<a class="headerlink" href="#lab-procedure" title="Link to this heading">#</a></h2>
+<section id="creating-a-new-ros2-package">
+<h3><strong>Creating a New ROS2 Package</strong><a class="headerlink" href="#creating-a-new-ros2-package" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Navigate to Your Workspace:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/master_ws/src/ece387_ws
+</pre></div>
+</div>
+</li>
+<li><p><strong>Create a New ROS2 Package:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>--license<span class="w"> </span>BSD-3-Clause<span class="w"> </span>lab7_tf
+</pre></div>
+</div>
+</li>
+<li><p><strong>Download the Starter Code:</strong> Download <a class="reference download internal" download="" href="../_downloads/29fede364654f38d27fe7cc88207555f/move2goal_tf_new.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">move2goal_tf_new.py</span></code></span></a>, rename it to <code class="docutils literal notranslate"><span class="pre">move2goal_tf.py</span></code>, and save it in <code class="docutils literal notranslate"><span class="pre">ece387_ws/lab7_tf/lab7_tf/</span></code>.</p></li>
+<li><p><strong>Add Dependencies:</strong> Edit <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> to include:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;depend&gt;</span>rclpy<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>geometry_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>nav_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>std_msgs<span class="nt">&lt;/depend&gt;</span>
+<span class="nt">&lt;depend&gt;</span>std_srvs<span class="nt">&lt;/depend&gt;</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Modify <code class="docutils literal notranslate"><span class="pre">setup.py</span></code>:</strong> Update the <code class="docutils literal notranslate"><span class="pre">entry_points</span></code> section:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>
+    <span class="s1">'console_scripts'</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s1">'move2goal_tf = lab7_tf.move2goal_tf:main'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="implementing-the-frame-transformations">
+<h3><strong>Implementing the Frame Transformations</strong><a class="headerlink" href="#implementing-the-frame-transformations" title="Link to this heading">#</a></h3>
+<p>Open <code class="docutils literal notranslate"><span class="pre">move2goal_tf.py</span></code> and complete <code class="docutils literal notranslate"><span class="pre">world_to_odom</span></code> and <code class="docutils literal notranslate"><span class="pre">odom_to_world</span></code> using the equations in the overview. Both functions return <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">yaw)</span></code>; always wrap yaw with <code class="docutils literal notranslate"><span class="pre">normalize_angle</span></code>.</p>
+<p>Test them <strong>before</strong> touching the robot. A quick sanity check is a robot that starts at <span class="math notranslate nohighlight">\((0.61, 0)\)</span> in {W}, facing <span class="math notranslate nohighlight">\(90°\)</span> (the <span class="math notranslate nohighlight">\(+y\)</span> direction of the world). Then the world point <span class="math notranslate nohighlight">\((0.0, 1.22)\)</span> must come out as <span class="math notranslate nohighlight">\((1.22, 0.61)\)</span> in {O}: 1.22 m straight ahead and 0.61 m to the left. Make sure you can explain why before you move on.</p>
+</section>
+<section id="implementing-the-service-server-and-client">
+<h3><strong>Implementing the Service Server and Client</strong><a class="headerlink" href="#implementing-the-service-server-and-client" title="Link to this heading">#</a></h3>
+<p>The robot already offers <code class="docutils literal notranslate"><span class="pre">/reset_odometry</span></code>. In this lab you create your own service, <code class="docutils literal notranslate"><span class="pre">/restart_goal</span></code>, and call both from code.</p>
+<ol class="arabic">
+<li><p><strong>Create the server and the client</strong> in <code class="docutils literal notranslate"><span class="pre">__init__</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Service SERVER: we offer '/restart_goal' (Trigger); handled by self.restart_callback</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">restart_srv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_service</span><span class="p">(</span><span class="n">Trigger</span><span class="p">,</span> <span class="s1">'/restart_goal'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">restart_callback</span><span class="p">)</span>
+
+<span class="c1"># Service CLIENT: the robot offers '/reset_odometry' (Trigger)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">reset_client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_client</span><span class="p">(</span><span class="n">Trigger</span><span class="p">,</span> <span class="s1">'/reset_odometry'</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Complete <code class="docutils literal notranslate"><span class="pre">restart_callback</span></code>.</strong> Follow the three TODOs: compute the new start pose in {W} with <code class="docutils literal notranslate"><span class="pre">odom_to_world</span></code>, call <code class="docutils literal notranslate"><span class="pre">/reset_odometry</span></code> with <code class="docutils literal notranslate"><span class="pre">call_async</span></code>, and advance to the next waypoint.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Never call <code class="docutils literal notranslate"><span class="pre">future.result()</span></code> or <code class="docutils literal notranslate"><span class="pre">spin_until_future_complete</span></code> inside a callback of a node that is already spinning, because it will hang. Use <code class="docutils literal notranslate"><span class="pre">call_async</span></code> and <code class="docutils literal notranslate"><span class="pre">add_done_callback</span></code>, as in the starter code.</p>
+</div>
+</li>
+<li><p><strong>Complete <code class="docutils literal notranslate"><span class="pre">control_loop</span></code>.</strong> Convert the current waypoint to {O} with <code class="docutils literal notranslate"><span class="pre">world_to_odom</span></code> on every iteration, then reuse your Lab 6 state machine with those goal values.</p></li>
+<li><p><strong>Test the service from the command line</strong> before involving the gamepad. Run the node, take control (Button A/B logic from Lab 6), and in another terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/restart_goal<span class="w"> </span>std_srvs/srv/Trigger
+</pre></div>
+</div>
+<p>The response should show the new start pose in the world frame, and the odometry should jump back to zero.</p>
+</li>
+</ol>
+</section>
+<section id="calling-the-service-from-the-gamepad">
+<h3><strong>Calling the Service from the Gamepad</strong><a class="headerlink" href="#calling-the-service-from-the-gamepad" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Modify <code class="docutils literal notranslate"><span class="pre">gamepad.py</span></code>:</strong> Replace the old pose-reset code (if any) with a Trigger client:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">std_srvs.srv</span><span class="w"> </span><span class="kn">import</span> <span class="n">Trigger</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># in __init__</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">restart_client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_client</span><span class="p">(</span><span class="n">Trigger</span><span class="p">,</span> <span class="s1">'/restart_goal'</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">prev_y</span> <span class="o">=</span> <span class="mi">0</span>   <span class="c1"># remember the previous state of the Y button</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Call the service when Y is pressed.</strong> In <code class="docutils literal notranslate"><span class="pre">joy_callback</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Button 2 (Y): act only on the press (0 -&gt; 1 edge), not while it is held down</span>
+<span class="k">if</span> <span class="n">msg</span><span class="o">.</span><span class="n">buttons</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">prev_y</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">send_restart_request</span><span class="p">()</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">prev_y</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">buttons</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Write <code class="docutils literal notranslate"><span class="pre">send_restart_request</span></code></strong> and a done-callback. Check <code class="docutils literal notranslate"><span class="pre">service_is_ready()</span></code>, call <code class="docutils literal notranslate"><span class="pre">call_async(Trigger.Request())</span></code>, and log <code class="docutils literal notranslate"><span class="pre">response.success</span></code> and <code class="docutils literal notranslate"><span class="pre">response.message</span></code> in the callback.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Without the <code class="docutils literal notranslate"><span class="pre">prev_y</span></code> check, the service would be called dozens of times per second for as long as the button is held, because <code class="docutils literal notranslate"><span class="pre">/joy</span></code> is published continuously.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="build-and-test-the-package">
+<h3><strong>Build and Test the Package</strong><a class="headerlink" href="#build-and-test-the-package" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Build:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ccbuild<span class="w"> </span>--packages-select<span class="w"> </span>lab7_tf
+</pre></div>
+</div>
+</li>
+<li><p><strong>Place the robot</strong> at the start pose: the center of tile <span class="math notranslate nohighlight">\((0.61, 0)\)</span>, facing the world <span class="math notranslate nohighlight">\(+y\)</span> direction (<span class="math notranslate nohighlight">\(90°\)</span>). Reset the odometry once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/reset_odometry<span class="w"> </span>std_srvs/srv/Trigger
+</pre></div>
+</div>
+</li>
+<li><p><strong>Demo the robot</strong></p>
+<ul class="simple">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">move2goal_tf</span></code>. The robot drives to waypoint 0, <span class="math notranslate nohighlight">\((0.00, 1.22)\)</span> facing <span class="math notranslate nohighlight">\(0°\)</span>.</p></li>
+<li><p>Press <strong>Y</strong>. The robot resets its odometry and drives to waypoint 1, <span class="math notranslate nohighlight">\((1.22, 1.22)\)</span> facing <span class="math notranslate nohighlight">\(-90°\)</span>.</p></li>
+<li><p>Measure where the robot actually ends up on the floor.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Tape the world axes on the floor (x and y arrows with the origin tile marked). If your robot goes to the wrong place, the first thing to check is the sign of <span class="math notranslate nohighlight">\(s_\theta\)</span> and whether you used <span class="math notranslate nohighlight">\(R\)</span> or <span class="math notranslate nohighlight">\(R^\top\)</span>.</p>
+</div>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="deliverables">
+<h3>🚚 Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>[20 Points] Complete <code class="docutils literal notranslate"><span class="pre">move2goal_tf.py</span></code></strong></p>
+<ul class="simple">
+<li><p>Frame transformations, server, client and state machine are working.</p></li>
+<li><p>Push your code to GitHub and confirm that it has been successfully uploaded.
+<strong>NOTE:</strong> <em>If the instructor can’t find your code in your repository, you will receive a grade of 0 for the coding part.</em></p></li>
+</ul>
+</li>
+<li><p><strong>[15 Points] Complete <code class="docutils literal notranslate"><span class="pre">gamepad.py</span></code></strong></p>
+<ul class="simple">
+<li><p>The Y button calls <code class="docutils literal notranslate"><span class="pre">/restart_goal</span></code> once per press.</p></li>
+<li><p>Push your code to GitHub.</p></li>
+</ul>
+</li>
+<li><p><strong>[15 Points] Demonstration</strong></p>
+<ul class="simple">
+<li><p>The robot reaches both waypoints in the world frame, with one Y press in between and no reboot.</p></li>
+</ul>
+</li>
+<li><p><strong>[10 Points] Analysis</strong></p>
+<ul class="simple">
+<li><p>Report the measured position error (in cm) at each waypoint.</p></li>
+<li><p>After the Y press, the robot knows its world pose from <code class="docutils literal notranslate"><span class="pre">odom_to_world</span></code>, which is only an estimate. What happens to the error at waypoint 1 compared with waypoint 0? Add a short explanation of how errors accumulate each time you reset and re-estimate.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">📌 Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">📜 Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-lab-running-commands-remotely">🌱 Pre-Lab: Running Commands Remotely</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-interactive-ssh-sessions">Non-Interactive SSH Sessions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-robot-launch-py-without-ssh-into-the-robot">Running <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> without SSH into the Robot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-procedure">💻 Lab Procedure</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-ros2-package"><strong>Creating a New ROS2 Package</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-frame-transformations"><strong>Implementing the Frame Transformations</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementing-the-service-server-and-client"><strong>Implementing the Service Server and Client</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calling-the-service-from-the-gamepad"><strong>Calling the Service from the Gamepad</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-test-the-package"><strong>Build and Test the Package</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables">🚚 Deliverables</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stan Baek
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
