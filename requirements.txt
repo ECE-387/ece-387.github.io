@@ -28,3 +28,6 @@ sphinx-inline-tabs
 
 # Publishes the built site (see README: "ghp-import -n -p -f _build/html")
 ghp-import
+
+# Reads schedule.xlsx in make_schedule.py (see README: "Updating the schedule")
+openpyxl

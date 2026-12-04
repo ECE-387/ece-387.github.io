@@ -14,6 +14,15 @@ ECE387 Course Web
 - Build: `jupyter-book build --all .`  
 - Publish: `ghp-import -n -p -f _build/html` 
 
+### Updating the schedule
+- `book/schedule.md` is auto-generated — edit `book/schedule.xlsx` instead.
+- The `Schedule` sheet has columns `Lesson`, `Topic`, `Link`, `Due`. `Link` is
+  the relative path for a Lab link (e.g. `Labs/Lab1_Linux.md`); leave it blank
+  for a plain topic with no link.
+- Regenerate `schedule.md` under the `book` folder: `python make_schedule.py`
+  This also stamps the "Last Updated" line with today's date.
+- Then build/publish as above.
+
 ### Recommended extensions for vscode
 - Python, Python Extension Pack
 - Jupyter, MyST-Markdown
