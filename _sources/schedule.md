@@ -5,7 +5,7 @@
 This schedule is subject to change as appropriate.
 ```
 
-**Last Updated: 4 Dec 2026**
+**Last Updated: 5 Dec 2026**
 
 |Lesson|Topic                                               |Due         |
 |:----:|----------------------------------------------------|:----------:|
