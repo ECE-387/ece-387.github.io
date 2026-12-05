@@ -403,16 +403,15 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-faster-tab-double-tab-and-the-arrow-keys">Working Faster: Tab, Double Tab and the Arrow Keys</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tab-completion">Tab completion</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arrow-keys-and-command-history">The arrow keys and command history</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-keyboard-shortcuts-worth-knowing">Other keyboard shortcuts worth knowing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-other-keyboard-shortcuts-worth-knowing"><strong>[Optional]</strong> Other keyboard shortcuts worth knowing</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help">Getting Help</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-searching-text">Reading and Searching Text</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-bashrc-and-aliases">Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-reading-and-searching-text"><strong>[Optional]</strong> Reading and Searching Text</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-your-own-programs">Running Your Own Programs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#archives-and-downloads">Archives and Downloads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-archives-and-downloads"><strong>[Optional]</strong> Archives and Downloads</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#editors">Editors</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-sudo-apt-and-pip">Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-basics">Network Basics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-basics">Git Basics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-challenge">A Short Challenge</a></li>
@@ -564,6 +563,10 @@
 <section id="working-faster-tab-double-tab-and-the-arrow-keys">
 <h3>Working Faster: Tab, Double Tab and the Arrow Keys<a class="headerlink" href="#working-faster-tab-double-tab-and-the-arrow-keys" title="Link to this heading">#</a></h3>
 <p>You will type hundreds of commands in this course. These three habits will save you more time than any other skill in this lab.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This section is the real deal. Tab completion, double-Tab, and history search are not optional party tricks - they are the baseline for being considered a Linux user at all. You will be expected to use them fluently for the rest of the semester, and the instructors will roast 🍖 anyone still typing out full paths by hand. 😏</p>
+</div>
 <section id="tab-completion">
 <h4>Tab completion<a class="headerlink" href="#tab-completion" title="Link to this heading">#</a></h4>
 <ol class="arabic">
@@ -588,7 +591,7 @@
 <ol class="arabic">
 <li><p><strong>Up and Down</strong> walk through the commands you typed before. Press <strong>↑</strong> a few times, then <strong>↓</strong> to come back.</p></li>
 <li><p><strong>Search by prefix.</strong> On the course computers the arrow keys do something smarter: type <code class="docutils literal notranslate"><span class="pre">ls</span></code> and <strong>do not press Enter</strong>. Now press <strong>↑</strong>. It shows only previous commands that <em>start with</em> <code class="docutils literal notranslate"><span class="pre">ls</span></code>. Press <strong>↓</strong> to go forward again. Compare with an empty prompt, where ↑ shows every previous command.</p></li>
-<li><p><strong>Where does that come from? The <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code> file.</strong> Bash reads its keyboard behavior from a library called <em>readline</em>, which is configured by <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code>. Look at yours:</p>
+<li><p><strong>[Optional]</strong> <strong>Where does that come from? The <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code> file.</strong> Bash reads its keyboard behavior from a library called <em>readline</em>, which is configured by <code class="docutils literal notranslate"><span class="pre">~/.inputrc</span></code>. Look at yours:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.inputrc
 </pre></div>
 </div>
@@ -610,7 +613,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">completion-ignore-case</span> <span class="pre">on</span></code> makes Tab ignore capitals. Try <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/dow&lt;Tab&gt;</span></code>: it completes to <code class="docutils literal notranslate"><span class="pre">Downloads/</span></code> even though you typed a lowercase <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p></li>
 </ul>
 </li>
-<li><p><strong>Try it yourself (and then put it back).</strong></p>
+<li><p><strong>[Optional]</strong> <strong>Try it yourself (and then put it back).</strong></p>
 <ol class="arabic simple">
 <li><p>Open the file: <code class="docutils literal notranslate"><span class="pre">nano</span> <span class="pre">~/.inputrc</span></code>.</p></li>
 <li><p>Put a <code class="docutils literal notranslate"><span class="pre">#</span></code> in front of the two arrow-key lines, save (<code class="docutils literal notranslate"><span class="pre">Ctrl+O</span></code>, Enter) and exit (<code class="docutils literal notranslate"><span class="pre">Ctrl+X</span></code>).</p></li>
@@ -625,8 +628,8 @@
 </li>
 </ol>
 </section>
-<section id="other-keyboard-shortcuts-worth-knowing">
-<h4>Other keyboard shortcuts worth knowing<a class="headerlink" href="#other-keyboard-shortcuts-worth-knowing" title="Link to this heading">#</a></h4>
+<section id="optional-other-keyboard-shortcuts-worth-knowing">
+<h4><strong>[Optional]</strong> Other keyboard shortcuts worth knowing<a class="headerlink" href="#optional-other-keyboard-shortcuts-worth-knowing" title="Link to this heading">#</a></h4>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Keys</p></th>
@@ -672,16 +675,6 @@
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">which</span></code></strong> tells you which file runs when you type a command: <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python3</span></code>, <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">ros2</span></code>. If <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">ros2</span></code> prints nothing, ROS is not sourced in this terminal.</p></li>
 </ol>
 </section>
-<section id="reading-and-searching-text">
-<h3>Reading and Searching Text<a class="headerlink" href="#reading-and-searching-text" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p><strong>Look at the beginning or the end of a file.</strong> <code class="docutils literal notranslate"><span class="pre">head</span></code> prints the first 10 lines, <code class="docutils literal notranslate"><span class="pre">tail</span></code> the last 10. Try <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-n</span> <span class="pre">3</span> <span class="pre">/proc/cpuinfo</span></code> and <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-n</span> <span class="pre">5</span> <span class="pre">~/.bashrc</span></code>. <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span> <span class="pre">file</span></code> keeps printing new lines as they are added, which is useful for logs.</p></li>
-<li><p><strong>Page through long output with <code class="docutils literal notranslate"><span class="pre">less</span></code>.</strong> Try <code class="docutils literal notranslate"><span class="pre">less</span> <span class="pre">/etc/passwd</span></code>. Space moves down a page, <code class="docutils literal notranslate"><span class="pre">/text</span></code> searches, <code class="docutils literal notranslate"><span class="pre">q</span></code> quits. <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">file</span> <span class="pre">|</span> <span class="pre">less</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">|</span> <span class="pre">less</span></code> do the same for any output.</p></li>
-<li><p><strong>Search inside files with <code class="docutils literal notranslate"><span class="pre">grep</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">source</span> <span class="pre">~/.bashrc</span></code> shows every line containing <code class="docutils literal notranslate"><span class="pre">source</span></code>. Useful options: <code class="docutils literal notranslate"><span class="pre">-i</span></code> ignores case, <code class="docutils literal notranslate"><span class="pre">-n</span></code> shows line numbers, <code class="docutils literal notranslate"><span class="pre">-r</span></code> searches a whole directory (<code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-rn</span> <span class="pre">&quot;cmd_vel&quot;</span> <span class="pre">~/master_ws/src</span></code>), and <code class="docutils literal notranslate"><span class="pre">-v</span></code> shows lines that do <em>not</em> match. Pipes combine it with anything: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">scan</span></code>.</p></li>
-<li><p><strong>Find files by name with <code class="docutils literal notranslate"><span class="pre">find</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~</span> <span class="pre">-name</span> <span class="pre">&quot;*.py&quot;</span></code> lists every Python file under your home directory. <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~/master_ws/src</span> <span class="pre">-name</span> <span class="pre">&quot;setup.py&quot;</span></code> helps when you lose a package.</p></li>
-<li><p><strong>Count things with <code class="docutils literal notranslate"><span class="pre">wc</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">|</span> <span class="pre">wc</span> <span class="pre">-l</span></code> counts the entries in a directory.</p></li>
-</ol>
-</section>
 <section id="environment-variables-bashrc-and-aliases">
 <h3>Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases<a class="headerlink" href="#environment-variables-bashrc-and-aliases" title="Link to this heading">#</a></h3>
 <p>Your robot software finds its settings in <em>environment variables</em>: named values the shell passes to every program it starts.</p>
@@ -693,6 +686,16 @@
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">source</span></code> runs a file in your current shell.</strong> After editing <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> you do not need a new terminal: <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/.bashrc</span></code> applies the changes now. (The <code class="docutils literal notranslate"><span class="pre">.inputrc</span></code> is the exception, as noted above.) You will also use <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">install/setup.bash</span></code> after building a ROS workspace.</p></li>
 <li><p><strong>Shortcuts with <code class="docutils literal notranslate"><span class="pre">alias</span></code>.</strong> Type <code class="docutils literal notranslate"><span class="pre">alias</span> <span class="pre">ll='ls</span> <span class="pre">-lah'</span></code> and then <code class="docutils literal notranslate"><span class="pre">ll</span></code>. Add the line to <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> to keep it. Run <code class="docutils literal notranslate"><span class="pre">alias</span></code> with no arguments to list all your aliases. In Lab 6 you will meet <code class="docutils literal notranslate"><span class="pre">ccbuild</span></code>, a function that does a build in the right directory, and in Lab 7 an alias that starts the robot over SSH.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">PATH</span></code></strong> is the list of directories searched for commands: <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$PATH</span> <span class="pre">|</span> <span class="pre">tr</span> <span class="pre">':'</span> <span class="pre">'\n'</span></code>. This is why <code class="docutils literal notranslate"><span class="pre">ls</span></code> works from anywhere but your own script needs <code class="docutils literal notranslate"><span class="pre">./</span></code> in front.</p></li>
+</ol>
+</section>
+<section id="optional-reading-and-searching-text">
+<h3><strong>[Optional]</strong> Reading and Searching Text<a class="headerlink" href="#optional-reading-and-searching-text" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Look at the beginning or the end of a file.</strong> <code class="docutils literal notranslate"><span class="pre">head</span></code> prints the first 10 lines, <code class="docutils literal notranslate"><span class="pre">tail</span></code> the last 10. Try <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-n</span> <span class="pre">3</span> <span class="pre">/proc/cpuinfo</span></code> and <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-n</span> <span class="pre">5</span> <span class="pre">~/.bashrc</span></code>. <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span> <span class="pre">file</span></code> keeps printing new lines as they are added, which is useful for logs.</p></li>
+<li><p><strong>Page through long output with <code class="docutils literal notranslate"><span class="pre">less</span></code>.</strong> Try <code class="docutils literal notranslate"><span class="pre">less</span> <span class="pre">/etc/passwd</span></code>. Space moves down a page, <code class="docutils literal notranslate"><span class="pre">/text</span></code> searches, <code class="docutils literal notranslate"><span class="pre">q</span></code> quits. <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">file</span> <span class="pre">|</span> <span class="pre">less</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">|</span> <span class="pre">less</span></code> do the same for any output.</p></li>
+<li><p><strong>Search inside files with <code class="docutils literal notranslate"><span class="pre">grep</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">source</span> <span class="pre">~/.bashrc</span></code> shows every line containing <code class="docutils literal notranslate"><span class="pre">source</span></code>. Useful options: <code class="docutils literal notranslate"><span class="pre">-i</span></code> ignores case, <code class="docutils literal notranslate"><span class="pre">-n</span></code> shows line numbers, <code class="docutils literal notranslate"><span class="pre">-r</span></code> searches a whole directory (<code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-rn</span> <span class="pre">&quot;cmd_vel&quot;</span> <span class="pre">~/master_ws/src</span></code>), and <code class="docutils literal notranslate"><span class="pre">-v</span></code> shows lines that do <em>not</em> match. Pipes combine it with anything: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">scan</span></code>.</p></li>
+<li><p><strong>Find files by name with <code class="docutils literal notranslate"><span class="pre">find</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~</span> <span class="pre">-name</span> <span class="pre">&quot;*.py&quot;</span></code> lists every Python file under your home directory. <code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~/master_ws/src</span> <span class="pre">-name</span> <span class="pre">&quot;setup.py&quot;</span></code> helps when you lose a package.</p></li>
+<li><p><strong>Count things with <code class="docutils literal notranslate"><span class="pre">wc</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">|</span> <span class="pre">wc</span> <span class="pre">-l</span></code> counts the entries in a directory.</p></li>
 </ol>
 </section>
 <section id="running-your-own-programs">
@@ -720,8 +723,8 @@
 <li><p><strong>Stop a running program</strong> with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>. If a program ignores it (or runs in another terminal), find it with <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-e</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">python</span></code> and stop it with <code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">&lt;pid&gt;</span></code>, or by name with <code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">hello</span></code>. Use <code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">-9</span> <span class="pre">&lt;pid&gt;</span></code> only as a last resort.</p></li>
 </ol>
 </section>
-<section id="archives-and-downloads">
-<h3>Archives and Downloads<a class="headerlink" href="#archives-and-downloads" title="Link to this heading">#</a></h3>
+<section id="optional-archives-and-downloads">
+<h3><strong>[Optional]</strong> Archives and Downloads<a class="headerlink" href="#optional-archives-and-downloads" title="Link to this heading">#</a></h3>
 <p>Many files in this course arrive as <code class="docutils literal notranslate"><span class="pre">.tar.xz</span></code>, <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> or <code class="docutils literal notranslate"><span class="pre">.zip</span></code>.</p>
 <ol class="arabic simple">
 <li><p><strong>Extract a tar archive:</strong> <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-xf</span> <span class="pre">archive.tar.xz</span></code> (<strong>x</strong> = extract, <strong>f</strong> = file name). Add <code class="docutils literal notranslate"><span class="pre">-v</span></code> to list what it extracts. To see the content without extracting: <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">-tf</span> <span class="pre">archive.tar.xz</span></code>.</p></li>
@@ -757,14 +760,6 @@
 </table>
 </div>
 <p>Always run <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">.</span></code> from the directory you want as the project root, for example <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/master_ws/src/ece387-yourname</span> <span class="pre">&amp;&amp;</span> <span class="pre">code</span> <span class="pre">.</span></code>.</p>
-</section>
-<section id="software-sudo-apt-and-pip">
-<h3>Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code><a class="headerlink" href="#software-sudo-apt-and-pip" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">sudo</span></code></strong> runs one command with administrator rights (you will use it for <code class="docutils literal notranslate"><span class="pre">apt</span></code>, <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> and on your robot). Read the command twice before you press Enter: with <code class="docutils literal notranslate"><span class="pre">sudo</span></code> the system will not stop you from deleting files it needs.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">apt</span></code></strong> installs system software on Ubuntu: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> refreshes the package list, <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">ros-jazzy-usb-cam</span></code> installs a package, and <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--installed</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">rqt</span></code> shows what is installed. ROS packages are named <code class="docutils literal notranslate"><span class="pre">ros-&lt;distro&gt;-&lt;package-name&gt;</span></code>, with dashes instead of underscores.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">pip</span></code></strong> installs Python libraries: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">scikit-learn</span></code>. Use <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">numpy;</span> <span class="pre">print(numpy.__version__)&quot;</span></code> to check that a library is available.</p></li>
-</ol>
 </section>
 <section id="network-basics">
 <h3>Network Basics<a class="headerlink" href="#network-basics" title="Link to this heading">#</a></h3>
@@ -895,16 +890,15 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-faster-tab-double-tab-and-the-arrow-keys">Working Faster: Tab, Double Tab and the Arrow Keys</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tab-completion">Tab completion</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-arrow-keys-and-command-history">The arrow keys and command history</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#other-keyboard-shortcuts-worth-knowing">Other keyboard shortcuts worth knowing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-other-keyboard-shortcuts-worth-knowing"><strong>[Optional]</strong> Other keyboard shortcuts worth knowing</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help">Getting Help</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-searching-text">Reading and Searching Text</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-bashrc-and-aliases">Environment Variables, <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> and Aliases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-reading-and-searching-text"><strong>[Optional]</strong> Reading and Searching Text</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-your-own-programs">Running Your Own Programs</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#archives-and-downloads">Archives and Downloads</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-archives-and-downloads"><strong>[Optional]</strong> Archives and Downloads</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#editors">Editors</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-sudo-apt-and-pip">Software: <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-basics">Network Basics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-basics">Git Basics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-challenge">A Short Challenge</a></li>

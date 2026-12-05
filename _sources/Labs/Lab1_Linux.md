@@ -165,6 +165,10 @@ Linux is a vast and versatile command line language with hundreds of commands yo
 
 You will type hundreds of commands in this course. These three habits will save you more time than any other skill in this lab.
 
+```{note}
+This section is the real deal. Tab completion, double-Tab, and history search are not optional party tricks - they are the baseline for being considered a Linux user at all. You will be expected to use them fluently for the rest of the semester, and the instructors will roast 🍖 anyone still typing out full paths by hand. 😏
+```
+
 #### Tab completion
 
 1. **Single Tab completes what is unambiguous.** Type `cd ~/Doc` and press **Tab**. It completes to `cd ~/Documents/`. If you type `cd ~/Do` instead, there are two candidates (`Documents` and `Downloads`), so Tab does nothing but beep.
@@ -187,7 +191,7 @@ You will type hundreds of commands in this course. These three habits will save 
 
 1. **Search by prefix.** On the course computers the arrow keys do something smarter: type `ls` and **do not press Enter**. Now press **↑**. It shows only previous commands that *start with* `ls`. Press **↓** to go forward again. Compare with an empty prompt, where ↑ shows every previous command.
 
-1. **Where does that come from? The `~/.inputrc` file.** Bash reads its keyboard behavior from a library called *readline*, which is configured by `~/.inputrc`. Look at yours:
+1. **[Optional]** **Where does that come from? The `~/.inputrc` file.** Bash reads its keyboard behavior from a library called *readline*, which is configured by `~/.inputrc`. Look at yours:
 
     ```bash
     cat ~/.inputrc
@@ -211,7 +215,7 @@ You will type hundreds of commands in this course. These three habits will save 
     - `"\e[A"` is the code your terminal sends for the Up arrow, `"\e[B"` is Down. We bind them to *search backward/forward in the history for lines that start with what I have typed*.
     - `set completion-ignore-case on` makes Tab ignore capitals. Try `cd ~/dow<Tab>`: it completes to `Downloads/` even though you typed a lowercase `d`.
 
-1. **Try it yourself (and then put it back).**
+1. **[Optional]** **Try it yourself (and then put it back).**
     1. Open the file: `nano ~/.inputrc`.
     1. Put a `#` in front of the two arrow-key lines, save (`Ctrl+O`, Enter) and exit (`Ctrl+X`).
     1. Open a **new** terminal window. Readline reads `.inputrc` only when a shell starts, so `source ~/.bashrc` will not help.
@@ -222,7 +226,7 @@ You will type hundreds of commands in this course. These three habits will save 
     The `.inputrc` file may be overwritten by the instructor's sync. If your edits disappear, that is expected. Do not store anything else in it.
     ```
 
-#### Other keyboard shortcuts worth knowing
+#### **[Optional]** Other keyboard shortcuts worth knowing
 
 | Keys | What it does |
 |---|---|
@@ -243,14 +247,6 @@ Run `history | tail` to see your last commands and `history | grep ros2` to find
 1. **`man`** shows the full manual page: `man ls`. Use the arrow keys or Space to scroll, `/word` to search, and `q` to quit.
 1. **`which`** tells you which file runs when you type a command: `which python3`, `which ros2`. If `which ros2` prints nothing, ROS is not sourced in this terminal.
 
-### Reading and Searching Text
-
-1. **Look at the beginning or the end of a file.** `head` prints the first 10 lines, `tail` the last 10. Try `head -n 3 /proc/cpuinfo` and `tail -n 5 ~/.bashrc`. `tail -f file` keeps printing new lines as they are added, which is useful for logs.
-1. **Page through long output with `less`.** Try `less /etc/passwd`. Space moves down a page, `/text` searches, `q` quits. `cat file | less` and `command | less` do the same for any output.
-1. **Search inside files with `grep`.** `grep source ~/.bashrc` shows every line containing `source`. Useful options: `-i` ignores case, `-n` shows line numbers, `-r` searches a whole directory (`grep -rn "cmd_vel" ~/master_ws/src`), and `-v` shows lines that do *not* match. Pipes combine it with anything: `ros2 topic list | grep scan`.
-1. **Find files by name with `find`.** `find ~ -name "*.py"` lists every Python file under your home directory. `find ~/master_ws/src -name "setup.py"` helps when you lose a package.
-1. **Count things with `wc`.** `ls | wc -l` counts the entries in a directory.
-
 ### Environment Variables, `.bashrc` and Aliases
 
 Your robot software finds its settings in *environment variables*: named values the shell passes to every program it starts.
@@ -262,6 +258,14 @@ Your robot software finds its settings in *environment variables*: named values 
 1. **`source` runs a file in your current shell.** After editing `.bashrc` you do not need a new terminal: `source ~/.bashrc` applies the changes now. (The `.inputrc` is the exception, as noted above.) You will also use `source install/setup.bash` after building a ROS workspace.
 1. **Shortcuts with `alias`.** Type `alias ll='ls -lah'` and then `ll`. Add the line to `.bashrc` to keep it. Run `alias` with no arguments to list all your aliases. In Lab 6 you will meet `ccbuild`, a function that does a build in the right directory, and in Lab 7 an alias that starts the robot over SSH.
 1. **`PATH`** is the list of directories searched for commands: `echo $PATH | tr ':' '\n'`. This is why `ls` works from anywhere but your own script needs `./` in front.
+
+### **[Optional]** Reading and Searching Text
+
+1. **Look at the beginning or the end of a file.** `head` prints the first 10 lines, `tail` the last 10. Try `head -n 3 /proc/cpuinfo` and `tail -n 5 ~/.bashrc`. `tail -f file` keeps printing new lines as they are added, which is useful for logs.
+1. **Page through long output with `less`.** Try `less /etc/passwd`. Space moves down a page, `/text` searches, `q` quits. `cat file | less` and `command | less` do the same for any output.
+1. **Search inside files with `grep`.** `grep source ~/.bashrc` shows every line containing `source`. Useful options: `-i` ignores case, `-n` shows line numbers, `-r` searches a whole directory (`grep -rn "cmd_vel" ~/master_ws/src`), and `-v` shows lines that do *not* match. Pipes combine it with anything: `ros2 topic list | grep scan`.
+1. **Find files by name with `find`.** `find ~ -name "*.py"` lists every Python file under your home directory. `find ~/master_ws/src -name "setup.py"` helps when you lose a package.
+1. **Count things with `wc`.** `ls | wc -l` counts the entries in a directory.
 
 ### Running Your Own Programs
 
@@ -288,7 +292,7 @@ Your robot software finds its settings in *environment variables*: named values 
 
 1. **Stop a running program** with `Ctrl+C`. If a program ignores it (or runs in another terminal), find it with `ps -e | grep python` and stop it with `kill <pid>`, or by name with `pkill -f hello`. Use `kill -9 <pid>` only as a last resort.
 
-### Archives and Downloads
+### **[Optional]** Archives and Downloads
 
 Many files in this course arrive as `.tar.xz`, `.tar.gz` or `.zip`.
 
@@ -307,12 +311,6 @@ Many files in this course arrive as `.tar.xz`, `.tar.gz` or `.zip`.
 | VS Code | `code .` | Opens the current directory as a project. Use it for all your Python code. |
 
 Always run `code .` from the directory you want as the project root, for example `cd ~/master_ws/src/ece387-yourname && code .`.
-
-### Software: `sudo`, `apt` and `pip`
-
-1. **`sudo`** runs one command with administrator rights (you will use it for `apt`, `shutdown` and on your robot). Read the command twice before you press Enter: with `sudo` the system will not stop you from deleting files it needs.
-1. **`apt`** installs system software on Ubuntu: `sudo apt update` refreshes the package list, `sudo apt install ros-jazzy-usb-cam` installs a package, and `apt list --installed | grep rqt` shows what is installed. ROS packages are named `ros-<distro>-<package-name>`, with dashes instead of underscores.
-1. **`pip`** installs Python libraries: `pip install scikit-learn`. Use `python3 -c "import numpy; print(numpy.__version__)"` to check that a library is available.
 
 ### Network Basics
 
